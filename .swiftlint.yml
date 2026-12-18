@@ -1,0 +1,73 @@
+included:
+  - MacCleaner
+  - MacCleanerKit/Sources
+  - MacCleanerKit/Tests
+  - MacCleanerSnapshots
+
+disabled_rules:
+  - trailing_comma
+  - todo
+  - file_length
+  - type_body_length
+  - function_body_length
+
+opt_in_rules:
+  - force_unwrapping
+  - empty_count
+  - first_where
+  - last_where
+  - sorted_first_last
+  - contains_over_filter_count
+  - contains_over_first_not_nil
+  - redundant_nil_coalescing
+  - implicitly_unwrapped_optional
+  - toggle_bool
+  - modifier_order
+
+force_unwrapping:
+  severity: error
+force_try:
+  severity: error
+force_cast:
+  severity: error
+implicitly_unwrapped_optional:
+  severity: error
+
+line_length:
+  warning: 120
+  error: 160
+  ignores_urls: true
+
+identifier_name:
+  excluded:
+    - id
+    - x
+    - y
+
+custom_rules:
+  kit_no_disk_writes:
+    included: ".*/MacCleanerKit/Sources/.*\\.swift"
+    name: "Kit read-only"
+    regex: "\\b(removeItem|moveItem|trashItem|copyItem|replaceItem|createFile|createDirectory|createSymbolicLink|linkItem|setAttributes)\\b|write\\(to:|FileHandle\\(forWritingTo|FileHandle\\(forUpdating"
+    message: "Етап 1 лише читає: запис на диск у MacCleanerKit заборонено"
+    severity: error
+  kit_process_only_in_runner:
+    included: ".*/MacCleanerKit/Sources/.*\\.swift"
+    excluded: ".*/MacCleanerKit/Sources/Core/ProcessRunner\\.swift"
+    name: "Process only in ProcessRunner"
+    regex: "\\bProcess\\(|\\bNSTask\\b"
+    message: "Зовнішні команди запускаються лише через ProcessRunner"
+    severity: error
+  app_no_direct_io:
+    included: ".*/MacCleaner/.*\\.swift"
+    name: "App without direct IO"
+    regex: "\\bFileManager\\b|\\bProcess\\(|\\bNSTask\\b|\\b(removeItem|moveItem|trashItem)\\b"
+    message: "Застосунок не працює з диском і процесами напряму, лише через MacCleanerKit"
+    severity: error
+  snapshots_write_only_in_writer:
+    included: ".*/MacCleanerSnapshots/.*\\.swift"
+    excluded: ".*/MacCleanerSnapshots/Snapshot\\.swift"
+    name: "Snapshots write only via Snapshot"
+    regex: "\\bFileManager\\b|\\bProcess\\(|\\bNSTask\\b|write\\(to:"
+    message: "Знімкові тести пишуть на диск лише через Snapshot і лише в папку snapshots"
+    severity: error
