@@ -1,0 +1,65 @@
+import Foundation
+
+public struct Finding: Identifiable, Sendable {
+    public let id: String
+    public let scanner: ScannerID
+    public let group: String
+    public let title: String
+    public let subtitle: String?
+    public let category: DiskCategory?
+    public let paths: [URL]
+    public let size: Int64?
+    public let load: Load?
+    public let lastChange: Date?
+    public let source: Source
+    public let signer: String?
+    public let summary: String
+    public let facts: [FactSection]
+    public let evidence: [String]
+    public let related: [String]
+    public let flags: Set<Flag>
+    public let safety: Safety
+    public let safetyReason: String
+
+    public init(
+        id: String,
+        scanner: ScannerID,
+        group: String,
+        title: String,
+        summary: String,
+        subtitle: String? = nil,
+        category: DiskCategory? = nil,
+        paths: [URL] = [],
+        size: Int64? = nil,
+        load: Load? = nil,
+        lastChange: Date? = nil,
+        source: Source = .unknown,
+        signer: String? = nil,
+        facts: [FactSection] = [],
+        evidence: [String] = [],
+        related: [String] = [],
+        flags: Set<Flag> = [],
+        proposal: SafetyProposal? = nil
+    ) {
+        let verdict = SafetyPolicy.assess(proposal, scanner: scanner, hasEvidence: !evidence.isEmpty)
+        self.id = id
+        self.scanner = scanner
+        self.group = group
+        self.title = title
+        self.summary = summary
+        self.subtitle = subtitle
+        self.category = category
+        self.paths = paths
+        self.size = size
+        self.load = load
+        self.lastChange = lastChange
+        self.source = source
+        self.signer = signer
+        self.facts = facts
+        self.evidence = evidence
+        self.related = related
+        self.flags = flags
+        safety = verdict.level
+        safetyReason = verdict.reason
+    }
+}

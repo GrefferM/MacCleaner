@@ -1,0 +1,13 @@
+public enum Source: Sendable {
+    case appBundle
+    case homebrew
+    case npm
+    case pip
+    case goInstall
+    case curlScript
+    case pkgInstaller
+    case gitClone
+    case manualCopy
+    case system
+    case unknown
+}
