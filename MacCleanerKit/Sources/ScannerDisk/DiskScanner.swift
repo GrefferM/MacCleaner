@@ -9,6 +9,7 @@ public struct DiskScanner: Scanning {
     private let ide: IDEFindings
     private let packages: PackageCaches
     private let caches: CacheFindings
+    private let node: NodeModulesFindings
 
     public init(files: any FileReading, runner: any ProcessRunning, home: URL = .homeDirectory) {
         docker = DockerFindings(files: files, runner: runner, home: home)
@@ -16,6 +17,7 @@ public struct DiskScanner: Scanning {
         ide = IDEFindings(files: files, home: home)
         packages = PackageCaches(runner: runner, home: home)
         caches = CacheFindings(files: files, home: home)
+        node = NodeModulesFindings(files: files, home: home)
     }
 
     public func scan() -> AsyncThrowingStream<ScanEvent, any Error> {
@@ -24,6 +26,7 @@ public struct DiskScanner: Scanning {
         let ide = ide
         let packages = packages
         let caches = caches
+        let node = node
 
         return AsyncThrowingStream { continuation in
             let task = Task {
@@ -57,6 +60,12 @@ public struct DiskScanner: Scanning {
                     reportedCaches.claimed = editors.flatMap { ($0.children ?? []).flatMap(\.paths) }
 
                     for finding in try reportedCaches.collect() {
+                        continuation.yield(.finding(finding))
+                    }
+
+                    continuation.yield(.progress(path: "node_modules", fraction: nil))
+
+                    for finding in try node.collect() {
                         continuation.yield(.finding(finding))
                     }
 

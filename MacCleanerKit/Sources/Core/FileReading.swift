@@ -6,4 +6,23 @@ public protocol FileReading: Sendable {
     func data(at url: URL) throws -> Data
     func canOpen(_ url: URL) -> Bool
     func allocatedSize(of url: URL) throws -> SizeMeasurement
+    func directories(named name: String, in root: URL, excluding excluded: [URL]) throws -> [URL]
+}
+
+extension FileReading {
+    public func directories(named name: String, in root: URL, excluding excluded: [URL]) throws -> [URL] {
+        let skipped = Set(excluded.map(\.standardizedFileURL.pathComponents))
+
+        return try ((try? contents(of: root)) ?? []).flatMap { url -> [URL] in
+            try Task.checkCancellation()
+
+            let last = url.lastPathComponent
+
+            guard !last.hasPrefix("."), url.pathExtension != "app",
+                !skipped.contains(url.standardizedFileURL.pathComponents)
+            else { return [] }
+
+            return last == name ? [url] : try directories(named: name, in: url, excluding: excluded)
+        }
+    }
 }

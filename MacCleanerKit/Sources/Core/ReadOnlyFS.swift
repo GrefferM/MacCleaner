@@ -25,6 +25,34 @@ public struct ReadOnlyFS: FileReading {
         return true
     }
 
+    public func directories(named name: String, in root: URL, excluding excluded: [URL]) throws -> [URL] {
+        let skipped = Set(excluded.map(\.standardizedFileURL.pathComponents))
+
+        let enumerator = FileManager.default.enumerator(
+            at: root,
+            includingPropertiesForKeys: [.isDirectoryKey],
+            options: [.skipsHiddenFiles, .skipsPackageDescendants],
+            errorHandler: { _, _ in true }
+        )
+
+        var found: [URL] = []
+
+        while let url = enumerator?.nextObject() as? URL {
+            try Task.checkCancellation()
+
+            guard (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true else { continue }
+
+            if skipped.contains(url.standardizedFileURL.pathComponents) {
+                enumerator?.skipDescendants()
+            } else if url.lastPathComponent == name {
+                found.append(url)
+                enumerator?.skipDescendants()
+            }
+        }
+
+        return found
+    }
+
     public func allocatedSize(of url: URL) throws -> SizeMeasurement {
         let root = try url.resourceValues(forKeys: Self.sizeKeys)
 

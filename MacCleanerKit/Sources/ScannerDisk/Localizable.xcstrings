@@ -606,6 +606,17 @@
         }
       }
     },
+    "fact.lock.file": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lock-файл"
+          }
+        }
+      }
+    },
     "fact.match": {
       "extractionState": "manual",
       "localizations": {
@@ -624,6 +635,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Власник"
+          }
+        }
+      }
+    },
+    "fact.project": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проєкт"
           }
         }
       }
@@ -921,6 +943,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Папки %1$(name)@: кеші, налаштування й логи цієї версії IDE."
+          }
+        }
+      }
+    },
+    "node.lock.missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "немає"
+          }
+        }
+      }
+    },
+    "node.lock.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поруч є %1$(lock)@, тож нове встановлення поверне ті самі версії залежностей."
+          }
+        }
+      }
+    },
+    "node.no.lock.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lock-файлу немає: нове встановлення може взяти інші версії залежностей."
+          }
+        }
+      }
+    },
+    "node.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Залежності проєкту %1$(project)@, встановлені менеджером пакетів."
           }
         }
       }
