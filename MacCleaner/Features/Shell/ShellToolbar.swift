@@ -1,9 +1,11 @@
+import Core
 import SwiftUI
 
 struct ShellToolbar: ToolbarContent {
     let scanTitle: LocalizedStringResource
     let scanChoices: [Screen]
     let canScan: Bool
+    let filter: Binding<Safety?>?
     let isScanning: Bool
     let hasInspector: Bool
     @Binding var isInspectorPresented: Bool
@@ -15,6 +17,12 @@ struct ShellToolbar: ToolbarContent {
     private static let scanSymbol = "arrow.clockwise"
 
     var body: some ToolbarContent {
+        if let filter {
+            ToolbarItem {
+                SafetyFilterMenu(selection: filter)
+            }
+        }
+
         ToolbarItem {
             if isScanning {
                 Button(action: onStop) {

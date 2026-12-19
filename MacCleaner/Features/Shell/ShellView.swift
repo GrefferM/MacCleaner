@@ -10,12 +10,14 @@ struct ShellView: View {
     @State private var searchText = ""
     @State private var focus: Finding.ID?
     @State private var selectedFinding: Finding.ID?
+    @State private var safetyFilter: Safety?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     nonisolated private static let compactWidth: CGFloat = 1100
 
-    init(screen: Screen = .overview) {
+    init(screen: Screen = .overview, filter: Safety? = nil) {
         _selection = State(initialValue: screen)
+        _safetyFilter = State(initialValue: filter)
     }
 
     private var screen: Screen { selection ?? .overview }
@@ -87,6 +89,7 @@ struct ShellView: View {
                     scanTitle: screen.scanTitle,
                     scanChoices: screen.scannerID == nil ? Screen.scanners : [],
                     canScan: store.canScan(screen.scannerIDs),
+                    filter: screen == .disk ? $safetyFilter : nil,
                     isScanning: store.isScanning,
                     hasInspector: canShowInspector,
                     isInspectorPresented: $isInspectorPresented,
@@ -121,7 +124,7 @@ struct ShellView: View {
         case .overview:
             OverviewView(onScan: scan, onOpen: { selection = $0 }, onFocus: open)
         case .disk:
-            DiskView(focus: focus, selection: $selectedFinding, onScan: scan)
+            DiskView(focus: focus, selection: $selectedFinding, filter: $safetyFilter, onScan: scan)
                 .padding(Spacing.large)
         case .installed, .leftovers, .background, .system, .report:
             EmptyState(

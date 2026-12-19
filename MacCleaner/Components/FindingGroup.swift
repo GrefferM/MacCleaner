@@ -2,6 +2,8 @@ import Core
 import SwiftUI
 
 struct FindingGroup: Identifiable {
+    typealias Matched = (findings: [Finding], contexts: [Finding.ID: [Finding]])
+
     let id: String
     let title: String
     let color: Color
@@ -20,7 +22,31 @@ struct FindingGroup: Identifiable {
         return known.isEmpty ? nil : known.reduce(0, +)
     }
 
-    static func byCategory(_ findings: [Finding]) -> [FindingGroup] {
+    static func matching(_ findings: [Finding], _ level: Safety) -> Matched {
+        var members: [Finding] = []
+        var contexts: [Finding.ID: [Finding]] = [:]
+
+        for finding in findings {
+            guard let children = finding.children else {
+                if finding.safety == level {
+                    members.append(finding)
+                }
+
+                continue
+            }
+
+            let matching = children.filter { $0.safety == level }
+
+            if !matching.isEmpty {
+                members.append(finding)
+                contexts[finding.id] = matching
+            }
+        }
+
+        return (members, contexts)
+    }
+
+    static func byCategory(_ findings: [Finding], contexts: [Finding.ID: [Finding]] = [:]) -> [FindingGroup] {
         DiskCategory.allCases.compactMap { category in
             let members = findings.filter { ($0.category ?? .other) == category }
 
@@ -30,32 +56,16 @@ struct FindingGroup: Identifiable {
                 id: "group.\(category)",
                 title: String(localized: category.title),
                 color: category.color,
-                findings: members
+                findings: members,
+                contexts: contexts,
+                showsSize: !members.contains { contexts[$0.id] != nil }
             )
         }
     }
 
-    static func bySafety(_ findings: [Finding]) -> [FindingGroup] {
-        Safety.allCases.compactMap { level in
-            var members: [Finding] = []
-            var contexts: [Finding.ID: [Finding]] = [:]
-
-            for finding in findings {
-                guard let children = finding.children else {
-                    if finding.safety == level {
-                        members.append(finding)
-                    }
-
-                    continue
-                }
-
-                let matching = children.filter { $0.safety == level }
-
-                if !matching.isEmpty {
-                    members.append(finding)
-                    contexts[finding.id] = matching
-                }
-            }
+    static func bySafety(_ findings: [Finding], levels: [Safety] = Safety.allCases) -> [FindingGroup] {
+        levels.compactMap { level in
+            let (members, contexts) = matching(findings, level)
 
             guard !members.isEmpty else { return nil }
 

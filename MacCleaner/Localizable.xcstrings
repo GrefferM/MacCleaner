@@ -342,6 +342,28 @@
         }
       }
     },
+    "disk.filter.empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Немає знахідок рівня «%1$(level)@»"
+          }
+        }
+      }
+    },
+    "disk.filter.empty.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканер не знайшов нічого з цим рівнем. Вибери інший рівень у фільтрі або покажи всі."
+          }
+        }
+      }
+    },
     "disk.findings.count": {
       "extractionState": "manual",
       "localizations": {
@@ -377,6 +399,17 @@
         }
       }
     },
+    "disk.findings.filtered": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(count)lld з фільтром"
+          }
+        }
+      }
+    },
     "disk.metric.largest": {
       "extractionState": "manual",
       "localizations": {
@@ -384,6 +417,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "найбільше: %1$(category)@"
+          }
+        }
+      }
+    },
+    "disk.metric.largest.filtered": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "найбільше з фільтром: %1$(category)@"
+          }
+        }
+      }
+    },
+    "disk.metric.reclaimable.filtered": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "можна звільнити з фільтром"
           }
         }
       }
@@ -406,6 +461,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сканер Диска не знайшов нічого з того, що вже вміє рахувати: Docker, Xcode і кеші."
+          }
+        }
+      }
+    },
+    "filter.all": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Усі рівні"
+          }
+        }
+      }
+    },
+    "filter.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рівень безпечності"
+          }
+        }
+      }
+    },
+    "filter.show.all": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показати всі рівні"
           }
         }
       }

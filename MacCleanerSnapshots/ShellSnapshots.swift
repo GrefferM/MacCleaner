@@ -1,3 +1,4 @@
+import Core
 @testable import MacCleaner
 import Testing
 
@@ -63,6 +64,13 @@ struct ShellSnapshots {
         let scanner = StubScanner(id: .disk, findings: SampleFindings.docker + SampleFindings.developer)
 
         try await Snapshot.record("shell-disk-findings", content: ShellFixture.shell(.disk, scanners: [scanner]))
+    }
+
+    @Test func diskFiltered() async throws {
+        let scanner = StubScanner(id: .disk, findings: SampleFindings.docker + SampleFindings.developer)
+        let shell = ShellFixture.shell(.disk, scanners: [scanner], filter: .safe)
+
+        try await Snapshot.record("shell-disk-filtered", content: shell)
     }
 
     @Test func installed() async throws {

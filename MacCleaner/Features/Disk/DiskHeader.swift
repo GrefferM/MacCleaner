@@ -4,10 +4,17 @@ import SwiftUI
 struct DiskHeader: View {
     let findings: [Finding]
     let volume: VolumeUsage?
+    var filtered: [FindingGroup]?
 
     private static let barGap: CGFloat = 14
 
-    private var largest: FindingGroup? { FindingGroup.byCategory(findings).byReclaimable.first }
+    private var largest: FindingGroup? { (filtered ?? FindingGroup.byCategory(findings)).byReclaimable.first }
+
+    private var reclaimable: Int64 {
+        guard let filtered else { return findings.reclaimableBytes }
+
+        return filtered.reduce(0) { $0 + ($1.reclaimable ?? 0) }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Self.barGap) {
@@ -19,12 +26,17 @@ struct DiskHeader: View {
                     )
                 }
 
-                MetricView(value: findings.reclaimableBytes.fileSize, caption: .resultReclaimable)
+                MetricView(
+                    value: reclaimable.fileSize,
+                    caption: filtered == nil ? .resultReclaimable : .diskMetricReclaimableFiltered
+                )
 
                 if let largest {
                     MetricView(
                         value: (largest.reclaimable ?? largest.size).fileSize,
-                        caption: .diskMetricLargest(category: largest.title)
+                        caption: filtered == nil
+                            ? .diskMetricLargest(category: largest.title)
+                            : .diskMetricLargestFiltered(category: largest.title)
                     )
                 }
             }
