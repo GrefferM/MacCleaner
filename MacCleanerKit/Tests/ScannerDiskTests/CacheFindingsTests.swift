@@ -95,7 +95,7 @@ struct CacheFindingsTests {
     @Test func unknownCachesNeedReview() throws {
         let titles = [
             "swiftbox", "dotspace", "photon", "kolibri", "ms-stagehand-mcp", "photon-builder",
-            "GeoServices", "plainscript", "venvbox", "Surfium",
+            "plainscript", "venvbox", "Surfium",
         ]
 
         for title in titles {
@@ -106,11 +106,56 @@ struct CacheFindingsTests {
         }
     }
 
-    @Test func skipsAppleCachesAndEmptyFolders() throws {
-        let titles = try findings().flatMap { [$0] + ($0.children ?? []) }.map(\.title)
+    @Test func macOSComponentCachesAreProtected() throws {
+        for title in ["askpermissiond", "GameKit", "softwareupdate", "PassKit", "GeoServices"] {
+            let cache = try finding(title)
 
-        #expect(!titles.contains { $0.hasPrefix("com.apple.") })
-        #expect(!titles.contains("TrickPlay"))
+            #expect(cache.safety == .protected, "\(title)")
+            #expect(cache.owner == .macOS, "\(title)")
+            #expect(cache.reclaimable == 0, "\(title)")
+        }
+
+        let facts = try #require(try finding("softwareupdate").facts.first?.facts)
+
+        #expect(facts.map(\.value) == ["macOS", "назва збігається з компонентом macOS /usr/sbin/softwareupdate"])
+    }
+
+    @Test func componentStartedByLaunchdIsFound() throws {
+        let match = try finding("askpermissiond").facts.first?.facts.last?.value
+
+        #expect(match?.hasSuffix("/AskPermission.framework/Versions/A/Resources/askpermissiond") == true)
+    }
+
+    @Test func cacheOfMacOSToolNeedsReview() throws {
+        let swiftpm = try finding("org.swift.swiftpm")
+
+        #expect(swiftpm.safety == .review)
+        #expect(swiftpm.owner == .tool("swift"))
+        #expect(swiftpm.flags.isEmpty)
+        let facts = swiftpm.facts.first?.facts.map(\.value)
+
+        #expect(facts == ["swift, інструмент macOS", "за інструментом macOS у /usr/bin"])
+    }
+
+    @Test func macOSToolMustBeWholePartOfName() throws {
+        let index = OwnerIndex(files: try SampleMac.files(), home: SampleMac.home)
+
+        #expect(index.owner(of: "ARFileCache") == .unknown)
+    }
+
+    @Test func appleCachesAreProtected() throws {
+        let apple = try findings().filter { $0.title.hasPrefix("com.apple.") }
+
+        #expect(apple.count == 12)
+        #expect(apple.allSatisfy { $0.safety == .protected && $0.owner == .macOS && $0.reclaimable == 0 })
+
+        let facts = try finding("com.apple.python").facts.first?.facts.map(\.value)
+
+        #expect(facts == ["macOS", "ідентифікатор Apple (com.apple.…)"])
+    }
+
+    @Test func skipsEmptyFolders() throws {
+        #expect(try !findings().map(\.title).contains("TrickPlay"))
     }
 
     @Test func allFindingsAreDiskCaches() throws {

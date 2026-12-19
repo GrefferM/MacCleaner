@@ -6,8 +6,11 @@ enum SampleMac {
 
     private static let units: [Character: Double] = ["B": 1, "K": 1_024, "M": 1_048_576, "G": 1_073_741_824]
 
-    static func files() throws -> StubFiles {
-        StubFiles(sizes: try caches().merging(try bins()) { $1 }, files: try apps())
+    static func files(extra: [URL: Int64] = [:]) throws -> StubFiles {
+        let files = try apps().merging(try launchd()) { $1 }.merging(try system()) { $1 }
+        let sizes = try caches().merging(try bins()) { $1 }.merging(extra) { $1 }
+
+        return StubFiles(sizes: sizes, files: files)
     }
 
     static func caches() throws -> [URL: Int64] {
@@ -29,6 +32,20 @@ enum SampleMac {
 
             files[URL(filePath: "/Applications/\(columns[0])/Contents/Info.plist")] = data
         }
+    }
+
+    private static func launchd() throws -> [URL: Data] {
+        try lines("launchd").reduce(into: [:]) { files, line in
+            let columns = line.split(separator: " ", maxSplits: 1).map(String.init)
+            let plist = ["Program": columns[1]]
+            let data = try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
+
+            files[URL(filePath: columns[0])] = data
+        }
+    }
+
+    private static func system() throws -> [URL: Data] {
+        try lines("system-paths").reduce(into: [:]) { $0[URL(filePath: $1)] = Data() }
     }
 
     private static func bins() throws -> [URL: Int64] {

@@ -2,9 +2,12 @@ import Core
 import Foundation
 
 struct StubRunner: ProcessRunning {
-    let result: Result<Data, CommandError>
+    var result: Result<Data, CommandError> = .failure(.notInstalled)
+    var outputs: [AllowedCommand: String] = [:]
 
     func run(_ command: AllowedCommand) async throws -> CommandOutput {
-        CommandOutput(status: 0, stdout: try result.get(), stderr: Data())
+        let stdout = try outputs[command].map { Data($0.utf8) } ?? result.get()
+
+        return CommandOutput(status: 0, stdout: stdout, stderr: Data())
     }
 }

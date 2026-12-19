@@ -5,8 +5,16 @@ enum CacheOwner: Hashable, Sendable {
         case vendor
     }
 
+    enum ToolMatch: Hashable, Sendable {
+        case exact
+        case similar
+        case system
+    }
+
     case apps([InstalledApp], AppMatch)
-    case tool(name: String, location: String, isExact: Bool)
+    case tool(name: String, location: String, match: ToolMatch)
+    case macOS(name: String, path: String)
+    case reported(tool: String, command: String)
     case missingApp(bundleID: String)
     case system
     case unknown

@@ -45,6 +45,28 @@
         }
       }
     },
+    "cache.macos.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кешем керує сама macOS, тож чіпати його не варто."
+          }
+        }
+      }
+    },
+    "cache.macos.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кеш компонента macOS %1$(name)@."
+          }
+        }
+      }
+    },
     "cache.match.app.name": {
       "extractionState": "manual",
       "localizations": {
@@ -52,6 +74,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "за назвою програми"
+          }
+        }
+      }
+    },
+    "cache.match.apple.id": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ідентифікатор Apple (com.apple.…)"
           }
         }
       }
@@ -67,6 +100,17 @@
         }
       }
     },
+    "cache.match.macos": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "назва збігається з компонентом macOS %1$(path)@"
+          }
+        }
+      }
+    },
     "cache.match.missing.app": {
       "extractionState": "manual",
       "localizations": {
@@ -74,6 +118,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "ідентифікатор програми, якої немає в /Applications"
+          }
+        }
+      }
+    },
+    "cache.match.reported": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "шлях назвав сам інструмент: %1$(command)@"
+          }
+        }
+      }
+    },
+    "cache.match.system.tool": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "за інструментом macOS у %1$(location)@"
           }
         }
       }
@@ -122,6 +188,17 @@
         }
       }
     },
+    "cache.owner.macos": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS"
+          }
+        }
+      }
+    },
     "cache.owner.missing": {
       "extractionState": "manual",
       "localizations": {
@@ -129,6 +206,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "немає (очікувався %1$(id)@)"
+          }
+        }
+      }
+    },
+    "cache.owner.system.tool": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(name)@, інструмент macOS"
           }
         }
       }
@@ -151,6 +239,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "не визначено"
+          }
+        }
+      }
+    },
+    "cache.reported.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шлях до кешу назвав сам інструмент; він завантажить і збере все знову, втрата лише в часі."
+          }
+        }
+      }
+    },
+    "cache.system.tool.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Інструмент входить до macOS, тож кеш може належати програмі, яка його викликає. Перед очищенням перевір, чия це папка."
           }
         }
       }

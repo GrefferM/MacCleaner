@@ -12,5 +12,6 @@ public enum Owner: Hashable, Sendable {
     case apps([App])
     case tool(String)
     case missingApp(String)
+    case macOS
     case unknown
 }

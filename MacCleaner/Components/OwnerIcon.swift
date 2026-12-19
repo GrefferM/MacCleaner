@@ -45,6 +45,8 @@ struct OwnerIcon: View {
             .symbol(hasMissingSymbol ? missingSymbol : fallback, isPlated: !hasMissingSymbol)
         case .unknown:
             .symbol("questionmark.folder", isPlated: true)
+        case .macOS:
+            .symbol("apple.logo", isPlated: true)
         case nil:
             .symbol(fallback, isPlated: true)
         }
