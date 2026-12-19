@@ -1,0 +1,51 @@
+import Core
+import Foundation
+@testable import ScannerDisk
+import Testing
+
+struct DockerFindingsTests {
+    private let home = URL(filePath: "/Users/test")
+
+    private var diskImage: URL {
+        home.appending(path: "Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw")
+    }
+
+    private func findings(_ result: Result<Data, CommandError>, sizes: [URL: Int64] = [:]) async throws -> [Finding] {
+        let docker = DockerFindings(files: StubFiles(sizes: sizes), runner: StubRunner(result: result), home: home)
+
+        return try await docker.collect()
+    }
+
+    @Test func mapsRealUsageToFindings() async throws {
+        let result = try await findings(.success(Fixture.data("docker-system-df", "jsonl")))
+
+        #expect(result.map(\.title) == ["Образи", "Контейнери", "Томи", "Кеш збірки"])
+        #expect(result.map(\.safety) == [.review, .review, .risky, .safe])
+        #expect(result.map(\.reclaimable) == [3_200_000_000, 850_000_000, 240_000_000, 2_100_000_000])
+        #expect(result.allSatisfy { $0.scanner == .disk && $0.category == .docker && $0.group == "Docker" })
+    }
+
+    @Test func notInstalledWithoutDiskImageGivesNothing() async throws {
+        #expect(try await findings(.failure(.notInstalled)).isEmpty)
+    }
+
+    @Test func notInstalledWithDiskImageShowsIt() async throws {
+        let result = try await findings(.failure(.notInstalled), sizes: [diskImage: 87_800_000_000])
+
+        #expect(result.map(\.size) == [87_800_000_000])
+    }
+
+    @Test func failedCommandFallsBackToDiskImage() async throws {
+        let failure = CommandError.failed(status: 1, message: "Cannot connect to the Docker daemon")
+        let result = try await findings(.failure(failure), sizes: [diskImage: 64_000_000_000])
+
+        #expect(result.count == 1)
+        #expect(result.first?.size == 64_000_000_000)
+        #expect(result.first?.reclaimable == nil)
+        #expect(result.first?.safety == .risky)
+    }
+
+    @Test func failedCommandWithoutDiskImageGivesNothing() async throws {
+        #expect(try await findings(.failure(.timedOut)).isEmpty)
+    }
+}

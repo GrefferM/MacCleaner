@@ -1,0 +1,96 @@
+import Foundation
+
+public struct ProcessRunner: ProcessRunning {
+    private let files: any FileReading
+    private let timeout: Duration
+
+    public init(files: any FileReading, timeout: Duration = .seconds(30)) {
+        self.files = files
+        self.timeout = timeout
+    }
+
+    @concurrent
+    public func run(_ command: AllowedCommand) async throws -> CommandOutput {
+        let candidates = command.executables.map { URL(filePath: $0) }
+
+        guard let executable = candidates.first(where: files.exists) else {
+            throw CommandError.notInstalled
+        }
+
+        let timeout = timeout
+
+        let output = try await withThrowingTaskGroup(of: CommandOutput.self) { group in
+            group.addTask { try await Self.execute(executable, arguments: command.arguments) }
+
+            group.addTask {
+                try await Task.sleep(for: timeout)
+
+                throw CommandError.timedOut
+            }
+
+            defer { group.cancelAll() }
+
+            guard let first = try await group.next() else { throw CommandError.timedOut }
+
+            return first
+        }
+
+        guard output.status == 0 else {
+            let message = String(bytes: output.stderr, encoding: .utf8) ?? ""
+
+            throw CommandError.failed(status: output.status, message: message)
+        }
+
+        return output
+    }
+
+    @concurrent
+    private static func execute(_ executable: URL, arguments: [String]) async throws -> CommandOutput {
+        let process = Process()
+        let stdout = Pipe()
+        let stderr = Pipe()
+
+        process.executableURL = executable
+        process.arguments = arguments
+        process.environment = environment
+        process.standardInput = FileHandle.nullDevice
+        process.standardOutput = stdout
+        process.standardError = stderr
+
+        return try await withTaskCancellationHandler {
+            async let out = drain(stdout)
+            async let err = drain(stderr)
+
+            let status: Int32 = try await withCheckedThrowingContinuation { continuation in
+                process.terminationHandler = { continuation.resume(returning: $0.terminationStatus) }
+
+                do {
+                    try process.run()
+                } catch {
+                    process.terminationHandler = nil
+                    try? stdout.fileHandleForWriting.close()
+                    try? stderr.fileHandleForWriting.close()
+                    continuation.resume(throwing: error)
+                }
+            }
+
+            return await CommandOutput(status: status, stdout: out, stderr: err)
+        } onCancel: {
+            process.terminate()
+        }
+    }
+
+    @concurrent
+    private static func drain(_ pipe: Pipe) async -> Data {
+        (try? pipe.fileHandleForReading.readToEnd()) ?? Data()
+    }
+
+    private static var environment: [String: String] {
+        [
+            "PATH": "/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin",
+            "HOME": URL.homeDirectory.path(percentEncoded: false),
+            "HOMEBREW_NO_AUTO_UPDATE": "1",
+            "LANG": "en_US.UTF-8",
+        ]
+    }
+}

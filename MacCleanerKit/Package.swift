@@ -1,14 +1,22 @@
 // swift-tools-version: 6.2
+
 import PackageDescription
 
 let package = Package(
     name: "MacCleanerKit",
+    defaultLocalization: "uk",
     platforms: [.macOS("27.0")],
     products: [
-        .library(name: "MacCleanerKit", targets: ["Core"])
+        .library(name: "MacCleanerKit", targets: ["Core", "ScannerDisk"])
     ],
     targets: [
-        .target(name: "Core"),
+        .target(name: "Core", resources: [.process("Localizable.xcstrings")]),
+        .target(name: "ScannerDisk", dependencies: ["Core"], resources: [.process("Localizable.xcstrings")]),
         .testTarget(name: "CoreTests", dependencies: ["Core"]),
+        .testTarget(
+            name: "ScannerDiskTests",
+            dependencies: ["ScannerDisk"],
+            resources: [.copy("Fixtures")]
+        ),
     ]
 )

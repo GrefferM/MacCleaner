@@ -1,0 +1,28 @@
+{
+  "sourceLanguage": "uk",
+  "strings": {
+    "safety.leftover.without.evidence": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доказів, що це залишок, не знайдено, тому рівень не вище «Перевір». %(reason)@"
+          }
+        }
+      }
+    },
+    "safety.unassessed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Призначення не встановлено, тому за замовчуванням не чіпати."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.1"
+}

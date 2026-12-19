@@ -11,13 +11,14 @@ public enum SafetyPolicy {
 
     private static let unknown = SafetyVerdict(
         level: .protected,
-        reason: "Призначення не встановлено, тому за замовчуванням не чіпати."
+        reason: String(localized: .safetyUnassessed)
     )
 
     private static let rules: [Rule] = [unassessed, leftoverWithoutEvidence, accepted]
 
     public static func assess(_ proposal: SafetyProposal?, scanner: ScannerID, hasEvidence: Bool) -> SafetyVerdict {
         let assessment = Assessment(proposal: proposal, scanner: scanner, hasEvidence: hasEvidence)
+
         return rules.lazy.compactMap { $0(assessment) }.first ?? unknown
     }
 
@@ -25,6 +26,7 @@ public enum SafetyPolicy {
         guard let proposal = assessment.proposal,
             !proposal.reason.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         else { return unknown }
+
         return nil
     }
 
@@ -32,9 +34,10 @@ public enum SafetyPolicy {
         guard assessment.scanner == .leftovers, !assessment.hasEvidence,
             let proposal = assessment.proposal, proposal.level < .review
         else { return nil }
+
         return SafetyVerdict(
             level: .review,
-            reason: "Доказів, що це залишок, не знайдено, тому рівень не вище «Перевір». \(proposal.reason)"
+            reason: String(localized: .safetyLeftoverWithoutEvidence(reason: proposal.reason))
         )
     }
 

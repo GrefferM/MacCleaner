@@ -1,0 +1,314 @@
+{
+  "sourceLanguage": "uk",
+  "strings": {
+    "docker.cache.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кеш відтвориться при наступній збірці; втрата лише в часі."
+          }
+        }
+      }
+    },
+    "docker.cache.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проміжні шари збірок образів."
+          }
+        }
+      }
+    },
+    "docker.cache.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кеш збірки"
+          }
+        }
+      }
+    },
+    "docker.cli.missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команду docker не знайдено"
+          }
+        }
+      }
+    },
+    "docker.containers.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зупинені контейнери можуть містити зміни, яких немає в образі."
+          }
+        }
+      }
+    },
+    "docker.containers.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Створені з образів контейнери, разом із зупиненими."
+          }
+        }
+      }
+    },
+    "docker.containers.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Контейнери"
+          }
+        }
+      }
+    },
+    "docker.disk.image.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл містить усі дані Docker, зокрема томи з базами. Видалення знищить їх разом."
+          }
+        }
+      }
+    },
+    "docker.disk.image.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker не запущений: розкладка недоступна"
+          }
+        }
+      }
+    },
+    "docker.disk.image.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker не відповів, тому видно лише, скільки займає віртуальний диск з усіма образами, контейнерами й томами. Що з цього можна звільнити, порахує лише Docker: запусти його й проскануй знову."
+          }
+        }
+      }
+    },
+    "docker.disk.image.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Віртуальний диск Docker"
+          }
+        }
+      }
+    },
+    "docker.images.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Невикористані образи завантажаться знову при наступному pull чи збірці."
+          }
+        }
+      }
+    },
+    "docker.images.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шаблони, з яких запускаються контейнери."
+          }
+        }
+      }
+    },
+    "docker.images.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Образи"
+          }
+        }
+      }
+    },
+    "docker.usage.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(total)lld шт., використовується %2$(active)lld"
+          }
+        }
+      }
+    },
+    "docker.volumes.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Томи зберігають дані баз і сервісів; втрата незворотна."
+          }
+        }
+      }
+    },
+    "docker.volumes.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Постійні дані контейнерів: бази, файли сервісів."
+          }
+        }
+      }
+    },
+    "docker.volumes.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Томи"
+          }
+        }
+      }
+    },
+    "fact.active": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використовується"
+          }
+        }
+      }
+    },
+    "fact.found.by": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Знайдено через"
+          }
+        }
+      }
+    },
+    "fact.reason": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Причина"
+          }
+        }
+      }
+    },
+    "fact.reclaimable": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Можна звільнити"
+          }
+        }
+      }
+    },
+    "fact.size": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Займає"
+          }
+        }
+      }
+    },
+    "fact.source": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Джерело"
+          }
+        }
+      }
+    },
+    "fact.total": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Усього"
+          }
+        }
+      }
+    },
+    "facts.amount": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скільки"
+          }
+        }
+      }
+    },
+    "facts.origin": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звідки"
+          }
+        }
+      }
+    },
+    "facts.without.breakdown": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чому без розкладки"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.1"
+}

@@ -9,6 +9,7 @@ public struct Finding: Identifiable, Sendable {
     public let category: DiskCategory?
     public let paths: [URL]
     public let size: Int64?
+    public let reclaimable: Int64?
     public let load: Load?
     public let lastChange: Date?
     public let source: Source
@@ -31,6 +32,7 @@ public struct Finding: Identifiable, Sendable {
         category: DiskCategory? = nil,
         paths: [URL] = [],
         size: Int64? = nil,
+        reclaimable: Int64? = nil,
         load: Load? = nil,
         lastChange: Date? = nil,
         source: Source = .unknown,
@@ -42,6 +44,7 @@ public struct Finding: Identifiable, Sendable {
         proposal: SafetyProposal? = nil
     ) {
         let verdict = SafetyPolicy.assess(proposal, scanner: scanner, hasEvidence: !evidence.isEmpty)
+
         self.id = id
         self.scanner = scanner
         self.group = group
@@ -51,6 +54,7 @@ public struct Finding: Identifiable, Sendable {
         self.category = category
         self.paths = paths
         self.size = size
+        self.reclaimable = reclaimable
         self.load = load
         self.lastChange = lastChange
         self.source = source

@@ -1,9 +1,9 @@
+import AppKit
 import Core
 import SwiftUI
 
 struct ShellView: View {
     @Environment(ScanStore.self) private var store
-    @Environment(\.scenePhase) private var scenePhase
     @State private var selection: Screen?
     @State private var isInspectorPresented = true
     @State private var isCompact = false
@@ -84,8 +84,8 @@ struct ShellView: View {
         } action: { isCompact in
             self.isCompact = isCompact
         }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .active {
+        .task {
+            for await _ in NotificationCenter.default.notifications(named: NSApplication.didBecomeActiveNotification) {
                 store.refreshAccess()
             }
         }
