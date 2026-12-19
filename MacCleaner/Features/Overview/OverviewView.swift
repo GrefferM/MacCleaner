@@ -19,7 +19,7 @@ struct OverviewView: View {
             return FindingGroup(
                 id: "group.\(id)",
                 title: String(localized: Screen(id).title),
-                color: .textTertiary,
+                color: .textSecondary,
                 symbol: Screen(id).symbol,
                 findings: findings
             )
@@ -28,15 +28,7 @@ struct OverviewView: View {
         return (disk + others).filter { $0.size > 0 }.byReclaimable
     }
 
-    private var diskSegments: [DiskBar.Segment] {
-        let disk = store.findings(for: .disk)
-
-        return DiskCategory.allCases.compactMap { category in
-            let bytes = disk.filter { $0.category == category }.reduce(0) { $0 + ($1.size ?? 0) }
-
-            return bytes > 0 ? DiskBar.Segment(category: category, bytes: bytes) : nil
-        }
-    }
+    private var diskSegments: [DiskBar.Segment] { DiskBar.segments(for: store.findings(for: .disk)) }
 
     var body: some View {
         ScrollView {

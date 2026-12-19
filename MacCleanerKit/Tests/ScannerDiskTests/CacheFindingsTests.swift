@@ -13,12 +13,20 @@ struct CacheFindingsTests {
     }
 
     @Test func toolCachesAreSafe() throws {
-        for title in ["projector", "uv", "Homebrew", "pip", "node-gyp", "Stencilry", "gopls", "goimports", "SwiftLint"] {
+        for title in ["projector", "uv", "pip", "node-gyp", "Stencilry", "gopls", "goimports", "SwiftLint"] {
             let cache = try finding(title)
 
             #expect(cache.safety == .safe, "\(title)")
             #expect(cache.reclaimable == cache.size, "\(title)")
         }
+    }
+
+    @Test func folderOnlySimilarToToolNeedsReview() throws {
+        let homebrew = try finding("Homebrew")
+
+        #expect(homebrew.safety == .review)
+        #expect(homebrew.owner == .tool("brew"))
+        #expect(homebrew.facts.first?.facts.last?.value == "назва лише схожа на інструмент brew у /opt/homebrew/bin")
     }
 
     @Test func installedAppCachesNeedReview() throws {
@@ -50,6 +58,22 @@ struct CacheFindingsTests {
         let leftover = try finding("org.beacon.libbeacon").facts.first?.facts.first?.value
 
         #expect(leftover == "немає (очікувався org.beacon.libbeacon)")
+    }
+
+    @Test func ownerKindIsPassedToFinding() throws {
+        #expect(try finding("uv").owner == .tool("uv"))
+        #expect(try finding("Globex").owner == .apps([Owner.App(name: "Globex Surfer", bundleID: "com.globex.Surfer")]))
+        #expect(try finding("com.globex.weightless").owner == .missingApp("com.globex.weightless"))
+        #expect(try finding("swiftbox").owner == .unknown)
+        #expect(try finding("JetBrains").owner.map { if case let .apps(apps) = $0 { apps.count } else { 0 } } == 3)
+    }
+
+    @Test func unknownOwnerIsExplained() throws {
+        let facts = try #require(try finding("swiftbox").facts.first?.facts)
+
+        #expect(facts.map(\.value) == [
+            "не визначено", "назва не збігається з жодною встановленою програмою чи інструментом командного рядка",
+        ])
     }
 
     @Test func vendorFolderBelongsToAllItsApps() throws {

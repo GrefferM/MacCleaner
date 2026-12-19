@@ -51,6 +51,61 @@ enum SampleFindings {
         ]),
     ]
 
+    static let inspected = [
+        CacheSample(
+            title: "projector",
+            path: ".cache/projector",
+            size: 6_228_000_000,
+            safety: .safe,
+            summary: "Кеш інструмента projector: завантажені пакети й проміжні файли.",
+            owner: "projector, інструмент командного рядка",
+            match: "за інструментом у /opt/homebrew/bin",
+            reason: "Інструмент відтворить кеш сам; втрата лише в часі.",
+            ownerKind: .tool("projector")
+        ),
+        CacheSample(
+            title: "JetBrains",
+            path: "Library/Caches/JetBrains",
+            size: 10_737_000_000,
+            safety: .review,
+            summary: "Кеш програми JetBrains.",
+            owner: "CLion, PhpStorm, RubyMine",
+            match: "за виробником в ідентифікаторі com.jetbrains.clion, com.jetbrains.phpstorm, "
+                + "com.jetbrains.RubyMine",
+            reason: "Програма відтворить кеш сама, але перед очищенням її краще закрити: "
+                + "деякі програми тримають тут сесії.",
+            ownerKind: .apps([
+                Owner.App(name: "CLion", bundleID: "com.jetbrains.clion"),
+                Owner.App(name: "PhpStorm", bundleID: "com.jetbrains.phpstorm"),
+                Owner.App(name: "RubyMine", bundleID: "com.jetbrains.RubyMine"),
+            ])
+        ),
+        CacheSample(
+            title: "com.globex.weightless",
+            path: "Library/Caches/com.globex.weightless",
+            size: 433_000_000,
+            safety: .review,
+            summary: "Кеш програми з ідентифікатором com.globex.weightless, якої на цьому Mac немає.",
+            owner: "немає (очікувався com.globex.weightless)",
+            match: "ідентифікатор програми, якої немає в /Applications",
+            reason: "Програму не знайдено, схоже на залишок; перевір, чи вона не встановлена деінде.",
+            ownerKind: .missingApp("com.globex.weightless"),
+            flags: [.ownerMissing]
+        ),
+        CacheSample(
+            title: "swiftbox",
+            path: ".cache/swiftbox",
+            size: 2_684_000_000,
+            safety: .review,
+            summary: "Папка кешу swiftbox, власника якої не вдалося визначити.",
+            owner: "не визначено",
+            match: "назва не збігається з жодною встановленою програмою чи інструментом командного рядка",
+            reason: "Власника не знайдено, але папка лежить серед кешів.",
+            ownerKind: .unknown
+        ),
+    ]
+    .map(\.finding)
+
     private static func location(
         _ title: String,
         _ path: String,
@@ -92,6 +147,42 @@ enum SampleFindings {
             size: size,
             reclaimable: reclaimable,
             proposal: SafetyProposal(safety, because: title)
+        )
+    }
+}
+
+private struct CacheSample {
+    let title: String
+    let path: String
+    let size: Int64
+    let safety: Safety
+    let summary: String
+    let owner: String
+    let match: String
+    let reason: String
+    let ownerKind: Owner
+    var flags: Set<Flag> = []
+
+    var finding: Finding {
+        let bytes = size.formatted(.byteCount(style: .file))
+
+        return Finding(
+            id: "disk.cache.\(path)",
+            scanner: .disk,
+            group: "Кеші",
+            title: title,
+            summary: summary,
+            category: .caches,
+            paths: [URL.homeDirectory.appending(path: path)],
+            size: size,
+            reclaimable: size,
+            facts: [
+                FactSection("Звідки", [Fact("Власник", owner), Fact("Як визначено", match)]),
+                FactSection("Скільки", [Fact("Займає", bytes), Fact("Можна звільнити", bytes)]),
+            ],
+            flags: flags,
+            owner: ownerKind,
+            proposal: SafetyProposal(safety, because: reason)
         )
     }
 }

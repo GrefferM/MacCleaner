@@ -9,6 +9,7 @@ struct ShellView: View {
     @State private var isCompact = false
     @State private var searchText = ""
     @State private var focus: Finding.ID?
+    @State private var selectedFinding: Finding.ID?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     nonisolated private static let compactWidth: CGFloat = 1100
@@ -21,6 +22,12 @@ struct ShellView: View {
 
     private var canShowInspector: Bool { screen.hasInspector && !isCompact }
     private var isInspectorShown: Bool { isInspectorPresented && canShowInspector }
+
+    private var inspected: Finding? {
+        guard let selectedFinding else { return nil }
+
+        return store.findings.flatMap { [$0] + ($0.children ?? []) }.first { $0.id == selectedFinding }
+    }
 
     private var subtitle: String {
         if store.isScanning {
@@ -55,7 +62,17 @@ struct ShellView: View {
 
                 if isInspectorShown {
                     InspectorPane {
-                        InspectorPlaceholder()
+                        if let inspected {
+                            FindingInspector(
+                                finding: inspected,
+                                symbol: Screen(inspected.scanner).symbol,
+                                onReveal: { FileActions.reveal(inspected.paths) },
+                                onCopy: { FileActions.copy(inspected.paths) }
+                            )
+                            .id(inspected.id)
+                        } else {
+                            InspectorPlaceholder()
+                        }
                     }
                     .transition(.move(edge: .trailing))
                 }
@@ -83,6 +100,7 @@ struct ShellView: View {
         .onChange(of: selection) { _, screen in
             if screen != .disk {
                 focus = nil
+                selectedFinding = nil
             }
         }
         .onGeometryChange(for: Bool.self) { proxy in
@@ -103,7 +121,7 @@ struct ShellView: View {
         case .overview:
             OverviewView(onScan: scan, onOpen: { selection = $0 }, onFocus: open)
         case .disk:
-            DiskView(focus: focus, onScan: scan)
+            DiskView(focus: focus, selection: $selectedFinding, onScan: scan)
                 .padding(Spacing.large)
         case .installed, .leftovers, .background, .system, .report:
             EmptyState(
@@ -120,6 +138,7 @@ struct ShellView: View {
 
     private func open(_ finding: Finding) {
         focus = finding.id
+        selectedFinding = finding.id
         selection = Screen(finding.scanner)
     }
 

@@ -6,7 +6,7 @@ enum CacheOwner: Hashable, Sendable {
     }
 
     case apps([InstalledApp], AppMatch)
-    case tool(name: String, location: String)
+    case tool(name: String, location: String, isExact: Bool)
     case missingApp(bundleID: String)
     case system
     case unknown

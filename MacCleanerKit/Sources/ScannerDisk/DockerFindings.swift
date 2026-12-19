@@ -3,6 +3,7 @@ import Foundation
 
 struct DockerFindings: Sendable {
     private static let group = "Docker"
+    private static let owner = Owner.apps([Owner.App(name: "Docker", bundleID: "com.docker.docker")])
 
     let files: any FileReading
     let runner: any ProcessRunning
@@ -57,6 +58,7 @@ struct DockerFindings: Sendable {
                     ]
                 ),
             ],
+            owner: Self.owner,
             proposal: proposal(usage.kind)
         )
     }
@@ -81,6 +83,7 @@ struct DockerFindings: Sendable {
             size: size,
             reclaimable: reclaimable,
             facts: facts(size: size, reclaimable: reclaimable, unavailableBecause: reason),
+            owner: Self.owner,
             children: contents.isEmpty ? nil : contents,
             proposal: SafetyProposal(.risky, because: .dockerDiskImageSafety)
         )

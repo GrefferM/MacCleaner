@@ -39,6 +39,9 @@ struct DockerFindingsTests {
         #expect(contents.map(\.safety) == [.review, .review, .risky, .safe])
         #expect(contents.map(\.reclaimable) == [3_200_000_000, 850_000_000, 240_000_000, 2_100_000_000])
         #expect(contents.allSatisfy { $0.scanner == .disk && $0.category == .docker && $0.group == "Docker" })
+        let docker = Owner.apps([Owner.App(name: "Docker", bundleID: "com.docker.docker")])
+
+        #expect(([image] + contents).allSatisfy { $0.owner == docker })
     }
 
     @Test func runningDockerWithoutDiskImageSumsContents() async throws {

@@ -12,9 +12,11 @@ struct OwnerIndex: Sendable {
     ]
 
     private static let homeToolRoots = [".local/bin", "go/bin", ".cargo/bin", ".bun/bin"]
+
     private static let genericVendorParts: Set<String> = [
         "app", "apps", "mac", "macos", "osx", "client", "desktop", "helper",
     ]
+
     private static let systemPrefix = "com.apple."
     private static let minimumAffix = 4
     private static let minimumToken = 2
@@ -77,7 +79,7 @@ struct OwnerIndex: Sendable {
         let flat = Self.flatten(name)
 
         if let token = tokens.first(where: { tools[$0] != nil }), let location = tools[token] {
-            return .tool(name: token, location: location)
+            return .tool(name: token, location: location, isExact: true)
         }
 
         let affix = tools.keys
@@ -86,7 +88,7 @@ struct OwnerIndex: Sendable {
 
         guard let affix, let location = tools[affix] else { return nil }
 
-        return .tool(name: affix, location: location)
+        return .tool(name: affix, location: location, isExact: false)
     }
 
     private static func apps(in root: URL, files: any FileReading) -> [InstalledApp] {

@@ -3,23 +3,25 @@ import SwiftUI
 
 struct FindingTable: View {
     let groups: [FindingGroup]
+    @Binding var selection: String?
+    let sortsGroups: Bool
 
     @State private var expanded: Set<String> = []
-    @State private var selection: String?
     @State private var visibleCounts: [String: Int] = [:]
     @State private var reveals: [String: Task<Void, Never>] = [:]
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private static let waveLimit = 12
 
-    init(groups: [FindingGroup], expanded: Set<String> = [], focus: String? = nil) {
+    init(groups: [FindingGroup], selection: Binding<String?>, sortsGroups: Bool = true, expanded: Set<String> = []) {
         self.groups = groups
+        _selection = selection
+        self.sortsGroups = sortsGroups
         _expanded = State(initialValue: expanded)
-        _selection = State(initialValue: focus)
     }
 
     private var rows: [FindingTableRow] {
-        let groups = groups.byReclaimable
+        let groups = sortsGroups ? groups.byReclaimable : groups
 
         return groups.enumerated().flatMap { index, group in
             let findings = group.findings.byReclaimable
@@ -34,7 +36,7 @@ struct FindingTable: View {
                 isExpanded: isOpen(group.id, findings.count)
             )
 
-            return [header] + children(findings, of: header)
+            return [header] + children(findings, of: header, in: group)
         }
     }
 
@@ -58,13 +60,13 @@ struct FindingTable: View {
             .width(min: 160, ideal: 220)
 
             TableColumn(String(localized: .columnSize)) { row in
-                SizeText(bytes: row.size)
+                SizeText(bytes: row.size, isBlank: row.isSizeBlank)
                     .rowToggle(row, action: toggle)
             }
             .width(84)
 
             TableColumn(String(localized: .columnReclaimable)) { row in
-                SizeText(bytes: row.reclaimable)
+                SizeText(bytes: row.reclaimable, isMuted: row.isContext)
                     .help(row.reclaimableHelp)
                     .rowToggle(row, action: toggle)
             }
@@ -83,22 +85,28 @@ struct FindingTable: View {
         childCount > 0 && expanded.contains(id)
     }
 
-    private func children(_ findings: [Finding], of parent: FindingTableRow) -> [FindingTableRow] {
+    private func children(
+        _ findings: [Finding],
+        of parent: FindingTableRow,
+        in group: FindingGroup? = nil
+    ) -> [FindingTableRow] {
         let visible = visibleCounts[parent.id] ?? (parent.isExpanded ? parent.childCount : 0)
         let shown = Array(findings.prefix(visible))
         let continuing = parent.depth == 0 ? [] : parent.continuing + [!parent.isLast]
 
         return shown.enumerated().flatMap { index, finding in
-            let nested = (finding.children ?? []).byReclaimable
+            let context = group?.contexts[finding.id]
+            let nested = (context ?? finding.children ?? []).byReclaimable
+            let isContext = context != nil
 
             let child = FindingTableRow(
-                id: finding.id,
-                content: .finding(finding),
+                id: isContext ? "\(parent.id)/\(finding.id)" : finding.id,
+                content: isContext ? .context(finding, nested) : .finding(finding),
                 depth: parent.depth + 1,
                 isLast: index == shown.count - 1,
                 continuing: continuing,
                 childCount: nested.count,
-                isExpanded: isOpen(finding.id, nested.count)
+                isExpanded: isContext || isOpen(finding.id, nested.count)
             )
 
             return [child] + children(nested, of: child)
@@ -171,6 +179,7 @@ private struct FindingTableRow: Identifiable {
     enum Content {
         case group(FindingGroup)
         case finding(Finding)
+        case context(Finding, [Finding])
     }
 
     let id: String
@@ -183,17 +192,38 @@ private struct FindingTableRow: Identifiable {
 
     var isExpandable: Bool { childCount > 0 }
 
+    var isContext: Bool {
+        guard case .context = content else { return false }
+
+        return true
+    }
+
+    var isToggleable: Bool { isExpandable && !isContext }
+
+    var isSizeBlank: Bool {
+        switch content {
+        case let .group(group): !group.showsSize
+        case .context: true
+        case .finding: false
+        }
+    }
+
     var size: Int64? {
         switch content {
         case let .group(group): group.size
         case let .finding(finding): finding.size
+        case .context: nil
         }
     }
 
     var reclaimable: Int64? {
         switch content {
-        case let .group(group): group.reclaimable
-        case let .finding(finding): finding.reclaimable
+        case let .group(group):
+            group.reclaimable
+        case let .finding(finding):
+            finding.reclaimable
+        case let .context(_, children):
+            children.compactMap(\.reclaimable).reduce(0, +)
         }
     }
 
@@ -240,7 +270,7 @@ private struct FindingName: View {
                             .font(.headline)
                             .tone(.textPrimary)
 
-                        Text(group.findings.count, format: .number)
+                        Text(group.count, format: .number)
                             .tone(.textTertiary)
                     }
                 }
@@ -255,6 +285,13 @@ private struct FindingName: View {
                             FindingTag(title: .tagLeftover)
                         }
                     }
+
+                    FindingSubtitle(finding: finding)
+                }
+            case let .context(finding, _):
+                VStack(alignment: .leading, spacing: Self.subtitleGap) {
+                    Text(finding.title)
+                        .tone(.textSecondary)
 
                     FindingSubtitle(finding: finding)
                 }
@@ -286,7 +323,7 @@ struct GroupMarker: View {
         if let symbol = group.symbol {
             Image(systemName: symbol)
                 .font(.detail)
-                .tone(.textSecondary)
+                .tone(group.color)
                 .frame(width: Self.size)
         } else {
             RoundedRectangle(cornerRadius: Self.radius)
@@ -332,10 +369,13 @@ private struct SafetyCell: View {
 
 private struct SizeText: View {
     let bytes: Int64?
+    var isBlank = false
+    var isMuted = false
 
     var body: some View {
-        Text(bytes?.fileSize ?? String(localized: .valueNone))
+        Text(isBlank ? "" : bytes?.fileSize ?? String(localized: .valueNone))
             .monospacedDigit()
+            .tone(isMuted ? .textTertiary : .textPrimary)
             .frame(maxWidth: .infinity, alignment: .trailing)
     }
 }
@@ -345,22 +385,22 @@ private extension View {
         frame(maxHeight: .infinity)
             .contentShape(.rect)
             .onTapGesture {
-                guard row.isExpandable else { return }
+                guard row.isToggleable else { return }
 
                 action(row)
             }
-            .accessibilityAddTraits(row.isExpandable ? .isButton : [])
+            .accessibilityAddTraits(row.isToggleable ? .isButton : [])
     }
 }
 
 #Preview("Light") {
-    FindingTable(groups: PreviewData.groups)
+    FindingTable(groups: PreviewData.groups, selection: .constant(nil))
         .frame(width: 800, height: 300)
         .preferredColorScheme(.light)
 }
 
 #Preview("Dark") {
-    FindingTable(groups: PreviewData.groups)
+    FindingTable(groups: PreviewData.groups, selection: .constant(nil))
         .frame(width: 800, height: 300)
         .preferredColorScheme(.dark)
 }

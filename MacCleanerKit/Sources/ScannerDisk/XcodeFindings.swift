@@ -3,6 +3,7 @@ import Foundation
 
 struct XcodeFindings: Sendable {
     private static let group = "Xcode"
+    private static let owner = Owner.apps([Owner.App(name: "Xcode", bundleID: "com.apple.dt.Xcode")])
     private static let deviceSupportSuffix = "DeviceSupport"
 
     let files: any FileReading
@@ -84,6 +85,7 @@ struct XcodeFindings: Sendable {
                 FactSection(.factsOrigin, [Fact(.factSource, "Xcode")]),
                 FactSection.amount(size: size, reclaimable: reclaimable),
             ],
+            owner: Self.owner,
             proposal: proposal
         )
     }

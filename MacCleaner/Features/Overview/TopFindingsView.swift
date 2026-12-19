@@ -135,7 +135,7 @@ private struct TopGroupRow: View {
                             .fontWeight(.semibold)
                             .foregroundStyle(.textPrimary)
 
-                        Text(group.findings.count, format: .number)
+                        Text(group.count, format: .number)
                             .foregroundStyle(.textTertiary)
                     }
                 }

@@ -54,28 +54,40 @@ struct CacheFindings: Sendable {
             reclaimable: entry.size,
             facts: facts(owner, size: entry.size),
             flags: Self.flags(owner),
+            owner: Self.owner(owner),
             proposal: proposal(owner)
         )
+    }
+
+    private static func owner(_ owner: CacheOwner) -> Owner? {
+        switch owner {
+        case let .apps(apps, _): .apps(apps.map { Owner.App(name: $0.name, bundleID: $0.bundleID) })
+        case let .tool(name, _, _): .tool(name)
+        case let .missingApp(id): .missingApp(id)
+        case .unknown: .unknown
+        case .system: nil
+        }
     }
 
     private func facts(_ owner: CacheOwner, size: Int64) -> [FactSection] {
         let amount = FactSection.amount(size: size, reclaimable: size)
 
-        guard let name = ownerName(owner) else { return [amount] }
+        guard let name = ownerName(owner), let match = match(owner) else { return [amount] }
 
-        return [FactSection(.factsOrigin, [Fact(.factOwner, name), Fact(.factMatch, match(owner))]), amount]
+        return [FactSection(.factsOrigin, [Fact(.factOwner, name), Fact(.factMatch, match)]), amount]
     }
 
     private func ownerName(_ owner: CacheOwner) -> String? {
         switch owner {
         case let .apps(apps, _): apps.map(\.name).joined(separator: ", ")
-        case let .tool(name, _): String(localized: .cacheOwnerTool(name: name))
+        case let .tool(name, _, _): String(localized: .cacheOwnerTool(name: name))
         case let .missingApp(id): String(localized: .cacheOwnerMissing(id: id))
-        case .system, .unknown: nil
+        case .unknown: String(localized: .cacheOwnerUnknown)
+        case .system: nil
         }
     }
 
-    private func match(_ owner: CacheOwner) -> String {
+    private func match(_ owner: CacheOwner) -> String? {
         switch owner {
         case let .apps(apps, .bundleID):
             String(localized: .cacheMatchBundleId(id: apps.map(\.bundleID).joined(separator: ", ")))
@@ -83,12 +95,16 @@ struct CacheFindings: Sendable {
             String(localized: .cacheMatchAppName)
         case let .apps(apps, .vendor):
             String(localized: .cacheMatchVendor(id: apps.map(\.bundleID).joined(separator: ", ")))
-        case let .tool(_, location):
+        case let .tool(_, location, true):
             String(localized: .cacheMatchTool(location: location))
+        case let .tool(name, location, false):
+            String(localized: .cacheMatchToolSimilar(name: name, location: location))
         case .missingApp:
             String(localized: .cacheMatchMissingApp)
-        case .system, .unknown:
-            ""
+        case .unknown:
+            String(localized: .cacheMatchUnknown)
+        case .system:
+            nil
         }
     }
 
@@ -97,14 +113,15 @@ struct CacheFindings: Sendable {
         case .apps: .cacheAppSummary(name: title)
         case .tool: .cacheToolSummary(name: title)
         case .missingApp: .cacheLeftoverSummary(id: title)
-        case .system, .unknown: .cacheUnknownSummary
+        case .system, .unknown: .cacheUnknownSummary(name: title)
         }
     }
 
     private func proposal(_ owner: CacheOwner) -> SafetyProposal {
         switch owner {
         case .apps: SafetyProposal(.review, because: .cacheAppSafety)
-        case .tool: SafetyProposal(.safe, because: .cacheToolSafety)
+        case .tool(_, _, true): SafetyProposal(.safe, because: .cacheToolSafety)
+        case .tool(_, _, false): SafetyProposal(.review, because: .cacheToolSimilarSafety)
         case .missingApp: SafetyProposal(.review, because: .cacheLeftoverSafety)
         case .unknown: SafetyProposal(.review, because: .cacheUnknownSafety)
         case .system: SafetyProposal(.protected, because: .cacheUnknownSafety)

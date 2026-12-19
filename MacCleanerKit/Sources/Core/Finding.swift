@@ -19,6 +19,7 @@ public struct Finding: Identifiable, Sendable {
     public let evidence: [String]
     public let related: [String]
     public let flags: Set<Flag>
+    public let owner: Owner?
     public let children: [Finding]?
     public let safety: Safety
     public let safetyReason: String
@@ -42,6 +43,7 @@ public struct Finding: Identifiable, Sendable {
         evidence: [String] = [],
         related: [String] = [],
         flags: Set<Flag> = [],
+        owner: Owner? = nil,
         children: [Finding]? = nil,
         proposal: SafetyProposal? = nil
     ) {
@@ -65,6 +67,7 @@ public struct Finding: Identifiable, Sendable {
         self.evidence = evidence
         self.related = related
         self.flags = flags
+        self.owner = owner
         self.children = children
         safety = verdict.level
         safetyReason = verdict.reason

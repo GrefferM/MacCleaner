@@ -25,6 +25,7 @@ struct XcodeFindingsTests {
         #expect(result.map(\.safety) == [.safe, .review])
         #expect(result.map(\.reclaimable) == [627_000_000, 9_019_000_000])
         #expect(result.allSatisfy { $0.scanner == .disk && $0.category == .xcode && $0.group == "Xcode" })
+        #expect(result.allSatisfy { $0.owner == .apps([Owner.App(name: "Xcode", bundleID: "com.apple.dt.Xcode")]) })
     }
 
     @Test func missingFoldersGiveNothing() throws {

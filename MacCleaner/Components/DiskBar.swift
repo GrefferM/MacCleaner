@@ -11,8 +11,10 @@ struct DiskBar: View {
 
     let segments: [Segment]
     let volume: VolumeUsage
+    var isThin = false
 
     private static let barHeight: CGFloat = 14
+    private static let thinHeight: CGFloat = 8
     private static let gap: CGFloat = 2
     private static let headGap: CGFloat = 14
     private static let legendGap: CGFloat = 16
@@ -31,30 +33,40 @@ struct DiskBar: View {
                     }
                 }
             }
-            .frame(height: Self.barHeight)
+            .frame(height: isThin ? Self.thinHeight : Self.barHeight)
             .background(.bgSunken)
             .clipShape(.rect(cornerRadius: Radius.medium))
             .accessibilityHidden(true)
 
-            HStack(spacing: Self.legendGap) {
-                ForEach(segments) { segment in
-                    HStack(spacing: Self.swatchGap) {
-                        RoundedRectangle(cornerRadius: Self.swatchRadius)
-                            .fill(segment.category.color)
-                            .frame(width: Self.swatchSize, height: Self.swatchSize)
+            if !isThin {
+                HStack(spacing: Self.legendGap) {
+                    ForEach(segments) { segment in
+                        HStack(spacing: Self.swatchGap) {
+                            RoundedRectangle(cornerRadius: Self.swatchRadius)
+                                .fill(segment.category.color)
+                                .frame(width: Self.swatchSize, height: Self.swatchSize)
 
-                        Text(legend(for: segment))
+                            Text(legend(for: segment))
+                        }
                     }
-                }
 
-                Text(.diskBarFree(free: volume.available.fileSize, total: volume.total.fileSize))
+                    Text(.diskBarFree(free: volume.available.fileSize, total: volume.total.fileSize))
+                }
+                .font(.detail)
+                .monospacedDigit()
+                .foregroundStyle(.textSecondary)
+                .lineLimit(1)
             }
-            .font(.detail)
-            .monospacedDigit()
-            .foregroundStyle(.textSecondary)
-            .lineLimit(1)
         }
         .accessibilityElement(children: .combine)
+    }
+
+    static func segments(for findings: [Finding]) -> [Segment] {
+        DiskCategory.allCases.compactMap { category in
+            let bytes = findings.filter { $0.category == category }.reduce(0) { $0 + ($1.size ?? 0) }
+
+            return bytes > 0 ? Segment(category: category, bytes: bytes) : nil
+        }
     }
 
     private func legend(for segment: Segment) -> LocalizedStringResource {

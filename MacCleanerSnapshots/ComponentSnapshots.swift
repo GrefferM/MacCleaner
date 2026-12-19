@@ -58,7 +58,7 @@ struct ComponentSnapshots {
         try await Snapshot.record(
             "finding-table-expanded",
             size: CGSize(width: 860, height: 640),
-            content: FindingTable(groups: groups, expanded: expanded, focus: "disk.docker.Кеш збірки")
+            content: FindingTable(groups: groups, selection: .constant("disk.docker.Кеш збірки"), expanded: expanded)
         )
     }
 
@@ -77,6 +77,30 @@ struct ComponentSnapshots {
         .background(.bgWindow)
 
         try await Snapshot.record("top-findings-expanded", size: CGSize(width: 900, height: 640), content: view)
+    }
+
+    @Test func findingTableBySafety() async throws {
+        let groups = FindingGroup.bySafety(SampleFindings.docker + SampleFindings.developer)
+        let expanded: Set<String> = ["group.safety.safe", "group.safety.risky"]
+
+        try await Snapshot.record(
+            "finding-table-by-safety",
+            size: CGSize(width: 860, height: 520),
+            content: FindingTable(groups: groups, selection: .constant(nil), sortsGroups: false, expanded: expanded)
+        )
+    }
+
+    @Test func findingInspector() async throws {
+        let panes = HStack(spacing: 0) {
+            ForEach(SampleFindings.inspected) { finding in
+                InspectorPane {
+                    FindingInspector(finding: finding, symbol: "internaldrive", onReveal: {}, onCopy: {})
+                }
+            }
+        }
+        .background(.bgWindow)
+
+        try await Snapshot.record("finding-inspector", size: CGSize(width: 1280, height: 520), content: panes)
     }
 
     @Test func accessBanner() async throws {

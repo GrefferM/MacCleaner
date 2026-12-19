@@ -89,6 +89,28 @@
         }
       }
     },
+    "cache.match.tool.similar": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "назва лише схожа на інструмент %1$(name)@ у %2$(location)@"
+          }
+        }
+      }
+    },
+    "cache.match.unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "назва не збігається з жодною встановленою програмою чи інструментом командного рядка"
+          }
+        }
+      }
+    },
     "cache.match.vendor": {
       "extractionState": "manual",
       "localizations": {
@@ -122,6 +144,17 @@
         }
       }
     },
+    "cache.owner.unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "не визначено"
+          }
+        }
+      }
+    },
     "cache.tool.safety": {
       "extractionState": "manual",
       "localizations": {
@@ -129,6 +162,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Інструмент відтворить кеш сам; втрата лише в часі."
+          }
+        }
+      }
+    },
+    "cache.tool.similar.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Назва папки лише схожа на назву інструмента, а не збігається з нею, тож власник може бути іншим."
           }
         }
       }
@@ -161,7 +205,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Кеш, власника якого не вдалося визначити ні серед програм, ні серед інструментів."
+            "value": "Папка кешу %1$(name)@, власника якої не вдалося визначити."
           }
         }
       }
