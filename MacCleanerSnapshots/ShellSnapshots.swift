@@ -60,7 +60,7 @@ struct ShellSnapshots {
     }
 
     @Test func diskWithFindings() async throws {
-        let scanner = StubScanner(id: .disk, findings: SampleFindings.docker)
+        let scanner = StubScanner(id: .disk, findings: SampleFindings.docker + SampleFindings.developer)
 
         try await Snapshot.record("shell-disk-findings", content: ShellFixture.shell(.disk, scanners: [scanner]))
     }

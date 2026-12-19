@@ -3,6 +3,7 @@ import SwiftUI
 
 extension ShapeStyle where Self == Color {
     static var bgWindow: Color { .dynamic(light: 0xF4F4F2, dark: 0x1B1C1E) }
+    static var bgSidebar: Color { .dynamic(light: 0xEBEBE8, dark: 0x222326) }
     static var bgCard: Color { .dynamic(light: 0xFFFFFF, dark: 0x27292C) }
     static var bgSunken: Color { .dynamic(light: 0xEEEEEB, dark: 0x202124) }
     static var separatorLine: Color { .dynamic(light: 0xDCDCD7, dark: 0x36383C) }

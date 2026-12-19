@@ -1,0 +1,15 @@
+Aida.app | com.aidalabs.aidadesktop
+CLion.app | com.jetbrains.clion
+Chatter.app | com.tinyworks.chattermac
+Datum Compass.app | com.datum.compass
+Docker.app | com.docker.docker
+Globex Surfer.app | com.globex.Surfer
+Modelix.app | org.modelix.Modelix
+OpenDesk.app | org.opendesk.script
+Orbita.app | org.orbita.orbita
+PhpStorm.app | com.jetbrains.phpstorm
+Probe Suite.app | com.setupkit.1000-2000-3000.10
+RubyMine.app | com.jetbrains.RubyMine
+Safari.app | com.apple.Safari
+Vector Studio Code.app | com.contoso.VSPad
+Xcode.app | com.apple.dt.Xcode

@@ -1,4 +1,5 @@
 import AppKit
+import Core
 import SwiftUI
 
 struct ShellView: View {
@@ -7,6 +8,8 @@ struct ShellView: View {
     @State private var isInspectorPresented = true
     @State private var isCompact = false
     @State private var searchText = ""
+    @State private var focus: Finding.ID?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     nonisolated private static let compactWidth: CGFloat = 1100
 
@@ -17,6 +20,7 @@ struct ShellView: View {
     private var screen: Screen { selection ?? .overview }
 
     private var canShowInspector: Bool { screen.hasInspector && !isCompact }
+    private var isInspectorShown: Bool { isInspectorPresented && canShowInspector }
 
     private var subtitle: String {
         if store.isScanning {
@@ -39,42 +43,47 @@ struct ShellView: View {
         return String(localized: .shellSubtitleLastDuration(when: when, duration: length))
     }
 
-    private var inspectorBinding: Binding<Bool> {
-        Binding(
-            get: { isInspectorPresented && canShowInspector },
-            set: { isInspectorPresented = $0 }
-        )
-    }
-
     var body: some View {
         NavigationSplitView {
             SidebarView(selection: $selection)
                 .toolbar(removing: .sidebarToggle)
                 .navigationSplitViewColumnWidth(min: 210, ideal: 220, max: 240)
         } detail: {
-            detail
-                .background(.bgWindow)
-                .navigationTitle(Text(screen.title))
-                .navigationSubtitle(subtitle)
-                .searchable(text: $searchText, placement: .toolbar, prompt: Text(.shellSearch))
-                .toolbar {
-                    ShellToolbar(
-                        scanTitle: screen.scanTitle,
-                        scanChoices: screen.scannerID == nil ? Screen.scanners : [],
-                        canScan: store.canScan(screen.scannerIDs),
-                        isScanning: store.isScanning,
-                        hasInspector: canShowInspector,
-                        isInspectorPresented: $isInspectorPresented,
-                        canScanScreen: { store.canScan($0.scannerIDs) },
-                        onScan: scan,
-                        onScanScreen: { store.scan($0.scannerIDs) },
-                        onStop: store.stop
-                    )
+            HStack(spacing: 0) {
+                detail
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                if isInspectorShown {
+                    InspectorPane {
+                        InspectorPlaceholder()
+                    }
+                    .transition(.move(edge: .trailing))
                 }
-                .inspector(isPresented: inspectorBinding) {
-                    InspectorPlaceholder()
-                        .inspectorColumnWidth(min: 300, ideal: 320, max: 340)
-                }
+            }
+            .animation(Motion.animation(Motion.standard, reduceMotion: reduceMotion), value: isInspectorShown)
+            .background(.bgWindow)
+            .navigationTitle(Text(screen.title))
+            .navigationSubtitle(subtitle)
+            .searchable(text: $searchText, placement: .toolbar, prompt: Text(.shellSearch))
+            .toolbar {
+                ShellToolbar(
+                    scanTitle: screen.scanTitle,
+                    scanChoices: screen.scannerID == nil ? Screen.scanners : [],
+                    canScan: store.canScan(screen.scannerIDs),
+                    isScanning: store.isScanning,
+                    hasInspector: canShowInspector,
+                    isInspectorPresented: $isInspectorPresented,
+                    canScanScreen: { store.canScan($0.scannerIDs) },
+                    onScan: scan,
+                    onScanScreen: { store.scan($0.scannerIDs) },
+                    onStop: store.stop
+                )
+            }
+        }
+        .onChange(of: selection) { _, screen in
+            if screen != .disk {
+                focus = nil
+            }
         }
         .onGeometryChange(for: Bool.self) { proxy in
             proxy.size.width < Self.compactWidth
@@ -92,9 +101,9 @@ struct ShellView: View {
     @ViewBuilder private var detail: some View {
         switch screen {
         case .overview:
-            OverviewView(onScan: scan, onOpen: { selection = $0 })
+            OverviewView(onScan: scan, onOpen: { selection = $0 }, onFocus: open)
         case .disk:
-            DiskView(onScan: scan)
+            DiskView(focus: focus, onScan: scan)
                 .padding(Spacing.large)
         case .installed, .leftovers, .background, .system, .report:
             EmptyState(
@@ -107,6 +116,11 @@ struct ShellView: View {
             .disabled(!store.canScan(screen.scannerIDs))
             .padding(Spacing.large)
         }
+    }
+
+    private func open(_ finding: Finding) {
+        focus = finding.id
+        selection = Screen(finding.scanner)
     }
 
     private func scan() {

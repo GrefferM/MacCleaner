@@ -31,6 +31,11 @@ struct DockerFindingsTests {
         #expect(image.reclaimable == 6_390_000_000)
         #expect(image.paths == [diskImage])
         #expect(contents.map(\.title) == ["Образи", "Контейнери", "Томи", "Кеш збірки"])
+
+        #expect(contents.map(\.subtitle) == [
+            "14 шт., використовується 6", "9 шт., запущено 0", "5 шт., підключено 2", "120 шт., використовується 0",
+        ])
+
         #expect(contents.map(\.safety) == [.review, .review, .risky, .safe])
         #expect(contents.map(\.reclaimable) == [3_200_000_000, 850_000_000, 240_000_000, 2_100_000_000])
         #expect(contents.allSatisfy { $0.scanner == .disk && $0.category == .docker && $0.group == "Docker" })

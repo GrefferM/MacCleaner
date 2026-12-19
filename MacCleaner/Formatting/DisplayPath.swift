@@ -2,7 +2,8 @@ import Foundation
 
 extension URL {
     var displayPath: String {
-        let path = path(percentEncoded: false)
+        let full = path(percentEncoded: false)
+        let path = full.count > 1 && full.hasSuffix("/") ? String(full.dropLast()) : full
         let home = URL.homeDirectory.path(percentEncoded: false)
 
         guard path.hasPrefix(home) else { return path }

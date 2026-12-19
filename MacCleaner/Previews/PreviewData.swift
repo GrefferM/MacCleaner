@@ -1,6 +1,9 @@
 import Core
+import SwiftUI
 
 enum PreviewData {
+    static let groups = [FindingGroup(id: "preview.docker", title: "Docker", color: .catDocker, findings: findings)]
+
     static let findings = [
         Finding(
             id: "preview.cache",

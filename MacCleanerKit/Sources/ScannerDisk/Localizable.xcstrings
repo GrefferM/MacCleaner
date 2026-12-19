@@ -1,6 +1,182 @@
 {
   "sourceLanguage": "uk",
   "strings": {
+    "cache.app.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програма відтворить кеш сама, але перед очищенням її краще закрити: деякі програми тримають тут сесії."
+          }
+        }
+      }
+    },
+    "cache.app.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кеш програми %1$(name)@."
+          }
+        }
+      }
+    },
+    "cache.leftover.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програму не знайдено, схоже на залишок; перевір, чи вона не встановлена деінде."
+          }
+        }
+      }
+    },
+    "cache.leftover.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кеш програми з ідентифікатором %1$(id)@, якої на цьому Mac немає."
+          }
+        }
+      }
+    },
+    "cache.match.app.name": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "за назвою програми"
+          }
+        }
+      }
+    },
+    "cache.match.bundle.id": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "за ідентифікатором програми %1$(id)@"
+          }
+        }
+      }
+    },
+    "cache.match.missing.app": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ідентифікатор програми, якої немає в /Applications"
+          }
+        }
+      }
+    },
+    "cache.match.tool": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "за інструментом у %1$(location)@"
+          }
+        }
+      }
+    },
+    "cache.match.vendor": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "за виробником в ідентифікаторі %1$(id)@"
+          }
+        }
+      }
+    },
+    "cache.owner.missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "немає (очікувався %1$(id)@)"
+          }
+        }
+      }
+    },
+    "cache.owner.tool": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(name)@, інструмент командного рядка"
+          }
+        }
+      }
+    },
+    "cache.tool.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Інструмент відтворить кеш сам; втрата лише в часі."
+          }
+        }
+      }
+    },
+    "cache.tool.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кеш інструмента %1$(name)@: завантажені пакети й проміжні файли."
+          }
+        }
+      }
+    },
+    "cache.unknown.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Власника не знайдено, але папка лежить серед кешів, а вміст тут програма за правилами macOS мусить уміти відтворити. Перед очищенням перевір, чия вона."
+          }
+        }
+      }
+    },
+    "cache.unknown.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кеш, власника якого не вдалося визначити ні серед програм, ні серед інструментів."
+          }
+        }
+      }
+    },
+    "caches.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кеші"
+          }
+        }
+      }
+    },
     "docker.cache.safety": {
       "extractionState": "manual",
       "localizations": {
@@ -56,6 +232,17 @@
         }
       }
     },
+    "docker.containers.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(total)lld шт., запущено %2$(running)lld"
+          }
+        }
+      }
+    },
     "docker.containers.summary": {
       "extractionState": "manual",
       "localizations": {
@@ -106,7 +293,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Docker не запущений: розкладка недоступна"
+            "value": "Docker не запущений"
           }
         }
       }
@@ -199,6 +386,17 @@
         }
       }
     },
+    "docker.volumes.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(total)lld шт., підключено %2$(attached)lld"
+          }
+        }
+      }
+    },
     "docker.volumes.summary": {
       "extractionState": "manual",
       "localizations": {
@@ -239,6 +437,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Знайдено через"
+          }
+        }
+      }
+    },
+    "fact.match": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Як визначено"
+          }
+        }
+      }
+    },
+    "fact.owner": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Власник"
           }
         }
       }
@@ -327,6 +547,116 @@
           "stringUnit": {
             "state": "translated",
             "value": "Чому без розкладки"
+          }
+        }
+      }
+    },
+    "xcode.archives.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без dSYM не вийде розшифрувати креш-звіти випущених версій."
+          }
+        }
+      }
+    },
+    "xcode.archives.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Збірки для публікації разом із символами налагодження (dSYM)."
+          }
+        }
+      }
+    },
+    "xcode.archives.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Архіви"
+          }
+        }
+      }
+    },
+    "xcode.derived.data.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xcode збере їх знову; перша збірка кожного проєкту буде довшою."
+          }
+        }
+      }
+    },
+    "xcode.derived.data.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проміжні файли й індекси збірок Xcode."
+          }
+        }
+      }
+    },
+    "xcode.device.support.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xcode скопіює їх знову при наступному підключенні пристрою."
+          }
+        }
+      }
+    },
+    "xcode.device.support.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Символи систем підключених пристроїв для налагодження."
+          }
+        }
+      }
+    },
+    "xcode.simulators.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Усередині дані застосунків, які ти запускав у симуляторах."
+          }
+        }
+      }
+    },
+    "xcode.simulators.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пристрої симуляторів разом з даними встановлених на них застосунків."
+          }
+        }
+      }
+    },
+    "xcode.simulators.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Симулятори"
           }
         }
       }

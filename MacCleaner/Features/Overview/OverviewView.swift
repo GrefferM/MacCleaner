@@ -6,16 +6,26 @@ struct OverviewView: View {
     @State private var isAwaitingRestart = false
     let onScan: () -> Void
     let onOpen: (Screen) -> Void
+    let onFocus: (Finding) -> Void
 
-    private static let topCount = 5
+    private var groups: [FindingGroup] {
+        let disk = FindingGroup.byCategory(store.findings(for: .disk))
 
-    private var topFindings: [Finding] {
-        Array(
-            store.findings
-                .filter { $0.rankBytes > 0 }
-                .sorted { $0.rankBytes > $1.rankBytes }
-                .prefix(Self.topCount)
-        )
+        let others = ScannerID.allCases.filter { $0 != .disk }.compactMap { id -> FindingGroup? in
+            let findings = store.findings(for: id)
+
+            guard !findings.isEmpty else { return nil }
+
+            return FindingGroup(
+                id: "group.\(id)",
+                title: String(localized: Screen(id).title),
+                color: .textTertiary,
+                symbol: Screen(id).symbol,
+                findings: findings
+            )
+        }
+
+        return (disk + others).filter { $0.size > 0 }.byReclaimable
     }
 
     private var diskSegments: [DiskBar.Segment] {
@@ -65,9 +75,10 @@ struct OverviewView: View {
 
                 if store.hasScanned {
                     TopFindingsView(
-                        findings: topFindings,
+                        groups: groups,
                         isLive: store.isScanning,
-                        onOpen: onOpen
+                        onOpen: onOpen,
+                        onFocus: onFocus
                     )
                 }
             }

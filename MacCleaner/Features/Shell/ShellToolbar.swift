@@ -57,7 +57,6 @@ struct ShellToolbar: ToolbarContent {
             InspectorToggle(isPresented: $isInspectorPresented)
                 .disabled(!hasInspector)
         }
-
     }
 }
 

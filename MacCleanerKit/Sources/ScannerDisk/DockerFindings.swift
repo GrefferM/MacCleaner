@@ -41,7 +41,7 @@ struct DockerFindings: Sendable {
             group: Self.group,
             title: title(usage.kind),
             summary: summary(usage.kind),
-            subtitle: String(localized: .dockerUsageSubtitle(total: usage.total, active: usage.active)),
+            subtitle: subtitle(usage),
             category: .docker,
             size: usage.size,
             reclaimable: usage.reclaimable,
@@ -87,15 +87,22 @@ struct DockerFindings: Sendable {
     }
 
     private func facts(size: Int64, reclaimable: Int64?, unavailableBecause reason: String?) -> [FactSection] {
-        var amount = [Fact(.factSize, size.formatted(.byteCount(style: .file)))]
+        let amount = FactSection.amount(size: size, reclaimable: reclaimable)
 
-        if let reclaimable {
-            amount.append(Fact(.factReclaimable, reclaimable.formatted(.byteCount(style: .file))))
+        guard let reason else { return [amount] }
+
+        return [amount, FactSection(.factsWithoutBreakdown, [Fact(.factReason, reason)])]
+    }
+
+    private func subtitle(_ usage: DockerUsage) -> String {
+        switch usage.kind {
+        case .containers:
+            String(localized: .dockerContainersSubtitle(total: usage.total, running: usage.active))
+        case .volumes:
+            String(localized: .dockerVolumesSubtitle(total: usage.total, attached: usage.active))
+        case .images, .buildCache:
+            String(localized: .dockerUsageSubtitle(total: usage.total, active: usage.active))
         }
-
-        guard let reason else { return [FactSection(.factsAmount, amount)] }
-
-        return [FactSection(.factsAmount, amount), FactSection(.factsWithoutBreakdown, [Fact(.factReason, reason)])]
     }
 
     private func title(_ kind: DockerUsage.Kind) -> String {

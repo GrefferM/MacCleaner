@@ -3,7 +3,24 @@ import SwiftUI
 
 struct DiskView: View {
     @Environment(ScanStore.self) private var store
+    let focus: Finding.ID?
     let onScan: () -> Void
+
+    private func expanded(_ groups: [FindingGroup]) -> Set<String> {
+        guard let focus else { return [] }
+
+        return groups.reduce(into: []) { expanded, group in
+            for finding in group.findings {
+                if finding.id == focus {
+                    expanded.insert(group.id)
+                }
+
+                if finding.children?.contains(where: { $0.id == focus }) == true {
+                    expanded.formUnion([group.id, finding.id])
+                }
+            }
+        }
+    }
 
     var body: some View {
         let findings = store.findings(for: .disk)
@@ -38,7 +55,9 @@ struct DiskView: View {
                 )
             }
         } else {
-            FindingTable(findings: findings)
+            let groups = FindingGroup.byCategory(findings)
+
+            FindingTable(groups: groups, expanded: expanded(groups), focus: focus)
         }
     }
 }

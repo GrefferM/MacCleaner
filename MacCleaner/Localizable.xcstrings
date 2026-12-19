@@ -243,13 +243,13 @@
         }
       }
     },
-    "column.finding": {
+    "column.category": {
       "extractionState": "manual",
       "localizations": {
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Знахідка"
+            "value": "Категорія"
           }
         }
       }
@@ -436,7 +436,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Найбільші знахідки"
+            "value": "Знахідки за категоріями"
           }
         }
       }
@@ -899,6 +899,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сканується…"
+          }
+        }
+      }
+    },
+    "tag.leftover": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "залишок"
           }
         }
       }
