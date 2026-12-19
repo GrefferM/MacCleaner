@@ -12,6 +12,7 @@ struct CacheFindings: Sendable {
     let files: any FileReading
     let home: URL
     var reported: [ReportedCache] = []
+    var claimed: [URL] = []
 
     private var group: String { String(localized: .cachesGroup) }
 
@@ -50,6 +51,12 @@ struct CacheFindings: Sendable {
         }
     }
 
+    private func isClaimed(_ url: URL) -> Bool {
+        let components = url.standardizedFileURL.pathComponents
+
+        return claimed.contains { $0.standardizedFileURL.pathComponents.starts(with: components) }
+    }
+
     private static func key(_ url: URL) -> String {
         url.standardizedFileURL.pathComponents.joined(separator: "/")
     }
@@ -63,7 +70,7 @@ struct CacheFindings: Sendable {
             let entries = (try? files.contents(of: home.appending(path: root))) ?? []
 
             return try entries.compactMap { url -> Entry? in
-                guard !url.lastPathComponent.hasPrefix(".") else { return nil }
+                guard !url.lastPathComponent.hasPrefix("."), !isClaimed(url) else { return nil }
 
                 let size = try files.allocatedSize(of: url).bytes
 

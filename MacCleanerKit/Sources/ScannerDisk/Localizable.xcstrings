@@ -595,6 +595,17 @@
         }
       }
     },
+    "fact.installed.version": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Встановлено"
+          }
+        }
+      }
+    },
     "fact.match": {
       "extractionState": "manual",
       "localizations": {
@@ -683,6 +694,17 @@
         }
       }
     },
+    "fact.version": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Версія"
+          }
+        }
+      }
+    },
     "facts.amount": {
       "extractionState": "manual",
       "localizations": {
@@ -712,6 +734,193 @@
           "stringUnit": {
             "state": "translated",
             "value": "Чому без розкладки"
+          }
+        }
+      }
+    },
+    "ide.caches.current.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IDE збере кеші й індекси заново, але перше відкриття проєктів буде довгим."
+          }
+        }
+      }
+    },
+    "ide.caches.old.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кеш версії, якої вже немає: встановлена версія його не використовує."
+          }
+        }
+      }
+    },
+    "ide.caches.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кеші й індекси проєктів, які IDE будує сама."
+          }
+        }
+      }
+    },
+    "ide.caches.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кеші й індекси"
+          }
+        }
+      }
+    },
+    "ide.config.current.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поточні налаштування й плагіни встановленої IDE."
+          }
+        }
+      }
+    },
+    "ide.config.old.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Налаштування й плагіни версії, якої вже немає. Перевір, чи нічого з них не треба перенести."
+          }
+        }
+      }
+    },
+    "ide.config.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Налаштування, плагіни й стан IDE цієї версії."
+          }
+        }
+      }
+    },
+    "ide.config.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Налаштування й плагіни"
+          }
+        }
+      }
+    },
+    "ide.logs.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лише журнали роботи; IDE пише нові сама."
+          }
+        }
+      }
+    },
+    "ide.logs.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Журнали роботи IDE."
+          }
+        }
+      }
+    },
+    "ide.logs.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Логи"
+          }
+        }
+      }
+    },
+    "ide.owner.missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "немає, програму видалено"
+          }
+        }
+      }
+    },
+    "ide.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У папках версії є налаштування, тож рівень кожної частини видно у вкладених рядках."
+          }
+        }
+      }
+    },
+    "ide.subtitle.current": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "встановлена версія"
+          }
+        }
+      }
+    },
+    "ide.subtitle.old": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "стара версія, встановлено %1$(version)@"
+          }
+        }
+      }
+    },
+    "ide.subtitle.removed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "програму видалено"
+          }
+        }
+      }
+    },
+    "ide.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Папки %1$(name)@: кеші, налаштування й логи цієї версії IDE."
           }
         }
       }

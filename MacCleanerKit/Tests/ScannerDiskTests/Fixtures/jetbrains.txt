@@ -1,0 +1,23 @@
+== Library/Caches/JetBrains
+1000	/Users/developer/Library/Caches/JetBrains/Daemon
+800000	/Users/developer/Library/Caches/JetBrains/CLion2026.2
+1200000	/Users/developer/Library/Caches/JetBrains/PhpStorm2026.2
+1600000	/Users/developer/Library/Caches/JetBrains/RubyMine2026.2
+2000000	/Users/developer/Library/Caches/JetBrains/RubyMine2026.3
+== Library/Application Support/JetBrains
+1000	/Users/developer/Library/Application Support/JetBrains/Daemon
+4	/Users/developer/Library/Application Support/JetBrains/PrivacyPolicy
+400000	/Users/developer/Library/Application Support/JetBrains/CLion2026.2
+600000	/Users/developer/Library/Application Support/JetBrains/PhpStorm2026.2
+800000	/Users/developer/Library/Application Support/JetBrains/RubyMine2026.2
+1000000	/Users/developer/Library/Application Support/JetBrains/RubyMine2026.3
+== Library/Logs/JetBrains
+1000	/Users/developer/Library/Logs/JetBrains/Daemon
+30000	/Users/developer/Library/Logs/JetBrains/CLion2026.2
+45000	/Users/developer/Library/Logs/JetBrains/PhpStorm2026.2
+60000	/Users/developer/Library/Logs/JetBrains/RubyMine2026.2
+75000	/Users/developer/Library/Logs/JetBrains/RubyMine2026.3
+== apps
+/Applications/CLion.app | CLion2026.2 | 2026.2.1
+/Applications/PhpStorm.app | PhpStorm2026.2 | 2026.2.1
+/Applications/RubyMine.app | RubyMine2026.3 | 2026.3.1
