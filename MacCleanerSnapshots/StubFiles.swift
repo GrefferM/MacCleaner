@@ -8,6 +8,7 @@ struct StubFiles: FileReading {
 
     func contents(of directory: URL) throws -> [URL] {
         guard isAccessible else { throw CocoaError(.fileReadNoPermission) }
+
         return []
     }
 

@@ -2,12 +2,12 @@ import Core
 import SwiftUI
 
 extension Safety {
-    var title: String {
+    var title: LocalizedStringResource {
         switch self {
-        case .safe: "Безпечно"
-        case .review: "Перевір"
-        case .risky: "Ризиковано"
-        case .protected: "Не чіпати"
+        case .safe: .safetySafe
+        case .review: .safetyReview
+        case .risky: .safetyRisky
+        case .protected: .safetyProtected
         }
     }
 

@@ -1,15 +1,21 @@
 import Core
+import ScannerDisk
 import SwiftUI
 
 @main
 struct MacCleanerApp: App {
-    @State private var store = ScanStore(
-        scanners: [],
-        access: FullDiskAccess(files: ReadOnlyFS())
-    )
+    @State private var store: ScanStore = {
+        let files = ReadOnlyFS()
+
+        return ScanStore(
+            scanners: [DiskScanner(files: files, runner: ProcessRunner(files: files))],
+            access: FullDiskAccess(files: files),
+            volumes: files
+        )
+    }()
 
     var body: some Scene {
-        Window("Mac Cleaner", id: "main") {
+        Window(String(localized: .appName), id: "main") {
             ShellView()
                 .environment(store)
         }

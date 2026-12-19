@@ -1,5 +1,4 @@
 import AppKit
-import Core
 import SwiftUI
 
 struct ShellView: View {
@@ -7,9 +6,7 @@ struct ShellView: View {
     @State private var selection: Screen?
     @State private var isInspectorPresented = true
     @State private var isCompact = false
-    @State private var isAwaitingRestart = false
     @State private var searchText = ""
-    @State private var safetyFilter: Safety?
 
     nonisolated private static let compactWidth: CGFloat = 1100
 
@@ -21,12 +18,25 @@ struct ShellView: View {
 
     private var canShowInspector: Bool { screen.hasInspector && !isCompact }
 
-    private var showsAccessBanner: Bool { screen == .overview && !store.hasFullDiskAccess }
-
     private var subtitle: String {
-        if store.isScanning { return "Сканується…" }
-        guard let lastScan = store.lastScan else { return "Ще не сканувалось" }
-        return "Останнє сканування \(lastScan.formatted(.relative(presentation: .named)))"
+        if store.isScanning {
+            let progress = LocalizedStringResource.shellSubtitleScanning(
+                finished: store.finishedCount,
+                total: store.scanningIDs.count
+            )
+
+            return String(localized: progress)
+        }
+
+        guard let lastScan = store.lastScan else { return String(localized: .stateNotScanned) }
+
+        let when = lastScan.formatted(.relative(presentation: .named))
+
+        guard let duration = store.lastScanDuration else { return String(localized: .shellSubtitleLast(when: when)) }
+
+        let length = duration.formatted(.units(allowed: [.minutes, .seconds], width: .abbreviated))
+
+        return String(localized: .shellSubtitleLastDuration(when: when, duration: length))
     }
 
     private var inspectorBinding: Binding<Bool> {
@@ -38,46 +48,33 @@ struct ShellView: View {
 
     var body: some View {
         NavigationSplitView {
-            SidebarView(selection: $selection, hasFullDiskAccess: store.hasFullDiskAccess)
+            SidebarView(selection: $selection)
+                .toolbar(removing: .sidebarToggle)
                 .navigationSplitViewColumnWidth(min: 210, ideal: 220, max: 240)
         } detail: {
-            VStack(spacing: Spacing.large) {
-                if showsAccessBanner {
-                    AccessBanner(
-                        isAwaitingRestart: isAwaitingRestart,
-                        onOpenSettings: openPrivacySettings,
-                        onRestart: relaunch
+            detail
+                .background(.bgWindow)
+                .navigationTitle(Text(screen.title))
+                .navigationSubtitle(subtitle)
+                .searchable(text: $searchText, placement: .toolbar, prompt: Text(.shellSearch))
+                .toolbar {
+                    ShellToolbar(
+                        scanTitle: screen.scanTitle,
+                        scanChoices: screen.scannerID == nil ? Screen.scanners : [],
+                        canScan: store.canScan(screen.scannerIDs),
+                        isScanning: store.isScanning,
+                        hasInspector: canShowInspector,
+                        isInspectorPresented: $isInspectorPresented,
+                        canScanScreen: { store.canScan($0.scannerIDs) },
+                        onScan: scan,
+                        onScanScreen: { store.scan($0.scannerIDs) },
+                        onStop: store.stop
                     )
                 }
-                EmptyState(
-                    symbol: screen.symbol,
-                    title: "Ще не сканувалось",
-                    message: screen.summary,
-                    actionTitle: screen.scanTitle,
-                    action: scan
-                )
-                .disabled(!store.canScan(screen.scannerIDs))
-            }
-            .padding(Spacing.large)
-            .navigationTitle(screen.title)
-            .navigationSubtitle(subtitle)
-            .searchable(text: $searchText, placement: .toolbar, prompt: "Пошук")
-            .toolbar {
-                ShellToolbar(
-                    scanTitle: screen.scanTitle,
-                    canScan: store.canScan(screen.scannerIDs),
-                    isScanning: store.isScanning,
-                    canToggleInspector: canShowInspector,
-                    safetyFilter: $safetyFilter,
-                    isInspectorPresented: $isInspectorPresented,
-                    onScan: scan,
-                    onStop: store.stop
-                )
-            }
-            .inspector(isPresented: inspectorBinding) {
-                InspectorPlaceholder()
-                    .inspectorColumnWidth(min: 300, ideal: 320, max: 340)
-            }
+                .inspector(isPresented: inspectorBinding) {
+                    InspectorPlaceholder()
+                        .inspectorColumnWidth(min: 300, ideal: 320, max: 340)
+                }
         }
         .onGeometryChange(for: Bool.self) { proxy in
             proxy.size.width < Self.compactWidth
@@ -92,16 +89,27 @@ struct ShellView: View {
         .frame(minWidth: 960, minHeight: 620)
     }
 
+    @ViewBuilder private var detail: some View {
+        switch screen {
+        case .overview:
+            OverviewView(onScan: scan, onOpen: { selection = $0 })
+        case .disk:
+            DiskView(onScan: scan)
+                .padding(Spacing.large)
+        case .installed, .leftovers, .background, .system, .report:
+            EmptyState(
+                symbol: screen.symbol,
+                title: .stateNotScanned,
+                message: Text(screen.summary),
+                actionTitle: screen.scanTitle,
+                action: scan
+            )
+            .disabled(!store.canScan(screen.scannerIDs))
+            .padding(Spacing.large)
+        }
+    }
+
     private func scan() {
         store.scan(screen.scannerIDs)
-    }
-
-    private func openPrivacySettings() {
-        AccessActions.openPrivacySettings()
-        isAwaitingRestart = true
-    }
-
-    private func relaunch() {
-        Task { await AccessActions.relaunch() }
     }
 }

@@ -14,8 +14,55 @@ struct ShellSnapshots {
         )
     }
 
+    @Test func overviewScanning() async throws {
+        let scanner = PendingScanner(
+            id: .disk,
+            findings: SampleFindings.docker,
+            path: "~/Library/Containers/com.docker.docker",
+            fraction: 0.62
+        )
+
+        try await Snapshot.record(
+            "shell-overview-scanning",
+            content: ShellFixture.shell(.overview, hasFullDiskAccess: false, scanners: [scanner])
+        )
+    }
+
+    @Test func overviewScanned() async throws {
+        let scanner = StubScanner(id: .disk, findings: SampleFindings.docker)
+
+        try await Snapshot.record(
+            "shell-overview-scanned",
+            content: ShellFixture.shell(.overview, scanners: [scanner])
+        )
+    }
+
+    @Test func overviewDockerStopped() async throws {
+        let scanner = StubScanner(id: .disk, findings: SampleFindings.dockerStopped)
+
+        try await Snapshot.record(
+            "shell-overview-docker-stopped",
+            content: ShellFixture.shell(.overview, scanners: [scanner])
+        )
+    }
+
+    @Test func diskDockerStopped() async throws {
+        let scanner = StubScanner(id: .disk, findings: SampleFindings.dockerStopped)
+
+        try await Snapshot.record(
+            "shell-disk-docker-stopped",
+            content: ShellFixture.shell(.disk, scanners: [scanner])
+        )
+    }
+
     @Test func disk() async throws {
         try await Snapshot.record("shell-disk", content: ShellFixture.shell(.disk))
+    }
+
+    @Test func diskWithFindings() async throws {
+        let scanner = StubScanner(id: .disk, findings: SampleFindings.docker)
+
+        try await Snapshot.record("shell-disk-findings", content: ShellFixture.shell(.disk, scanners: [scanner]))
     }
 
     @Test func installed() async throws {

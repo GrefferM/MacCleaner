@@ -8,20 +8,45 @@ final class ScanStore {
     private(set) var findings: [Finding] = []
     private(set) var unreadable: [ScannerID: [UnreadablePath]] = [:]
     private(set) var lastScan: Date?
+    private(set) var lastScanDuration: Duration?
+    private(set) var scanStart: Date?
+    private(set) var scanningIDs: [ScannerID] = []
     private(set) var isScanning = false
     private(set) var hasFullDiskAccess: Bool
+    private(set) var volume: VolumeUsage?
 
     @ObservationIgnored private let scanners: [ScannerID: any Scanning]
     @ObservationIgnored private let access: FullDiskAccess
+    @ObservationIgnored private let volumes: any VolumeReading
     @ObservationIgnored private var task: Task<Void, Never>?
     @ObservationIgnored private var lastProgress: [ScannerID: ContinuousClock.Instant] = [:]
 
     private static let progressInterval = Duration.milliseconds(100)
 
-    init(scanners: [any Scanning], access: FullDiskAccess) {
+    init(scanners: [any Scanning], access: FullDiskAccess, volumes: any VolumeReading) {
         self.scanners = Dictionary(uniqueKeysWithValues: scanners.map { ($0.id, $0) })
         self.access = access
+        self.volumes = volumes
         hasFullDiskAccess = access.isGranted
+        volume = try? volumes.usage(of: .homeDirectory)
+    }
+
+    var hasScanned: Bool { lastScan != nil || isScanning }
+
+    var finishedCount: Int {
+        scanningIDs.count { state(for: $0).isDone }
+    }
+
+    func state(for id: ScannerID) -> ScannerState {
+        states[id] ?? .idle
+    }
+
+    func findings(for ids: [ScannerID]) -> [Finding] {
+        findings.filter { ids.contains($0.scanner) }
+    }
+
+    func findings(for id: ScannerID) -> [Finding] {
+        findings(for: [id])
     }
 
     func canScan(_ ids: [ScannerID]) -> Bool {
@@ -34,16 +59,26 @@ final class ScanStore {
 
     func scan(_ ids: [ScannerID]) {
         let selected = ids.compactMap { scanners[$0] }
+
         guard !selected.isEmpty, !isScanning else { return }
+
         findings.removeAll { ids.contains($0.scanner) }
+        scanningIDs = selected.map(\.id)
+        scanStart = .now
         isScanning = true
+
+        let started = ContinuousClock.now
+
         task = Task {
             await withTaskGroup(of: Void.self) { group in
                 for scanner in selected {
                     group.addTask { await self.run(scanner) }
                 }
             }
+
             lastScan = .now
+            lastScanDuration = ContinuousClock.now - started
+            volume = try? volumes.usage(of: .homeDirectory)
             isScanning = false
             task = nil
         }
@@ -55,12 +90,15 @@ final class ScanStore {
 
     private func run(_ scanner: any Scanning) async {
         let id = scanner.id
+
         states[id] = .scanning(path: nil, fraction: nil)
         unreadable[id] = []
+
         do {
             for try await event in scanner.scan() {
                 apply(event, from: id)
             }
+
             states[id] = .finished(isComplete: !Task.isCancelled)
         } catch {
             states[id] = .failed(error.localizedDescription)
@@ -71,7 +109,9 @@ final class ScanStore {
         switch event {
         case let .progress(path, fraction):
             let now = ContinuousClock.now
+
             if let last = lastProgress[id], now - last < Self.progressInterval { return }
+
             lastProgress[id] = now
             states[id] = .scanning(path: path, fraction: fraction)
         case let .finding(finding):

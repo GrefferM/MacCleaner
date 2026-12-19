@@ -71,3 +71,10 @@ custom_rules:
     regex: "\\bFileManager\\b|\\bProcess\\(|\\bNSTask\\b|write\\(to:"
     message: "Знімкові тести пишуть на диск лише через Snapshot і лише в папку snapshots"
     severity: error
+  no_ui_text_in_code:
+    included: ".*/(MacCleaner|MacCleanerKit/Sources)/.*\\.swift"
+    excluded: ".*/MacCleaner/Previews/.*"
+    name: "UI text only in String Catalog"
+    regex: "\"[^\"\\n]*\\p{Cyrillic}|\\b(Text|Button|Label|TableColumn|Section|Menu|Toggle|Window|ContentUnavailableView)\\(\\s*\"|\\.(help|accessibilityLabel|navigationTitle|navigationSubtitle)\\(\\s*\"|prompt: \""
+    message: "Тексти інтерфейсу живуть лише в Localizable.xcstrings; у коді лише згенеровані символи"
+    severity: error

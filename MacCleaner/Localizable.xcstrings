@@ -1,0 +1,952 @@
+{
+  "sourceLanguage": "uk",
+  "strings": {
+    "access.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Залишки, Фон і частина Диска будуть неповними: без доступу не прочитати ~/Library/Mail, Containers і системні агенти. Сканувати можна й так."
+          }
+        }
+      }
+    },
+    "access.restart.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Після надання доступу застосунок треба перезапустити."
+          }
+        }
+      }
+    },
+    "access.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Немає повного доступу до диска"
+          }
+        }
+      }
+    },
+    "action.inspector": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Інспектор"
+          }
+        }
+      }
+    },
+    "action.report": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увесь звіт"
+          }
+        }
+      }
+    },
+    "action.restart": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перезапустити"
+          }
+        }
+      }
+    },
+    "action.retry": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спробувати знову"
+          }
+        }
+      }
+    },
+    "action.scan": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканувати"
+          }
+        }
+      }
+    },
+    "action.scan.again": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканувати знову"
+          }
+        }
+      }
+    },
+    "action.scan.all": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканувати все"
+          }
+        }
+      }
+    },
+    "action.settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрити налаштування"
+          }
+        }
+      }
+    },
+    "action.stop": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зупинити"
+          }
+        }
+      }
+    },
+    "app.name": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac Cleaner"
+          }
+        }
+      }
+    },
+    "category.apps": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програми"
+          }
+        }
+      }
+    },
+    "category.caches": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кеші"
+          }
+        }
+      }
+    },
+    "category.docker": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker"
+          }
+        }
+      }
+    },
+    "category.ide": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IDE"
+          }
+        }
+      }
+    },
+    "category.models": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Моделі"
+          }
+        }
+      }
+    },
+    "category.node": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "node_modules"
+          }
+        }
+      }
+    },
+    "category.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Інше"
+          }
+        }
+      }
+    },
+    "category.size": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(category)@ %2$(size)@"
+          }
+        }
+      }
+    },
+    "category.xcode": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xcode"
+          }
+        }
+      }
+    },
+    "column.finding": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Знахідка"
+          }
+        }
+      }
+    },
+    "column.name": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Назва"
+          }
+        }
+      }
+    },
+    "column.reclaimable": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Можна звільнити"
+          }
+        }
+      }
+    },
+    "column.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безпечність"
+          }
+        }
+      }
+    },
+    "column.scanner": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканер"
+          }
+        }
+      }
+    },
+    "column.size": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Займає"
+          }
+        }
+      }
+    },
+    "disk.bar.free": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вільно %1$(free)@ з %2$(total)@"
+          }
+        }
+      }
+    },
+    "disk.nothing.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поки сканер Диска перевіряє лише Docker, і його на цьому Mac не знайдено."
+          }
+        }
+      }
+    },
+    "inspector.empty.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Деталі знахідки з'являться тут після вибору рядка."
+          }
+        }
+      }
+    },
+    "inspector.empty.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нічого не вибрано"
+          }
+        }
+      }
+    },
+    "overview.elapsed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "минуло"
+          }
+        }
+      }
+    },
+    "overview.first.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "П'ять сканерів прочитають диск, встановлене, залишки, фонові агенти й системні налаштування. Нічого не змінюється: це лише звіт."
+          }
+        }
+      }
+    },
+    "overview.first.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зазвичай займає менше хвилини"
+          }
+        }
+      }
+    },
+    "overview.first.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac ще не сканувався"
+          }
+        }
+      }
+    },
+    "overview.scanners.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "сканерів готово"
+          }
+        }
+      }
+    },
+    "overview.scanners.progress": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(finished)lld з %2$(total)lld"
+          }
+        }
+      }
+    },
+    "overview.top.live": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "оновлюється під час сканування"
+          }
+        }
+      }
+    },
+    "overview.top.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Найбільші знахідки"
+          }
+        }
+      }
+    },
+    "result.found": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "знайдено"
+          }
+        }
+      }
+    },
+    "result.found.so.far": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "знайдено поки що"
+          }
+        }
+      }
+    },
+    "result.reclaimable": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "можна розібрати"
+          }
+        }
+      }
+    },
+    "result.safe": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "з них безпечно"
+          }
+        }
+      }
+    },
+    "result.unassessed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "займає, без оцінки"
+          }
+        }
+      }
+    },
+    "safety.count": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(level)@: %2$(count)lld"
+          }
+        }
+      }
+    },
+    "safety.protected": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не чіпати"
+          }
+        }
+      }
+    },
+    "safety.review": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевір"
+          }
+        }
+      }
+    },
+    "safety.risky": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ризиковано"
+          }
+        }
+      }
+    },
+    "safety.safe": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безпечно"
+          }
+        }
+      }
+    },
+    "screen.background.caption": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "автозапуск і агенти"
+          }
+        }
+      }
+    },
+    "screen.background.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автозапуск, launch-агенти й демони: хто їх поставив і чи вони ще потрібні."
+          }
+        }
+      }
+    },
+    "screen.background.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фон"
+          }
+        }
+      }
+    },
+    "screen.disk.caption": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "куди пішло місце"
+          }
+        }
+      }
+    },
+    "screen.disk.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Куди пішло місце: кеші, Docker, node_modules, IDE, моделі, Xcode."
+          }
+        }
+      }
+    },
+    "screen.disk.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Диск"
+          }
+        }
+      }
+    },
+    "screen.installed.caption": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "програми й пакети"
+          }
+        }
+      }
+    },
+    "screen.installed.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програми й пакети з усіх джерел, окремо все, що встановлено повз менеджери."
+          }
+        }
+      }
+    },
+    "screen.installed.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Встановлене"
+          }
+        }
+      }
+    },
+    "screen.leftovers.caption": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "сліди видалених програм"
+          }
+        }
+      }
+    },
+    "screen.leftovers.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сліди видалених програм, биті симлінки й осиротілі конфіги."
+          }
+        }
+      }
+    },
+    "screen.leftovers.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Залишки"
+          }
+        }
+      }
+    },
+    "screen.overview.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підсумок усіх сканерів: що забрало місце і що вантажить Mac."
+          }
+        }
+      }
+    },
+    "screen.overview.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Огляд"
+          }
+        }
+      }
+    },
+    "screen.report.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Усі знахідки з усіх сканерів в одній таблиці з фільтрами й експортом."
+          }
+        }
+      }
+    },
+    "screen.report.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звіт"
+          }
+        }
+      }
+    },
+    "screen.system.caption": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri, Spotlight, аналітика"
+          }
+        }
+      }
+    },
+    "screen.system.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri, Apple Intelligence, Spotlight, аналітика та інші налаштування, що вантажать Mac."
+          }
+        }
+      }
+    },
+    "screen.system.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Система"
+          }
+        }
+      }
+    },
+    "shell.search": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пошук"
+          }
+        }
+      }
+    },
+    "shell.subtitle.last": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Останнє сканування %(when)@"
+          }
+        }
+      }
+    },
+    "shell.subtitle.last.duration": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Останнє сканування %1$(when)@, тривало %2$(duration)@"
+          }
+        }
+      }
+    },
+    "shell.subtitle.scanning": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканується: %1$(finished)lld з %2$(total)lld сканерів готово"
+          }
+        }
+      }
+    },
+    "sidebar.locked": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обмежено без повного доступу"
+          }
+        }
+      }
+    },
+    "sidebar.scanners": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканери"
+          }
+        }
+      }
+    },
+    "sidebar.scanning": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканується"
+          }
+        }
+      }
+    },
+    "sidebar.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підсумок"
+          }
+        }
+      }
+    },
+    "state.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканування не вдалося"
+          }
+        }
+      }
+    },
+    "state.not.scanned": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ще не сканувалось"
+          }
+        }
+      }
+    },
+    "state.nothing.found": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нічого не знайдено"
+          }
+        }
+      }
+    },
+    "state.nothing.yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поки нічого"
+          }
+        }
+      }
+    },
+    "state.scanning": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканується…"
+          }
+        }
+      }
+    },
+    "tile.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "не вдалося"
+          }
+        }
+      }
+    },
+    "tile.locked": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "неповно без доступу"
+          }
+        }
+      }
+    },
+    "tile.scanning": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "сканується…"
+          }
+        }
+      }
+    },
+    "value.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "—"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.1"
+}

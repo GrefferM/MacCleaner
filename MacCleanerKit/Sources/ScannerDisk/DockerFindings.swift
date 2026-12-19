@@ -13,17 +13,25 @@ struct DockerFindings: Sendable {
     }
 
     func collect() async throws -> [Finding] {
+        let contents: [Finding]
+        let reason: String?
+
         do {
             let output = try await runner.run(.dockerSystemDF)
 
-            return try DockerUsageParser.parse(output.stdout).map(finding)
+            contents = try DockerUsageParser.parse(output.stdout).map(finding)
+            reason = nil
         } catch let error as CancellationError {
             throw error
         } catch CommandError.notInstalled {
-            return try diskImageFinding(reason: String(localized: .dockerCliMissing)).map { [$0] } ?? []
+            contents = []
+            reason = String(localized: .dockerCliMissing)
         } catch {
-            return try diskImageFinding(reason: error.localizedDescription).map { [$0] } ?? []
+            contents = []
+            reason = error.localizedDescription
         }
+
+        return try diskImageFinding(contents: contents, unavailableBecause: reason).map { [$0] } ?? []
     }
 
     private func finding(_ usage: DockerUsage) -> Finding {
@@ -53,27 +61,41 @@ struct DockerFindings: Sendable {
         )
     }
 
-    private func diskImageFinding(reason: String) throws -> Finding? {
-        guard files.exists(diskImage) else { return nil }
+    private func diskImageFinding(contents: [Finding], unavailableBecause reason: String?) throws -> Finding? {
+        let measured = files.exists(diskImage) ? try files.allocatedSize(of: diskImage).bytes : nil
+        let contentsSize = contents.isEmpty ? nil : contents.reduce(0) { $0 + ($1.size ?? 0) }
 
-        let size = try files.allocatedSize(of: diskImage).bytes
+        guard let size = measured ?? contentsSize else { return nil }
+
+        let reclaimable = reason == nil ? contents.reduce(0) { $0 + ($1.reclaimable ?? 0) } : nil
 
         return Finding(
             id: "disk.docker.diskImage",
             scanner: .disk,
             group: Self.group,
             title: String(localized: .dockerDiskImageTitle),
-            summary: String(localized: .dockerDiskImageSummary),
-            subtitle: String(localized: .dockerDiskImageSubtitle),
+            summary: String(localized: reason == nil ? .dockerDiskImageSummaryRunning : .dockerDiskImageSummary),
+            subtitle: String(localized: reason == nil ? .dockerDiskImageContents : .dockerDiskImageSubtitle),
             category: .docker,
-            paths: [diskImage],
+            paths: measured == nil ? [] : [diskImage],
             size: size,
-            facts: [
-                FactSection(.factsAmount, [Fact(.factSize, size.formatted(.byteCount(style: .file)))]),
-                FactSection(.factsWithoutBreakdown, [Fact(.factReason, reason)]),
-            ],
+            reclaimable: reclaimable,
+            facts: facts(size: size, reclaimable: reclaimable, unavailableBecause: reason),
+            children: contents.isEmpty ? nil : contents,
             proposal: SafetyProposal(.risky, because: .dockerDiskImageSafety)
         )
+    }
+
+    private func facts(size: Int64, reclaimable: Int64?, unavailableBecause reason: String?) -> [FactSection] {
+        var amount = [Fact(.factSize, size.formatted(.byteCount(style: .file)))]
+
+        if let reclaimable {
+            amount.append(Fact(.factReclaimable, reclaimable.formatted(.byteCount(style: .file))))
+        }
+
+        guard let reason else { return [FactSection(.factsAmount, amount)] }
+
+        return [FactSection(.factsAmount, amount), FactSection(.factsWithoutBreakdown, [Fact(.factReason, reason)])]
     }
 
     private func title(_ kind: DockerUsage.Kind) -> String {

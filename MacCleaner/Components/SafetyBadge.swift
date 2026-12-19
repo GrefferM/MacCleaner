@@ -12,6 +12,7 @@ struct SafetyBadge: View {
         HStack(spacing: Spacing.tight) {
             Image(systemName: safety.symbol)
                 .imageScale(.small)
+
             Text(safety.title)
         }
         .font(.badge)
@@ -25,12 +26,12 @@ struct SafetyBadge: View {
     }
 }
 
-#Preview("Світла") {
+#Preview("Light") {
     SafetyBadgeGallery()
         .preferredColorScheme(.light)
 }
 
-#Preview("Темна") {
+#Preview("Dark") {
     SafetyBadgeGallery()
         .preferredColorScheme(.dark)
 }

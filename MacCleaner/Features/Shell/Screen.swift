@@ -1,4 +1,5 @@
 import Core
+import Foundation
 
 enum Screen: Hashable, CaseIterable {
     case overview
@@ -11,15 +12,15 @@ enum Screen: Hashable, CaseIterable {
 
     static let scanners: [Screen] = [.disk, .installed, .leftovers, .background, .system]
 
-    var title: String {
+    var title: LocalizedStringResource {
         switch self {
-        case .overview: "Огляд"
-        case .disk: "Диск"
-        case .installed: "Встановлене"
-        case .leftovers: "Залишки"
-        case .background: "Фон"
-        case .system: "Система"
-        case .report: "Звіт"
+        case .overview: .screenOverviewTitle
+        case .disk: .screenDiskTitle
+        case .installed: .screenInstalledTitle
+        case .leftovers: .screenLeftoversTitle
+        case .background: .screenBackgroundTitle
+        case .system: .screenSystemTitle
+        case .report: .screenReportTitle
         }
     }
 
@@ -35,22 +36,22 @@ enum Screen: Hashable, CaseIterable {
         }
     }
 
-    var summary: String {
+    var summary: LocalizedStringResource {
         switch self {
-        case .overview: "Підсумок усіх сканерів: що забрало місце і що вантажить Mac."
-        case .disk: "Куди пішло місце: кеші, Docker, node_modules, IDE, моделі, Xcode."
-        case .installed: "Програми й пакети з усіх джерел, окремо все, що встановлено повз менеджери."
-        case .leftovers: "Сліди видалених програм, биті симлінки й осиротілі конфіги."
-        case .background: "Автозапуск, launch-агенти й демони: хто їх поставив і чи вони ще потрібні."
-        case .system: "Siri, Apple Intelligence, Spotlight, аналітика та інші налаштування, що вантажать Mac."
-        case .report: "Усі знахідки з усіх сканерів в одній таблиці з фільтрами й експортом."
+        case .overview: .screenOverviewSummary
+        case .disk: .screenDiskSummary
+        case .installed: .screenInstalledSummary
+        case .leftovers: .screenLeftoversSummary
+        case .background: .screenBackgroundSummary
+        case .system: .screenSystemSummary
+        case .report: .screenReportSummary
         }
     }
 
-    var scanTitle: String {
+    var scanTitle: LocalizedStringResource {
         switch self {
-        case .overview, .report: "Сканувати все"
-        case .disk, .installed, .leftovers, .background, .system: "Сканувати"
+        case .overview, .report: .actionScanAll
+        case .disk, .installed, .leftovers, .background, .system: .actionScan
         }
     }
 
@@ -61,21 +62,58 @@ enum Screen: Hashable, CaseIterable {
         }
     }
 
-    var scannerIDs: [ScannerID] {
+    var scannerID: ScannerID? {
         switch self {
-        case .overview, .report: ScannerID.allCases
-        case .disk: [.disk]
-        case .installed: [.installed]
-        case .leftovers: [.leftovers]
-        case .background: [.background]
-        case .system: [.system]
+        case .overview, .report: nil
+        case .disk: .disk
+        case .installed: .installed
+        case .leftovers: .leftovers
+        case .background: .background
+        case .system: .system
         }
+    }
+
+    var scannerIDs: [ScannerID] {
+        scannerID.map { [$0] } ?? ScannerID.allCases
     }
 
     var needsFullDiskAccess: Bool {
         switch self {
-        case .disk, .installed, .leftovers, .background: true
-        case .overview, .system, .report: false
+        case .leftovers, .background: true
+        case .overview, .disk, .installed, .system, .report: false
+        }
+    }
+
+    var tileCaption: LocalizedStringResource {
+        switch self {
+        case .overview, .report: .screenOverviewSummary
+        case .disk: .screenDiskCaption
+        case .installed: .screenInstalledCaption
+        case .leftovers: .screenLeftoversCaption
+        case .background: .screenBackgroundCaption
+        case .system: .screenSystemCaption
+        }
+    }
+
+    func result(_ findings: [Finding]) -> (value: String, caption: LocalizedStringResource) {
+        guard self == .disk else { return (findings.leaves.count.formatted(), .resultFound) }
+
+        let unassessed = findings.unassessedBytes
+
+        if findings.reclaimableBytes == 0 && unassessed > 0 {
+            return (unassessed.fileSize, .resultUnassessed)
+        }
+
+        return (findings.reclaimableBytes.fileSize, .resultReclaimable)
+    }
+
+    init(_ id: ScannerID) {
+        switch id {
+        case .disk: self = .disk
+        case .installed: self = .installed
+        case .leftovers: self = .leftovers
+        case .background: self = .background
+        case .system: self = .system
         }
     }
 }

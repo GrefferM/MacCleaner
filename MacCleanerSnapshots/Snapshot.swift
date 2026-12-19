@@ -7,6 +7,7 @@ enum Snapshot {
 
     private static let layoutDelay = Duration.milliseconds(600)
     private static let offscreenOrigin = CGPoint(x: -20_000, y: -20_000)
+
     private static let directory = URL(filePath: #filePath)
         .deletingLastPathComponent()
         .deletingLastPathComponent()
@@ -20,6 +21,7 @@ enum Snapshot {
     ) async throws {
         for (suffix, appearance) in [("light", NSAppearance.Name.aqua), ("dark", .darkAqua)] {
             let png = try await render(content, size: size, isWindowed: isWindowed, appearance: appearance)
+
             try write(png, name: "\(name)-\(suffix)-\(Int(size.width))x\(Int(size.height))")
         }
     }
@@ -33,15 +35,19 @@ enum Snapshot {
         let style: NSWindow.StyleMask = isWindowed
             ? [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
             : [.borderless]
+
         let window = NSWindow(
             contentRect: CGRect(origin: offscreenOrigin, size: size),
             styleMask: style,
             backing: .buffered,
             defer: false
         )
+
         window.isReleasedWhenClosed = false
         window.appearance = NSAppearance(named: appearance)
+
         let host = NSHostingView(rootView: content)
+
         host.sceneBridgingOptions = [.toolbars, .title]
         host.sizingOptions = []
         window.contentView = host
@@ -49,14 +55,19 @@ enum Snapshot {
         window.orderFrontRegardless()
         defer { window.close() }
         try await Task.sleep(for: layoutDelay)
+
         let view = window.contentView?.superview ?? host
+
         guard let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds) else {
             throw SnapshotError.renderFailed
         }
+
         view.cacheDisplay(in: view.bounds, to: bitmap)
+
         guard let png = bitmap.representation(using: .png, properties: [:]) else {
             throw SnapshotError.encodingFailed
         }
+
         return png
     }
 

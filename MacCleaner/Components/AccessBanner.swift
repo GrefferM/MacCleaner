@@ -8,30 +8,31 @@ struct AccessBanner: View {
     private static let verticalInset: CGFloat = 12
     private static let horizontalInset: CGFloat = 14
 
-    private var message: String {
-        isAwaitingRestart
-            ? "Після надання доступу застосунок треба перезапустити."
-            : "Без нього Диск, Встановлене, Залишки й Фон не побачать частину папок у ~/Library. "
-                + "Сканувати можна й так, але результат буде неповним."
+    private var message: LocalizedStringResource {
+        isAwaitingRestart ? .accessRestartMessage : .accessMessage
     }
 
     var body: some View {
         HStack(alignment: .top, spacing: Spacing.medium) {
             Image(systemName: "lock")
                 .foregroundStyle(.safetyReview)
+
             VStack(alignment: .leading, spacing: Spacing.tight) {
-                Text("Немає повного доступу до диска")
+                Text(.accessTitle)
                     .fontWeight(.semibold)
                     .foregroundStyle(.textPrimary)
+
                 Text(message)
                     .font(.callout)
                     .foregroundStyle(.textSecondary)
             }
+
             Spacer(minLength: Spacing.medium)
+
             if isAwaitingRestart {
-                Button("Перезапустити", action: onRestart)
+                Button(String(localized: .actionRestart), action: onRestart)
             } else {
-                Button("Відкрити налаштування приватності", action: onOpenSettings)
+                Button(String(localized: .actionSettings), action: onOpenSettings)
             }
         }
         .padding(.vertical, Self.verticalInset)
@@ -40,14 +41,14 @@ struct AccessBanner: View {
     }
 }
 
-#Preview("Світла") {
+#Preview("Light") {
     AccessBanner(isAwaitingRestart: false, onOpenSettings: {}, onRestart: {})
         .padding(Spacing.large)
         .frame(width: 900)
         .preferredColorScheme(.light)
 }
 
-#Preview("Темна, чекає перезапуску") {
+#Preview("Dark, awaiting restart") {
     AccessBanner(isAwaitingRestart: true, onOpenSettings: {}, onRestart: {})
         .padding(Spacing.large)
         .frame(width: 900)

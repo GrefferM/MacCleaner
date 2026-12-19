@@ -13,6 +13,7 @@ struct ComponentSnapshots {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.background)
+
         try await Snapshot.record(
             "safety-badge",
             size: CGSize(width: 440, height: 64),
@@ -24,13 +25,14 @@ struct ComponentSnapshots {
     @Test func emptyState() async throws {
         let state = EmptyState(
             symbol: "internaldrive",
-            title: "Ще не сканувалось",
-            message: "Куди пішло місце: кеші, Docker, node_modules, IDE, моделі, Xcode.",
-            actionTitle: "Сканувати",
+            title: .stateNotScanned,
+            message: Text(.screenDiskSummary),
+            actionTitle: .actionScan,
             action: {}
         )
         .padding(Spacing.large)
         .background(.background)
+
         try await Snapshot.record(
             "empty-state",
             size: CGSize(width: 640, height: 420),
@@ -47,6 +49,7 @@ struct ComponentSnapshots {
         .padding(Spacing.large)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.background)
+
         try await Snapshot.record(
             "access-banner",
             size: CGSize(width: 900, height: 240),

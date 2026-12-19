@@ -3,9 +3,9 @@ import SwiftUI
 struct InspectorPlaceholder: View {
     var body: some View {
         ContentUnavailableView(
-            "Нічого не вибрано",
+            String(localized: .inspectorEmptyTitle),
             systemImage: "sidebar.right",
-            description: Text("Деталі знахідки з'являться тут після вибору рядка.")
+            description: Text(.inspectorEmptyMessage)
         )
         .foregroundStyle(.textTertiary)
     }

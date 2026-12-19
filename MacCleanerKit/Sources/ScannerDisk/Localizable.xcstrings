@@ -78,6 +78,17 @@
         }
       }
     },
+    "docker.disk.image.contents": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "образи, контейнери, томи й кеш збірки"
+          }
+        }
+      }
+    },
     "docker.disk.image.safety": {
       "extractionState": "manual",
       "localizations": {
@@ -107,6 +118,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Docker не відповів, тому видно лише, скільки займає віртуальний диск з усіма образами, контейнерами й томами. Що з цього можна звільнити, порахує лише Docker: запусти його й проскануй знову."
+          }
+        }
+      }
+    },
+    "docker.disk.image.summary.running": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Віртуальний диск Docker Desktop: усі образи, контейнери, томи й кеш збірки зберігаються в ньому. Що з цього можна звільнити, видно в рядках усередині."
           }
         }
       }
