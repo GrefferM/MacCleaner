@@ -661,6 +661,17 @@
         }
       }
     },
+    "fact.system": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Система"
+          }
+        }
+      }
+    },
     "fact.total": {
       "extractionState": "manual",
       "localizations": {
@@ -778,6 +789,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Символи систем підключених пристроїв для налагодження."
+          }
+        }
+      }
+    },
+    "xcode.simulator.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Симульований пристрій Xcode з даними встановлених на нього тестових застосунків."
           }
         }
       }

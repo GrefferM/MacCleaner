@@ -62,6 +62,21 @@ struct ComponentSnapshots {
         )
     }
 
+    @Test func findingTableSimulators() async throws {
+        let groups = FindingGroup.byCategory(SampleFindings.docker + SampleFindings.developer)
+        let expanded: Set<String> = ["group.xcode", "disk.xcode.Devices"]
+
+        try await Snapshot.record(
+            "finding-table-simulators",
+            size: CGSize(width: 860, height: 640),
+            content: FindingTable(
+                groups: groups,
+                selection: .constant("disk.xcode.simulator.iPhone 17.iOS 27.3"),
+                expanded: expanded
+            )
+        )
+    }
+
     @Test func topFindingsExpanded() async throws {
         let groups = FindingGroup.byCategory(SampleFindings.docker + SampleFindings.developer).byReclaimable
 

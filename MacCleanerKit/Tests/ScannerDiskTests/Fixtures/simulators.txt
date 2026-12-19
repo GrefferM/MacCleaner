@@ -1,0 +1,6 @@
+2100000	6513270E-269E-4D37-B2A7-4DE452E6B438	iPhone 17 Pro	com.apple.CoreSimulator.SimRuntime.iOS-26-4	1
+1800000	D23F0824-128B-4F33-8C5C-7FD0A6A3A450	iPhone 17	com.apple.CoreSimulator.SimRuntime.iOS-27-3	1
+1500000	9531985D-5D9D-49F8-9818-E811892F902B	iPhone Air	com.apple.CoreSimulator.SimRuntime.iOS-27-3	1
+18000	36F675CC-81E7-4EF5-A8E2-5D940ED90475	iPad Air 11-inch (M4)	com.apple.CoreSimulator.SimRuntime.iOS-26-4	1
+18000	6B0D549B-6F03-475A-9600-A35A099950D8	iPad mini (A17 Pro)	com.apple.CoreSimulator.SimRuntime.iOS-26-4	1
+18000	8D116ECE-1738-47D9-BD9C-172411E20B8F	iPad (A16)	com.apple.CoreSimulator.SimRuntime.iOS-27-3	1

@@ -34,7 +34,8 @@ struct XcodeFindings: Sendable {
             title: String(localized: .xcodeSimulatorsTitle),
             summary: .xcodeSimulatorsSummary,
             proposal: SafetyProposal(.review, because: .xcodeSimulatorsSafety),
-            isReclaimable: true
+            isReclaimable: true,
+            children: try devices()
         )
 
         return [derivedData, archives].compactMap(\.self) + (try deviceSupport()) + [simulators].compactMap(\.self)
@@ -57,17 +58,50 @@ struct XcodeFindings: Sendable {
             }
     }
 
+    private func devices() throws -> [Finding] {
+        try SimulatorDevices.read(in: simulators, files: files).compactMap { device in
+            let size = try files.allocatedSize(of: device.url).bytes
+
+            guard size > 0 else { return nil }
+
+            return Finding(
+                id: "disk.xcode.simulator.\(device.url.lastPathComponent)",
+                scanner: .disk,
+                group: Self.group,
+                title: device.name,
+                summary: String(localized: .xcodeSimulatorSummary),
+                subtitle: device.system,
+                category: .xcode,
+                paths: [device.url],
+                size: size,
+                reclaimable: size,
+                facts: [
+                    FactSection(
+                        .factsOrigin,
+                        [Fact(.factSource, "Xcode, CoreSimulator"), Fact(.factSystem, device.system)]
+                    ),
+                    FactSection.amount(size: size, reclaimable: size),
+                ],
+                owner: Self.owner,
+                proposal: SafetyProposal(.review, because: .xcodeSimulatorsSafety)
+            )
+        }
+        .sorted { ($0.size ?? 0, $1.title) > ($1.size ?? 0, $0.title) }
+    }
+
     private func finding(
         at url: URL,
         title: String,
         summary: LocalizedStringResource,
         proposal: SafetyProposal,
-        isReclaimable: Bool
+        isReclaimable: Bool,
+        children: [Finding] = []
     ) throws -> Finding? {
         guard files.exists(url) else { return nil }
 
         let size = try files.allocatedSize(of: url).bytes
-        let reclaimable = isReclaimable ? size : nil
+        let measured = isReclaimable ? size : nil
+        let reclaimable = children.isEmpty ? measured : children.reduce(0) { $0 + ($1.reclaimable ?? 0) }
 
         guard size > 0 else { return nil }
 
@@ -86,6 +120,7 @@ struct XcodeFindings: Sendable {
                 FactSection.amount(size: size, reclaimable: reclaimable),
             ],
             owner: Self.owner,
+            children: children.isEmpty ? nil : children,
             proposal: proposal
         )
     }

@@ -41,7 +41,7 @@ enum SampleFindings {
 
     static let developer = [
         location("DerivedData", "Library/Developer/Xcode/DerivedData", 627_100_000, .xcode, .safe),
-        location("Симулятори", "Library/Developer/CoreSimulator/Devices", 9_080_000_000, .xcode, .review),
+        simulators,
         location("projector", ".cache/projector", 6_228_000_000, .caches, .safe),
         location("swiftbox", ".cache/swiftbox", 2_684_000_000, .caches, .review),
         location("Globex", "Library/Caches/Globex", 2_255_000_000, .caches, .review),
@@ -50,6 +50,27 @@ enum SampleFindings {
             .ownerMissing,
         ]),
     ]
+
+    static let simulators = Finding(
+        id: "disk.xcode.Devices",
+        scanner: .disk,
+        group: "Xcode",
+        title: "Симулятори",
+        summary: "Пристрої симуляторів разом з даними встановлених на них застосунків.",
+        category: .xcode,
+        paths: [URL.homeDirectory.appending(path: "Library/Developer/CoreSimulator/Devices")],
+        size: 9_080_000_000,
+        reclaimable: 8_766_000_000,
+        children: [
+            device("iPhone 17", "iOS 27.3", 3_110_000_000),
+            device("iPhone 17 Pro", "iOS 26.4", 3_110_000_000),
+            device("iPhone 17", "iOS 26.4", 2_470_000_000),
+            device("iPad mini (A20 Pro)", "iOS 27.3", 17_800_000),
+            device("iPad Pro 11-inch (M5)", "iOS 27.3", 17_800_000),
+            device("iPhone Air", "iOS 27.3", 17_800_000),
+        ],
+        proposal: SafetyProposal(.review, because: "Усередині дані застосунків.")
+    )
 
     static let inspected = [
         CacheSample(
@@ -126,6 +147,22 @@ enum SampleFindings {
             reclaimable: safety == .protected ? nil : size,
             flags: flags,
             proposal: SafetyProposal(safety, because: title)
+        )
+    }
+
+    private static func device(_ title: String, _ system: String, _ size: Int64) -> Finding {
+        Finding(
+            id: "disk.xcode.simulator.\(title).\(system)",
+            scanner: .disk,
+            group: "Xcode",
+            title: title,
+            summary: "Симульований пристрій Xcode з даними встановлених на нього тестових застосунків.",
+            subtitle: system,
+            category: .xcode,
+            paths: [URL.homeDirectory.appending(path: "Library/Developer/CoreSimulator/Devices/7A1C")],
+            size: size,
+            reclaimable: size,
+            proposal: SafetyProposal(.review, because: "Усередині дані застосунків.")
         )
     }
 
