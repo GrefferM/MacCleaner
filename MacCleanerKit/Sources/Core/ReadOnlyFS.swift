@@ -54,6 +54,56 @@ public struct ReadOnlyFS: FileReading {
         return found
     }
 
+    public func largeItems(
+        in root: URL,
+        atLeast minimum: Int64,
+        excluding excluded: [URL],
+        skipping names: Set<String>
+    ) throws -> [LargeItem] {
+        let keys: Set<URLResourceKey> = [
+            .isDirectoryKey, .isPackageKey, .isRegularFileKey, .totalFileAllocatedSizeKey, .contentModificationDateKey,
+        ]
+
+        let skipped = Set(excluded.map(\.components))
+
+        let enumerator = FileManager.default.enumerator(
+            at: root,
+            includingPropertiesForKeys: Array(keys),
+            options: [.skipsHiddenFiles, .skipsPackageDescendants],
+            errorHandler: { _, _ in true }
+        )
+
+        var found: [LargeItem] = []
+
+        while let url = enumerator?.nextObject() as? URL {
+            try Task.checkCancellation()
+
+            guard let values = try? url.resourceValues(forKeys: keys) else { continue }
+
+            if values.isDirectory == true, names.contains(url.lastPathComponent) || skipped.contains(url.components) {
+                enumerator?.skipDescendants()
+            } else if let item = largeItem(url, values: values), item.size >= minimum {
+                found.append(item)
+            }
+        }
+
+        return found
+    }
+
+    private func largeItem(_ url: URL, values: URLResourceValues) -> LargeItem? {
+        let size: Int64?
+
+        if values.isRegularFile == true {
+            size = values.totalFileAllocatedSize.map(Int64.init)
+        } else if values.isPackage == true, url.pathExtension != "app" {
+            size = try? allocatedSize(of: url).bytes
+        } else {
+            size = nil
+        }
+
+        return size.map { LargeItem(url: url, size: $0, modified: values.contentModificationDate) }
+    }
+
     public func lastUsed(_ url: URL) -> Date? {
         guard let item = MDItemCreateWithURL(kCFAllocatorDefault, url as CFURL) else { return nil }
 

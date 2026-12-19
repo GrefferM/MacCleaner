@@ -8,10 +8,41 @@ public protocol FileReading: Sendable {
     func allocatedSize(of url: URL) throws -> SizeMeasurement
     func directories(named name: String, in root: URL, excluding excluded: [URL]) throws -> [URL]
     func lastUsed(_ url: URL) -> Date?
+    func largeItems(in root: URL, atLeast minimum: Int64, excluding excluded: [URL], skipping names: Set<String>) throws
+        -> [LargeItem]
 }
 
 extension FileReading {
     public func lastUsed(_ url: URL) -> Date? { nil }
+
+    public func largeItems(
+        in root: URL,
+        atLeast minimum: Int64,
+        excluding excluded: [URL],
+        skipping names: Set<String>
+    ) throws -> [LargeItem] {
+        let skipped = Set(excluded.map(\.components))
+
+        return try ((try? contents(of: root)) ?? []).flatMap { url -> [LargeItem] in
+            try Task.checkCancellation()
+
+            let name = url.lastPathComponent
+
+            guard !name.hasPrefix("."), url.pathExtension != "app", !names.contains(name),
+                !skipped.contains(url.components)
+            else { return [] }
+
+            let children = (try? contents(of: url)) ?? []
+
+            guard children.isEmpty else {
+                return try largeItems(in: url, atLeast: minimum, excluding: excluded, skipping: names)
+            }
+
+            guard let size = try? allocatedSize(of: url).bytes, size >= minimum else { return [] }
+
+            return [LargeItem(url: url, size: size)]
+        }
+    }
 
     public func directories(named name: String, in root: URL, excluding excluded: [URL]) throws -> [URL] {
         let skipped = Set(excluded.map(\.components))

@@ -683,6 +683,17 @@
         }
       }
     },
+    "fact.kind": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тип"
+          }
+        }
+      }
+    },
     "fact.last.used": {
       "extractionState": "manual",
       "localizations": {
@@ -712,6 +723,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Як визначено"
+          }
+        }
+      }
+    },
+    "fact.modified": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Змінено"
           }
         }
       }
@@ -1075,6 +1097,83 @@
           "stringUnit": {
             "state": "translated",
             "value": "Залежності проєкту %1$(project)@, встановлені менеджером пакетів."
+          }
+        }
+      }
+    },
+    "other.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Інше"
+          }
+        }
+      }
+    },
+    "other.installer.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Образ або пакет із «Завантажень» можна скачати знову."
+          }
+        }
+      }
+    },
+    "other.installer.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(kind)@ у «Завантаженнях»: найчастіше це інсталятор, який після встановлення вже не потрібен."
+          }
+        }
+      }
+    },
+    "other.kind.unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл"
+          }
+        }
+      }
+    },
+    "other.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У великих файлах бувають твої дані: відео, резервні копії, документи. Перевір, перш ніж прибирати."
+          }
+        }
+      }
+    },
+    "other.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(kind)@, змінено %2$(date)@"
+          }
+        }
+      }
+    },
+    "other.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Великий файл (%1$(kind)@) поза іншими категоріями."
           }
         }
       }

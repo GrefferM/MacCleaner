@@ -1,0 +1,2 @@
+1500000	2026-01-10	/Users/developer/Documents/Посібник.pdf
+700000	2026-02-20	/Users/developer/Downloads/system-image.iso
