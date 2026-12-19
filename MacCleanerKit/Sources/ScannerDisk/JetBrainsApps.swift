@@ -12,19 +12,7 @@ struct JetBrainsApp: Sendable {
 
 enum JetBrainsApps {
     static func installed(files: any FileReading, home: URL) -> [JetBrainsApp] {
-        let roots = [URL(filePath: "/Applications"), home.appending(path: "Applications")]
-
-        return roots.flatMap { root in
-            let entries = (try? files.contents(of: root)) ?? []
-
-            let bundles = entries.flatMap { entry in
-                entry.pathExtension == "app"
-                    ? [entry]
-                    : ((try? files.contents(of: entry)) ?? []).filter { $0.pathExtension == "app" }
-            }
-
-            return bundles.compactMap { app(at: $0, files: files) }
-        }
+        AppBundles.all(files: files, home: home).compactMap { app(at: $0, files: files) }
     }
 
     static func product(of directory: String) -> String? {

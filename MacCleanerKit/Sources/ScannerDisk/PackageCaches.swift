@@ -27,8 +27,6 @@ struct PackageCaches: Sendable {
             let text = String(bytes: output.stdout, encoding: .utf8)
         else { return [] }
 
-        let home = home.standardizedFileURL.pathComponents
-
         return text.split(whereSeparator: \.isNewline).compactMap { line in
             let path = line.trimmingCharacters(in: .whitespaces)
 
@@ -36,7 +34,7 @@ struct PackageCaches: Sendable {
 
             let url = URL(filePath: path).standardizedFileURL
 
-            guard url.pathComponents.count > home.count, url.pathComponents.starts(with: home) else { return nil }
+            guard url.isInside(home) else { return nil }
 
             return ReportedCache(url: url, command: command)
         }

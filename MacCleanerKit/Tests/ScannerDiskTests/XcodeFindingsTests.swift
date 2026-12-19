@@ -14,12 +14,12 @@ struct XcodeFindingsTests {
         ]
     }
 
-    private func findings() throws -> [Finding] {
-        try XcodeFindings(files: StubFiles(home: home, sizes: sampleMac), home: home).collect()
+    private func findings() async throws -> [Finding] {
+        try await XcodeFindings(files: StubFiles(home: home, sizes: sampleMac), home: home).collect()
     }
 
-    @Test func showsDerivedDataAndSimulators() throws {
-        let result = try findings()
+    @Test func showsDerivedDataAndSimulators() async throws {
+        let result = try await findings()
 
         #expect(result.map(\.title) == ["DerivedData", "Симулятори"])
         #expect(result.map(\.safety) == [.safe, .review])
@@ -53,8 +53,8 @@ struct XcodeFindingsTests {
         return StubFiles(sizes: sizes, files: plists)
     }
 
-    @Test func simulatorsAreSplitByDevice() throws {
-        let result = try XcodeFindings(files: try simulatorFiles(), home: home).collect()
+    @Test func simulatorsAreSplitByDevice() async throws {
+        let result = try await XcodeFindings(files: try simulatorFiles(), home: home).collect()
         let simulators = try #require(result.first { $0.title == "Симулятори" })
         let devices = try #require(simulators.children)
         let top = try #require(devices.first)
@@ -75,9 +75,9 @@ struct XcodeFindingsTests {
         #expect(SimulatorDevices.system("com.apple.CoreSimulator.SimRuntime.watchOS-12-0") == "watchOS 12.0")
     }
 
-    @Test func missingFoldersGiveNothing() throws {
+    @Test func missingFoldersGiveNothing() async throws {
         let xcode = XcodeFindings(files: StubFiles(), home: home)
 
-        #expect(try xcode.collect().isEmpty)
+        #expect(try await xcode.collect().isEmpty)
     }
 }

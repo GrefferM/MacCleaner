@@ -27,26 +27,33 @@ struct IDEFindings: Sendable {
     let files: any FileReading
     let home: URL
 
-    func collect() throws -> [Finding] {
+    func collect() async throws -> [Finding] {
         let apps = JetBrainsApps.installed(files: files, home: home)
 
         let directories = Part.allCases.flatMap { part in
             ((try? files.contents(of: home.appending(path: part.root))) ?? []).map(\.lastPathComponent)
         }
 
-        let versions = Set(directories.filter { JetBrainsApps.product(of: $0) != nil })
+        let versions = Set(directories.filter { JetBrainsApps.product(of: $0) != nil }).sorted()
+        let sizes = try await files.sizes(of: versions.flatMap { version in Part.allCases.map { url($0, version) } })
 
-        return try versions.sorted().compactMap { try finding(for: $0, apps: apps) }
+        return versions.compactMap { finding(for: $0, apps: apps, sizes: sizes) }
     }
 
-    private func finding(for directory: String, apps: [JetBrainsApp]) throws -> Finding? {
+    private func url(_ part: Part, _ directory: String) -> URL {
+        home.appending(path: part.root).appending(path: directory)
+    }
+
+    private func finding(for directory: String, apps: [JetBrainsApp], sizes: [URL: Int64]) -> Finding? {
         guard let product = JetBrainsApps.product(of: directory),
             let version = JetBrainsApps.version(of: directory)
         else { return nil }
 
         let owners = apps.filter { $0.product == product }
         let state = state(of: directory, owners: owners)
-        let children = try Part.allCases.compactMap { try part($0, of: directory, state: state) }
+        let children = Part.allCases.compactMap { part in
+            sizes[url(part, directory)].map { self.part(part, of: directory, size: $0, state: state) }
+        }
 
         guard !children.isEmpty else { return nil }
 
@@ -87,15 +94,8 @@ struct IDEFindings: Sendable {
         return .old(installed: JetBrainsApps.version(of: newest.dataDirectory) ?? newest.version)
     }
 
-    private func part(_ part: Part, of directory: String, state: State) throws -> Finding? {
-        let url = home.appending(path: part.root).appending(path: directory)
-
-        guard files.exists(url) else { return nil }
-
-        let size = try files.allocatedSize(of: url).bytes
-
-        guard size > 0 else { return nil }
-
+    private func part(_ part: Part, of directory: String, size: Int64, state: State) -> Finding {
+        let location = self.url(part, directory)
         let proposal = proposal(part, state: state)
         let reclaimable = proposal.level == .protected ? 0 : size
 
@@ -106,7 +106,7 @@ struct IDEFindings: Sendable {
             title: String(localized: title(part)),
             summary: String(localized: summary(part)),
             category: .ide,
-            paths: [url],
+            paths: [location],
             size: size,
             reclaimable: reclaimable,
             facts: [FactSection.amount(size: size, reclaimable: reclaimable)],

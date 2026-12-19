@@ -2,35 +2,13 @@ import Core
 import Foundation
 
 struct OwnerIndex: Sendable {
-    private static let appRoots = ["/Applications"]
-    private static let homeAppRoots = ["Applications"]
-
-    private static let toolRoots = [
-        "/opt/homebrew/bin", "/usr/local/bin", "/usr/local/go/bin",
-        "/opt/homebrew/Cellar", "/opt/homebrew/Caskroom", "/usr/local/Cellar", "/usr/local/Caskroom",
-        "/opt/homebrew/lib/node_modules", "/usr/local/lib/node_modules",
-    ]
-
-    private static let homeToolRoots = [".local/bin", "go/bin", ".cargo/bin", ".bun/bin"]
-
-    private static let systemToolRoots = ["/usr/bin", "/usr/sbin"]
-
-    private static let componentRoots = [
-        "/usr/bin", "/usr/sbin", "/usr/libexec",
-        "/System/Library/CoreServices", "/System/Library/Frameworks", "/System/Library/PrivateFrameworks",
-    ]
-
-    private static let launchdRoots = ["/System/Library/LaunchDaemons", "/System/Library/LaunchAgents"]
-    private static let bundleExtensions: Set<String> = ["app", "framework", "bundle"]
-
     private static let genericVendorParts: Set<String> = [
         "app", "apps", "mac", "macos", "osx", "client", "desktop", "helper",
     ]
 
     private static let systemPrefix = "com.apple."
     private static let minimumAffix = 4
-    private static let minimumToken = 2
-    private static let minimumSystemToken = 3
+    static let minimumToken = 2
 
     let apps: [InstalledApp]
     let tools: [String: String]
@@ -38,14 +16,10 @@ struct OwnerIndex: Sendable {
     let components: [String: String]
 
     init(files: any FileReading, home: URL) {
-        let appRoots = Self.appRoots.map { URL(filePath: $0) } + Self.homeAppRoots.map { home.appending(path: $0) }
-        let toolRoots = Self.toolRoots.map { URL(filePath: $0) } + Self.homeToolRoots.map { home.appending(path: $0) }
-
-        apps = appRoots.flatMap { Self.apps(in: $0, files: files) }
-        tools = Self.tools(in: toolRoots, files: files)
-        systemTools = Self.tools(in: Self.systemToolRoots.map { URL(filePath: $0) }, files: files)
-            .filter { $0.key.count >= Self.minimumSystemToken }
-        components = Self.components(files: files)
+        apps = OwnerSources.apps(files: files, home: home)
+        tools = OwnerSources.tools(files: files, home: home)
+        systemTools = OwnerSources.systemTools(files: files)
+        components = OwnerSources.components(files: files)
     }
 
     func owner(of name: String) -> CacheOwner {
@@ -108,72 +82,6 @@ struct OwnerIndex: Sendable {
         guard let affix, let location = tools[affix] else { return nil }
 
         return .tool(name: affix, location: location, match: .similar)
-    }
-
-    private static func components(files: any FileReading) -> [String: String] {
-        let listed = componentRoots.flatMap { (try? files.contents(of: URL(filePath: $0))) ?? [] }
-
-        let launched = launchdRoots.flatMap { root in
-            ((try? files.contents(of: URL(filePath: root))) ?? []).compactMap { program(in: $0, files: files) }
-        }
-
-        return (listed + launched).reduce(into: [:]) { components, url in
-            let isBundle = bundleExtensions.contains(url.pathExtension)
-            let name = isBundle ? url.deletingPathExtension().lastPathComponent : url.lastPathComponent
-
-            if components[name] == nil {
-                components[name] = url.path(percentEncoded: false)
-            }
-        }
-    }
-
-    private static func program(in plist: URL, files: any FileReading) -> URL? {
-        guard let data = try? files.data(at: plist),
-            let info = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
-            let path = info["Program"] as? String ?? (info["ProgramArguments"] as? [String])?.first
-        else { return nil }
-
-        return URL(filePath: path)
-    }
-
-    private static func apps(in root: URL, files: any FileReading) -> [InstalledApp] {
-        let entries = (try? files.contents(of: root)) ?? []
-
-        return entries.flatMap { entry in
-            guard entry.pathExtension != "app" else { return app(at: entry, files: files).map { [$0] } ?? [] }
-
-            let nested = (try? files.contents(of: entry)) ?? []
-
-            return nested.filter { $0.pathExtension == "app" }.compactMap { app(at: $0, files: files) }
-        }
-    }
-
-    private static func app(at url: URL, files: any FileReading) -> InstalledApp? {
-        let plist = url.appending(path: "Contents/Info.plist")
-
-        guard let data = try? files.data(at: plist),
-            let info = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
-            let bundleID = info["CFBundleIdentifier"] as? String
-        else { return nil }
-
-        return InstalledApp(name: url.deletingPathExtension().lastPathComponent, bundleID: bundleID)
-    }
-
-    private static func tools(in roots: [URL], files: any FileReading) -> [String: String] {
-        roots.reduce(into: [:]) { tools, root in
-            let names = ((try? files.contents(of: root)) ?? []).map { $0.lastPathComponent.lowercased() }
-            let location = root.path(percentEncoded: false)
-
-            for name in names {
-                for key in [name, stripped(name)] where key.count >= minimumToken && tools[key] == nil {
-                    tools[key] = location
-                }
-            }
-        }
-    }
-
-    private static func stripped(_ name: String) -> String {
-        String(name.reversed().drop { $0.isNumber || $0 == "." }.reversed())
     }
 
     private static func flatten(_ name: String) -> String {

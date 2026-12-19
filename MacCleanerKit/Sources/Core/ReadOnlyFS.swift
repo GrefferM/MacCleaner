@@ -26,7 +26,7 @@ public struct ReadOnlyFS: FileReading {
     }
 
     public func directories(named name: String, in root: URL, excluding excluded: [URL]) throws -> [URL] {
-        let skipped = Set(excluded.map(\.standardizedFileURL.pathComponents))
+        let skipped = Set(excluded.map(\.components))
 
         let enumerator = FileManager.default.enumerator(
             at: root,
@@ -42,7 +42,7 @@ public struct ReadOnlyFS: FileReading {
 
             guard (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true else { continue }
 
-            if skipped.contains(url.standardizedFileURL.pathComponents) {
+            if skipped.contains(url.components) {
                 enumerator?.skipDescendants()
             } else if url.lastPathComponent == name {
                 found.append(url)

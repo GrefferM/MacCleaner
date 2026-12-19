@@ -42,23 +42,23 @@ struct IDEFindingsTests {
         return StubFiles(sizes: sizes, files: files)
     }
 
-    private func findings(withApps: Bool = true) throws -> [Finding] {
-        try IDEFindings(files: try files(withApps: withApps), home: Self.home).collect()
+    private func findings(withApps: Bool = true) async throws -> [Finding] {
+        try await IDEFindings(files: try files(withApps: withApps), home: Self.home).collect()
     }
 
-    private func finding(_ title: String, withApps: Bool = true) throws -> Finding {
-        try #require(try findings(withApps: withApps).first { $0.title == title })
+    private func finding(_ title: String, withApps: Bool = true) async throws -> Finding {
+        try #require(try await findings(withApps: withApps).first { $0.title == title })
     }
 
-    @Test func eachVersionIsItsOwnRow() throws {
-        let titles = try findings().map(\.title)
+    @Test func eachVersionIsItsOwnRow() async throws {
+        let titles = try await findings().map(\.title)
 
         #expect(titles == ["CLion 2026.2", "PhpStorm 2026.2", "RubyMine 2026.2", "RubyMine 2026.3"])
-        #expect(try findings().allSatisfy { $0.category == .ide && $0.group == "JetBrains" })
+        #expect(try await findings().allSatisfy { $0.category == .ide && $0.group == "JetBrains" })
     }
 
-    @Test func oldVersionCanBeCleared() throws {
-        let old = try finding("RubyMine 2026.2")
+    @Test func oldVersionCanBeCleared() async throws {
+        let old = try await finding("RubyMine 2026.2")
         let parts = try #require(old.children)
 
         #expect(old.subtitle == "стара версія, встановлено 2026.3")
@@ -68,8 +68,8 @@ struct IDEFindingsTests {
         #expect(old.flags.isEmpty)
     }
 
-    @Test func currentVersionKeepsSettings() throws {
-        let current = try finding("RubyMine 2026.3")
+    @Test func currentVersionKeepsSettings() async throws {
+        let current = try await finding("RubyMine 2026.3")
         let parts = try #require(current.children)
 
         #expect(current.subtitle == "встановлена версія")
@@ -78,17 +78,18 @@ struct IDEFindingsTests {
         #expect(current.owner == .apps([Owner.App(name: "RubyMine", bundleID: "com.jetbrains.rubymine")]))
     }
 
-    @Test func removedIdeIsLeftover() throws {
-        let clion = try finding("CLion 2026.2", withApps: false)
+    @Test func removedIdeIsLeftover() async throws {
+        let clion = try await finding("CLion 2026.2", withApps: false)
 
         #expect(clion.subtitle == "програму видалено")
         #expect(clion.flags == [.ownerMissing])
         #expect(clion.children?.map(\.safety) == [.safe, .review, .safe])
     }
 
-    @Test func jetBrainsCacheFolderIsNotCountedTwice() throws {
+    @Test func jetBrainsCacheFolderIsNotCountedTwice() async throws {
         let claimed = [SampleMac.home.appending(path: "Library/Caches/JetBrains/RubyMine2026.2")]
-        let caches = try CacheFindings(files: try SampleMac.files(), home: SampleMac.home, claimed: claimed).collect()
+        let files = try SampleMac.files()
+        let caches = try await CacheFindings(files: files, home: SampleMac.home, claimed: claimed).collect()
 
         #expect(!caches.contains { $0.title == "JetBrains" })
     }

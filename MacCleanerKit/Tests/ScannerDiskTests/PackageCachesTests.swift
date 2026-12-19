@@ -25,7 +25,7 @@ struct PackageCachesTests {
     private func findings(_ outputs: [AllowedCommand: String] = outputs) async throws -> [Finding] {
         let files = try SampleMac.files(extra: Self.outside)
 
-        return try CacheFindings(files: files, home: SampleMac.home, reported: await reported(outputs)).collect()
+        return try await CacheFindings(files: files, home: SampleMac.home, reported: await reported(outputs)).collect()
     }
 
     private func finding(at path: String, in findings: [Finding]) throws -> Finding {

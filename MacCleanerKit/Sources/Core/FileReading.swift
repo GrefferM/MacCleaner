@@ -11,7 +11,7 @@ public protocol FileReading: Sendable {
 
 extension FileReading {
     public func directories(named name: String, in root: URL, excluding excluded: [URL]) throws -> [URL] {
-        let skipped = Set(excluded.map(\.standardizedFileURL.pathComponents))
+        let skipped = Set(excluded.map(\.components))
 
         return try ((try? contents(of: root)) ?? []).flatMap { url -> [URL] in
             try Task.checkCancellation()
@@ -19,7 +19,7 @@ extension FileReading {
             let last = url.lastPathComponent
 
             guard !last.hasPrefix("."), url.pathExtension != "app",
-                !skipped.contains(url.standardizedFileURL.pathComponents)
+                !skipped.contains(url.components)
             else { return [] }
 
             return last == name ? [url] : try directories(named: name, in: url, excluding: excluded)

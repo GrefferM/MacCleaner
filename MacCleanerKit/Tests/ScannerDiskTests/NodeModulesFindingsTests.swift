@@ -26,33 +26,33 @@ struct NodeModulesFindingsTests {
         ]
     }
 
-    private func findings() throws -> [Finding] {
+    private func findings() async throws -> [Finding] {
         let sizes = Dictionary(uniqueKeysWithValues: sizes.map { (home.appending(path: $0.key), $0.value) })
         let files = Dictionary(uniqueKeysWithValues: manifests.map { (home.appending(path: $0), Data()) })
 
-        return try NodeModulesFindings(files: StubFiles(sizes: sizes, files: files), home: home).collect()
+        return try await NodeModulesFindings(files: StubFiles(sizes: sizes, files: files), home: home).collect()
     }
 
-    @Test func projectsAreFoundOutsideLibraryAndHiddenFolders() throws {
-        #expect(try findings().map(\.title) == ["shop", "old"])
+    @Test func projectsAreFoundOutsideLibraryAndHiddenFolders() async throws {
+        #expect(try await findings().map(\.title) == ["shop", "old"])
     }
 
-    @Test func lockFileMakesItSafe() throws {
-        let result = try findings()
+    @Test func lockFileMakesItSafe() async throws {
+        let result = try await findings()
 
         #expect(result.map(\.safety) == [.safe, .review])
         #expect(result.first?.facts.first?.facts.map(\.value) == ["~/Documents/shop", "package-lock.json"])
         #expect(result.last?.facts.first?.facts.last?.value == "немає")
     }
 
-    @Test func nestedNodeModulesAreNotSeparateRows() throws {
-        let paths = try findings().flatMap(\.paths).map { $0.path(percentEncoded: false) }
+    @Test func nestedNodeModulesAreNotSeparateRows() async throws {
+        let paths = try await findings().flatMap(\.paths).map { $0.path(percentEncoded: false) }
 
         #expect(paths == ["/Users/test/Documents/shop/node_modules", "/Users/test/Documents/old/node_modules"])
     }
 
-    @Test func allFindingsAreNodeModules() throws {
-        let result = try findings()
+    @Test func allFindingsAreNodeModules() async throws {
+        let result = try await findings()
 
         #expect(result.allSatisfy { $0.category == .node && $0.group == "node_modules" && $0.reclaimable == $0.size })
     }

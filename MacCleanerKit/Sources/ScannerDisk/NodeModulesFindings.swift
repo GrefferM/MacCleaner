@@ -11,27 +11,22 @@ struct NodeModulesFindings: Sendable {
     let files: any FileReading
     let home: URL
 
-    func collect() throws -> [Finding] {
-        let found = try files.directories(
-            named: Self.group,
-            in: home,
-            excluding: [home.appending(path: "Library")]
-        )
+    func collect() async throws -> [Finding] {
+        let found = try files.directories(named: Self.group, in: home, excluding: [home.appending(path: "Library")])
+        let projects = found.filter { files.exists($0.deletingLastPathComponent().appending(path: "package.json")) }
+        let sizes = try await files.sizes(of: projects)
 
-        return try found.compactMap(finding).sorted { ($0.size ?? 0) > ($1.size ?? 0) }
+        return projects
+            .compactMap { url in sizes[url].map { finding(url, size: $0) } }
+            .sorted { ($0.size ?? 0) > ($1.size ?? 0) }
     }
 
-    private func finding(_ url: URL) throws -> Finding? {
+    private func finding(_ url: URL, size: Int64) -> Finding {
         let project = url.deletingLastPathComponent()
-
-        guard files.exists(project.appending(path: "package.json")) else { return nil }
-
-        let size = try files.allocatedSize(of: url).bytes
-
-        guard size > 0 else { return nil }
 
         let lock = Self.lockFiles.first { files.exists(project.appending(path: $0)) }
         let lockName = lock ?? String(localized: .nodeLockMissing)
+        let origin = [Fact(.factProject, project.tildePath(home: home)), Fact(.factLockFile, lockName)]
         let name = project.lastPathComponent
 
         return Finding(
@@ -45,7 +40,7 @@ struct NodeModulesFindings: Sendable {
             size: size,
             reclaimable: size,
             facts: [
-                FactSection(.factsOrigin, [Fact(.factProject, shortened(project)), Fact(.factLockFile, lockName)]),
+                FactSection(.factsOrigin, origin),
                 FactSection.amount(size: size, reclaimable: size),
             ],
             proposal: proposal(lock)
@@ -56,14 +51,5 @@ struct NodeModulesFindings: Sendable {
         guard let lock else { return SafetyProposal(.review, because: .nodeNoLockSafety) }
 
         return SafetyProposal(.safe, because: .nodeLockSafety(lock: lock))
-    }
-
-    private func shortened(_ url: URL) -> String {
-        let home = home.standardizedFileURL.pathComponents
-        let parts = url.standardizedFileURL.pathComponents
-
-        guard parts.starts(with: home) else { return url.path(percentEncoded: false) }
-
-        return (["~"] + parts.dropFirst(home.count)).joined(separator: "/")
     }
 }
