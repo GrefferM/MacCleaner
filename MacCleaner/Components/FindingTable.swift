@@ -99,14 +99,16 @@ struct FindingTable: View {
             let nested = (context ?? finding.children ?? []).byReclaimable
             let isContext = context != nil
 
+            let id = isContext ? "\(parent.id)/\(finding.id)" : finding.id
+
             let child = FindingTableRow(
-                id: isContext ? "\(parent.id)/\(finding.id)" : finding.id,
+                id: id,
                 content: isContext ? .context(finding, nested) : .finding(finding),
                 depth: parent.depth + 1,
                 isLast: index == shown.count - 1,
                 continuing: continuing,
                 childCount: nested.count,
-                isExpanded: isContext || isOpen(finding.id, nested.count)
+                isExpanded: isOpen(id, nested.count)
             )
 
             return [child] + children(nested, of: child)
@@ -116,13 +118,17 @@ struct FindingTable: View {
     private func companions(of row: FindingTableRow) -> [String] {
         guard case let .group(group) = row.content else { return [] }
 
-        guard row.isExpanded else {
-            guard group.findings.count == 1, let only = group.findings.first, only.children != nil else { return [] }
+        let ids = group.findings.map { group.contexts[$0.id] == nil ? $0.id : "\(group.id)/\($0.id)" }
 
-            return [only.id]
+        guard row.isExpanded else {
+            guard ids.count == 1, let only = group.findings.first,
+                (group.contexts[only.id] ?? only.children) != nil
+            else { return [] }
+
+            return ids
         }
 
-        return group.findings.map(\.id)
+        return ids
     }
 
     private func toggle(_ row: FindingTableRow) {
@@ -198,7 +204,7 @@ private struct FindingTableRow: Identifiable {
         return true
     }
 
-    var isToggleable: Bool { isExpandable && !isContext }
+    var isToggleable: Bool { isExpandable }
 
     var isSizeBlank: Bool {
         switch content {
@@ -281,8 +287,8 @@ private struct FindingName: View {
                             .font(.headline)
                             .tone(.textPrimary)
 
-                        if finding.flags.contains(.ownerMissing) {
-                            FindingTag(title: .tagLeftover)
+                        if let tag = finding.tag {
+                            FindingTag(title: tag)
                         }
                     }
 

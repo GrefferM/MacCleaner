@@ -33,12 +33,9 @@ enum JetBrainsApps {
             let directory = info["dataDirectoryName"] as? String
         else { return nil }
 
-        let plist = (try? files.data(at: contents.appending(path: "Info.plist")))
-            .flatMap { try? PropertyListSerialization.propertyList(from: $0, format: nil) as? [String: Any] }
-
         return JetBrainsApp(
-            name: url.deletingPathExtension().lastPathComponent,
-            bundleID: plist?["CFBundleIdentifier"] as? String ?? "",
+            name: AppBundles.name(of: url),
+            bundleID: AppBundles.info(of: url, files: files)?["CFBundleIdentifier"] as? String ?? "",
             dataDirectory: directory,
             version: info["version"] as? String ?? version(of: directory) ?? ""
         )

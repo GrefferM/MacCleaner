@@ -15,8 +15,12 @@ struct DiskView: View {
 
         return groups.reduce(into: []) { expanded, group in
             for finding in group.findings {
-                if finding.id == focus || group.contexts[finding.id]?.contains(where: { $0.id == focus }) == true {
+                if finding.id == focus {
                     expanded.insert(group.id)
+                }
+
+                if group.contexts[finding.id]?.contains(where: { $0.id == focus }) == true {
+                    expanded.formUnion([group.id, "\(group.id)/\(finding.id)"])
                 }
 
                 if finding.children?.contains(where: { $0.id == focus }) == true {

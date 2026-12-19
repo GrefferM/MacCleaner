@@ -1103,6 +1103,17 @@
         }
       }
     },
+    "tag.unused": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3+ міс. без запуску"
+          }
+        }
+      }
+    },
     "tile.failed": {
       "extractionState": "manual",
       "localizations": {

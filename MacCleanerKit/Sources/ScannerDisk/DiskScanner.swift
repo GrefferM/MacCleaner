@@ -7,6 +7,7 @@ public struct DiskScanner: Scanning {
         case xcode
         case caches
         case node
+        case apps
 
         var label: String {
             switch self {
@@ -14,6 +15,7 @@ public struct DiskScanner: Scanning {
             case .xcode: "Xcode"
             case .caches: "~/Library/Caches"
             case .node: "node_modules"
+            case .apps: "/Applications"
             }
         }
     }
@@ -26,6 +28,7 @@ public struct DiskScanner: Scanning {
     private let packages: PackageCaches
     private let caches: CacheFindings
     private let node: NodeModulesFindings
+    private let apps: AppFindings
 
     public init(files: any FileReading, runner: any ProcessRunning, home: URL = .homeDirectory) {
         docker = DockerFindings(files: files, runner: runner, home: home)
@@ -34,6 +37,7 @@ public struct DiskScanner: Scanning {
         packages = PackageCaches(runner: runner, home: home)
         caches = CacheFindings(files: files, home: home)
         node = NodeModulesFindings(files: files, home: home)
+        apps = AppFindings(files: files, home: home)
     }
 
     public func scan() -> AsyncThrowingStream<ScanEvent, any Error> {
@@ -86,6 +90,8 @@ public struct DiskScanner: Scanning {
             return try await xcode.collect()
         case .node:
             return try await node.collect()
+        case .apps:
+            return try await apps.collect()
         case .caches:
             async let reported = packages.collect()
 

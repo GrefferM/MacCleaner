@@ -26,8 +26,8 @@ struct FindingInspector: View {
                         HStack(spacing: Self.titleGap) {
                             SafetyBadge(safety: finding.safety)
 
-                            if finding.flags.contains(.ownerMissing) {
-                                FindingTag(title: .tagLeftover)
+                            if let tag = finding.tag {
+                                FindingTag(title: tag)
                             }
                         }
                     }

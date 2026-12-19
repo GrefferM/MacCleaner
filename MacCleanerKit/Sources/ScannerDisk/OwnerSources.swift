@@ -59,14 +59,11 @@ enum OwnerSources {
     }
 
     private static func app(at url: URL, files: any FileReading) -> InstalledApp? {
-        let plist = url.appending(path: "Contents/Info.plist")
+        let info = AppBundles.info(of: url, files: files)
 
-        guard let data = try? files.data(at: plist),
-            let info = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
-            let bundleID = info["CFBundleIdentifier"] as? String
-        else { return nil }
+        guard let bundleID = info?["CFBundleIdentifier"] as? String else { return nil }
 
-        return InstalledApp(name: url.deletingPathExtension().lastPathComponent, bundleID: bundleID)
+        return InstalledApp(name: AppBundles.name(of: url), bundleID: bundleID)
     }
 
     private static func tools(in roots: [URL], files: any FileReading) -> [String: String] {

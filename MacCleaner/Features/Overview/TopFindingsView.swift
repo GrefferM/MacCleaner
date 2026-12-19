@@ -174,8 +174,8 @@ private struct TopFindingRow: View {
                         .fontWeight(.semibold)
                         .foregroundStyle(.textPrimary)
 
-                    if finding.flags.contains(.ownerMissing) {
-                        FindingTag(title: .tagLeftover)
+                    if let tag = finding.tag {
+                        FindingTag(title: tag)
                     }
                 }
 

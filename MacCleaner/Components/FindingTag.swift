@@ -1,3 +1,4 @@
+import Core
 import SwiftUI
 
 struct FindingTag: View {
@@ -21,5 +22,15 @@ struct FindingTag: View {
                     .strokeBorder(prominence == .increased ? AnyShapeStyle(.primary) : AnyShapeStyle(.separatorLine))
             }
             .fixedSize()
+    }
+}
+
+extension Finding {
+    var tag: LocalizedStringResource? {
+        if flags.contains(.ownerMissing) {
+            return .tagLeftover
+        }
+
+        return flags.contains(.unused) ? .tagUnused : nil
     }
 }

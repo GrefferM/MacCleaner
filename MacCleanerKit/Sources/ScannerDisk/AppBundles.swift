@@ -11,4 +11,14 @@ enum AppBundles {
             }
         }
     }
+
+    static func info(of app: URL, files: any FileReading) -> [String: Any]? {
+        guard let data = try? files.data(at: app.appending(path: "Contents/Info.plist")) else { return nil }
+
+        return try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any]
+    }
+
+    static func name(of app: URL) -> String {
+        app.deletingPathExtension().lastPathComponent
+    }
 }

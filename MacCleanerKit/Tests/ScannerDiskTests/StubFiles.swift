@@ -5,6 +5,7 @@ struct StubFiles: FileReading {
     private var sizes: [String: Int64] = [:]
     private var files: [String: Data] = [:]
     private var directories: [String: [URL]] = [:]
+    var used: [URL: Date] = [:]
 
     init(sizes: [URL: Int64] = [:], files: [URL: Data] = [:]) {
         self.sizes = Dictionary(uniqueKeysWithValues: sizes.map { (Self.key($0.key), $0.value) })
@@ -43,6 +44,7 @@ struct StubFiles: FileReading {
     }
 
     func contents(of directory: URL) throws -> [URL] { directories[Self.key(directory)] ?? [] }
+    func lastUsed(_ url: URL) -> Date? { used.first { Self.key($0.key) == Self.key(url) }?.value }
     func canOpen(_ url: URL) -> Bool { exists(url) }
 
     func data(at url: URL) throws -> Data {

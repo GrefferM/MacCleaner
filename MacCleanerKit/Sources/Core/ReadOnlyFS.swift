@@ -1,3 +1,4 @@
+import CoreServices
 import Foundation
 
 public struct ReadOnlyFS: FileReading {
@@ -51,6 +52,12 @@ public struct ReadOnlyFS: FileReading {
         }
 
         return found
+    }
+
+    public func lastUsed(_ url: URL) -> Date? {
+        guard let item = MDItemCreateWithURL(kCFAllocatorDefault, url as CFURL) else { return nil }
+
+        return MDItemCopyAttribute(item, kMDItemLastUsedDate) as? Date
     }
 
     public func allocatedSize(of url: URL) throws -> SizeMeasurement {

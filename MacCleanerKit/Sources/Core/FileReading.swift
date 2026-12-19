@@ -7,9 +7,12 @@ public protocol FileReading: Sendable {
     func canOpen(_ url: URL) -> Bool
     func allocatedSize(of url: URL) throws -> SizeMeasurement
     func directories(named name: String, in root: URL, excluding excluded: [URL]) throws -> [URL]
+    func lastUsed(_ url: URL) -> Date?
 }
 
 extension FileReading {
+    public func lastUsed(_ url: URL) -> Date? { nil }
+
     public func directories(named name: String, in root: URL, excluding excluded: [URL]) throws -> [URL] {
         let skipped = Set(excluded.map(\.components))
 

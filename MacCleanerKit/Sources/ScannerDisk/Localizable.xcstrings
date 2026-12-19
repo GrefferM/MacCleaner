@@ -1,6 +1,83 @@
 {
   "sourceLanguage": "uk",
   "strings": {
+    "apps.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програми"
+          }
+        }
+      }
+    },
+    "apps.never.used": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "немає даних"
+          }
+        }
+      }
+    },
+    "apps.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програмою користуються. Видалення звільнить місце, але її доведеться ставити знову."
+          }
+        }
+      }
+    },
+    "apps.stale.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програма не відкривалась понад 3 місяці або даних про запуск немає. Перевір, чи вона ще потрібна."
+          }
+        }
+      }
+    },
+    "apps.subtitle.unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "немає даних про запуск"
+          }
+        }
+      }
+    },
+    "apps.subtitle.used": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "востаннє відкривалась %1$(date)@"
+          }
+        }
+      }
+    },
+    "apps.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програма %1$(name)@ разом з усім, що лежить у її пакеті."
+          }
+        }
+      }
+    },
     "cache.app.safety": {
       "extractionState": "manual",
       "localizations": {
@@ -602,6 +679,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Встановлено"
+          }
+        }
+      }
+    },
+    "fact.last.used": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Востаннє відкривалась"
           }
         }
       }
