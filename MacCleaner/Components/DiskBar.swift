@@ -13,6 +13,7 @@ struct DiskBar: View {
     let volume: VolumeUsage
     var decomposed: Int?
     var isThin = false
+    var onSelect: ((DiskCategory) -> Void)?
 
     private static let barHeight: CGFloat = 14
     private static let thinHeight: CGFloat = 8
@@ -24,6 +25,8 @@ struct DiskBar: View {
     private static let swatchRadius: CGFloat = 2
     private static let swatchGap: CGFloat = 5
     private static let categoryCount = DiskCategory.allCases.count
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var isPartial: Bool { (decomposed ?? Self.categoryCount) < Self.categoryCount }
 
@@ -41,12 +44,19 @@ struct DiskBar: View {
                         Rectangle()
                             .fill(segment.category.color)
                             .frame(width: width(of: segment.bytes, in: proxy.size.width))
+                            .contentShape(.rect)
+                            .help(Text(legend(for: segment)))
+                            .onTapGesture { onSelect?(segment.category) }
+                            .transition(.grow)
                     }
 
                     if unsorted > 0 {
-                        Hatching().frame(width: width(of: unsorted, in: proxy.size.width))
+                        Hatching()
+                            .frame(width: width(of: unsorted, in: proxy.size.width))
+                            .help(Text(.diskBarUnsorted(size: unsorted.fileSize)))
                     }
                 }
+                .animation(Motion.animation(Motion.slow, reduceMotion: reduceMotion), value: segments.map(\.bytes))
             }
             .frame(height: isThin ? Self.thinHeight : Self.barHeight)
             .background(.bgSunken)

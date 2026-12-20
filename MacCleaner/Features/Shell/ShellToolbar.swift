@@ -37,6 +37,7 @@ struct ShellToolbar: ToolbarContent {
                         .labelStyle(.titleAndIcon)
                 }
                 .buttonStyle(.borderedProminent)
+                .keyboardShortcut("r", modifiers: .command)
                 .fixedSize()
                 .disabled(!canScan)
             } else {
@@ -54,6 +55,7 @@ struct ShellToolbar: ToolbarContent {
                     onScan()
                 }
                 .buttonStyle(.borderedProminent)
+                .keyboardShortcut("r", modifiers: .command)
                 .fixedSize()
                 .disabled(!canScan)
             }

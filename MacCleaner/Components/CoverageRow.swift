@@ -14,6 +14,7 @@ struct CoverageRow: View {
             Image(systemName: item.status.symbol)
                 .foregroundStyle(item.status.tint)
                 .frame(width: Self.iconWidth)
+                .accessibilityHidden(true)
 
             Text(item.category.title)
                 .foregroundStyle(isTodo ? .textTertiary : .textPrimary)

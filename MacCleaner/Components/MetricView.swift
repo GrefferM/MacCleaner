@@ -14,6 +14,7 @@ struct MetricView: View {
                 .monospacedDigit()
                 .foregroundStyle(.textPrimary)
                 .lineLimit(1)
+                .numericChange(value)
 
             Text(caption)
                 .font(.callout)

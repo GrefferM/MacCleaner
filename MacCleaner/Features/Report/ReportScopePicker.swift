@@ -6,6 +6,13 @@ struct ReportScopePicker: View {
     @Binding var scope: ScannerID?
 
     var body: some View {
+        ViewThatFits(in: .horizontal) {
+            picker.fixedSize()
+            picker
+        }
+    }
+
+    private var picker: some View {
         Picker(selection: $scope) {
             Text(.reportScopeAll(count: rows.count)).tag(ScannerID?.none)
 
@@ -18,7 +25,6 @@ struct ReportScopePicker: View {
         }
         .pickerStyle(.segmented)
         .labelsHidden()
-        .fixedSize()
     }
 
     private func isPresent(_ id: ScannerID) -> Bool {

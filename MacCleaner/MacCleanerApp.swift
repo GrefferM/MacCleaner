@@ -31,5 +31,8 @@ struct MacCleanerApp: App {
                 .environment(store)
         }
         .defaultSize(width: 1200, height: 780)
+        .commands {
+            ScreenCommands()
+        }
     }
 }

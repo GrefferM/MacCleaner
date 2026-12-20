@@ -4,6 +4,8 @@ import SwiftUI
 struct SafetyBadge: View {
     let safety: Safety
 
+    @Environment(\.colorSchemeContrast) private var contrast
+
     private static let height: CGFloat = 20
     private static let leadingInset: CGFloat = 5
     private static let trailingInset: CGFloat = 7
@@ -21,6 +23,11 @@ struct SafetyBadge: View {
         .padding(.trailing, Self.trailingInset)
         .frame(height: Self.height)
         .background(safety.fill, in: .rect(cornerRadius: Radius.small))
+        .overlay {
+            if contrast == .increased {
+                RoundedRectangle(cornerRadius: Radius.small).strokeBorder(safety.tint)
+            }
+        }
         .fixedSize()
         .accessibilityElement(children: .combine)
     }

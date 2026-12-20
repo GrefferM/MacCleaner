@@ -16,6 +16,9 @@ struct ScannerTile: View {
     var footer: Footer = .none
     let action: () -> Void
 
+    @State private var finishes = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     private static let headerGap: CGFloat = 6
     private static let countsInset: CGFloat = 6
 
@@ -26,6 +29,7 @@ struct ScannerTile: View {
                     Image(systemName: symbol)
                         .imageScale(.small)
                         .foregroundStyle(.tint)
+                        .symbolEffect(.bounce, value: finishes)
 
                     Text(title)
                         .foregroundStyle(.textSecondary)
@@ -38,6 +42,7 @@ struct ScannerTile: View {
                     .monospacedDigit()
                     .foregroundStyle(value == nil ? .textTertiary : .textPrimary)
                     .lineLimit(1)
+                    .numericChange(value)
 
                 caption
                     .font(isCaptionPath ? .path : .detail)
@@ -46,6 +51,8 @@ struct ScannerTile: View {
                     .truncationMode(isCaptionPath ? .middle : .tail)
 
                 footerView
+                    .transition(.opacity)
+                    .animation(Motion.animation(Motion.standard, reduceMotion: reduceMotion), value: footer)
             }
             .padding(Spacing.medium)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -53,6 +60,11 @@ struct ScannerTile: View {
             .contentShape(.rect(cornerRadius: Radius.large))
         }
         .buttonStyle(.plain)
+        .onChange(of: footer) { old, new in
+            guard case .progress = old, case .counts = new, !reduceMotion else { return }
+
+            finishes += 1
+        }
     }
 
     @ViewBuilder private var footerView: some View {

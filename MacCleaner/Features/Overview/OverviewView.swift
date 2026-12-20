@@ -4,6 +4,7 @@ import SwiftUI
 struct OverviewView: View {
     @Environment(ScanStore.self) private var store
     @State private var isAwaitingRestart = false
+    @Environment(\.searchQuery) private var search
     let onScan: () -> Void
     let onOpen: (Screen) -> Void
     let onFocus: (Finding) -> Void
@@ -25,7 +26,7 @@ struct OverviewView: View {
             )
         }
 
-        return (disk + others).filter { $0.size > 0 }.byReclaimable
+        return (disk + others).compactMap { $0.searched(search) }.filter { $0.size > 0 }.byReclaimable
     }
 
     private var diskSegments: [DiskBar.Segment] { DiskBar.segments(for: store.findings(for: .disk)) }
@@ -57,7 +58,12 @@ struct OverviewView: View {
                         OverviewMetrics()
 
                         if let volume = store.volume {
-                            DiskBar(segments: diskSegments, volume: volume, decomposed: store.decomposedCount)
+                            DiskBar(
+                                segments: diskSegments,
+                                volume: volume,
+                                decomposed: store.decomposedCount,
+                                onSelect: openCategory
+                            )
                         }
                     }
                 } else {
@@ -77,12 +83,18 @@ struct OverviewView: View {
                 ScannerTiles(onOpen: onOpen)
 
                 if store.hasScanned {
-                    TopFindingsView(
-                        groups: groups,
-                        isLive: store.isScanning,
-                        onOpen: onOpen,
-                        onFocus: onFocus
-                    )
+                    if !search.isEmpty, groups.isEmpty {
+                        ContentUnavailableView.search(text: search)
+                    } else {
+                        TopFindingsView(
+                            groups: groups,
+                            isLive: store.isScanning,
+                            onOpen: onOpen,
+                            onFocus: onFocus,
+                            expanded: search.isEmpty ? [] : Set(groups.map(\.id))
+                        )
+                        .id(search.isEmpty)
+                    }
                 }
 
                 if let coverage {
@@ -91,6 +103,14 @@ struct OverviewView: View {
             }
             .padding(Spacing.large)
         }
+    }
+
+    private func openCategory(_ category: DiskCategory) {
+        guard let largest = store.findings(for: .disk).filter({ $0.category == category }).byReclaimable.first else {
+            return
+        }
+
+        onFocus(largest)
     }
 
     private func openPrivacySettings() {

@@ -141,6 +141,12 @@ struct ShellSnapshots {
         try await Snapshot.record("shell-report-findings", content: shell)
     }
 
+    @Test func reportMinimumWindow() async throws {
+        let shell = ShellFixture.shell(.report, scanners: Self.everything)
+
+        try await Snapshot.record("shell-report-findings", size: Snapshot.minimumSize, content: shell)
+    }
+
     @Test func reportExport() throws {
         let rows = Self.everything.flatMap(\.findings).leaves.map(ReportRow.init)
         let date = Date(timeIntervalSince1970: 1_797_760_000)

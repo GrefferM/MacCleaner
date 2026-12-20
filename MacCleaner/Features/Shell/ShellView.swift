@@ -116,6 +116,7 @@ struct ShellView: View {
                 store.refreshAccess()
             }
         }
+        .focusedSceneValue(\.screenSelection, $selection)
         .frame(minWidth: 960, minHeight: 620)
     }
 
