@@ -7,10 +7,16 @@ public struct InstalledScanner: Scanning {
 
     private let files: any FileReading
     private let homebrew: HomebrewFindings
+    private let pip: PipFindings
+    private let npm: NpmFindings
+    private let tools: ToolFindings
 
     public init(files: any FileReading, home: URL = .homeDirectory) {
         self.files = files
         homebrew = HomebrewFindings(files: files, home: home)
+        pip = PipFindings(files: files, home: home)
+        npm = NpmFindings(files: files, home: home)
+        tools = ToolFindings(files: files, home: home)
     }
 
     public func scan() -> AsyncThrowingStream<ScanEvent, any Error> {
@@ -37,6 +43,10 @@ public struct InstalledScanner: Scanning {
 
     @concurrent
     private func collect() async throws -> [Finding] {
-        try await homebrew.collect(Homebrew(files: files))
+        async let brew = homebrew.collect(Homebrew(files: files))
+        async let packages = npm.collect()
+        async let installed = tools.collect()
+
+        return try await brew + pip.collect() + packages + installed
     }
 }

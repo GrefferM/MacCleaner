@@ -791,7 +791,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "pip"
+            "value": "Python"
           }
         }
       }
@@ -1408,6 +1408,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "невідомо"
+          }
+        }
+      }
+    },
+    "source.uv": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "uv"
           }
         }
       }

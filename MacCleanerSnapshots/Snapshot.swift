@@ -5,7 +5,7 @@ enum Snapshot {
     static let defaultSize = CGSize(width: 1200, height: 780)
     static let minimumSize = CGSize(width: 960, height: 620)
 
-    private static let layoutDelay = Duration.milliseconds(600)
+    static let layoutDelay = Duration.milliseconds(600)
     private static let offscreenOrigin = CGPoint(x: -20_000, y: -20_000)
 
     private static let directory = URL(filePath: #filePath)
@@ -17,10 +17,17 @@ enum Snapshot {
         _ name: String,
         size: CGSize = defaultSize,
         isWindowed: Bool = true,
+        settle: Duration = layoutDelay,
         content: some View
     ) async throws {
         for (suffix, appearance) in [("light", NSAppearance.Name.aqua), ("dark", .darkAqua)] {
-            let png = try await render(content, size: size, isWindowed: isWindowed, appearance: appearance)
+            let png = try await render(
+                content,
+                size: size,
+                isWindowed: isWindowed,
+                settle: settle,
+                appearance: appearance
+            )
 
             try write(png, name: "\(name)-\(suffix)-\(Int(size.width))x\(Int(size.height))")
         }
@@ -30,6 +37,7 @@ enum Snapshot {
         _ content: some View,
         size: CGSize,
         isWindowed: Bool,
+        settle: Duration,
         appearance: NSAppearance.Name
     ) async throws -> Data {
         let style: NSWindow.StyleMask = isWindowed
@@ -54,7 +62,7 @@ enum Snapshot {
         window.setContentSize(size)
         window.orderFrontRegardless()
         defer { window.close() }
-        try await Task.sleep(for: layoutDelay)
+        try await Task.sleep(for: settle)
 
         let view = window.contentView?.superview ?? host
 
@@ -69,6 +77,11 @@ enum Snapshot {
         }
 
         return png
+    }
+
+    static func record(_ text: String, name: String) throws {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try Data(text.utf8).write(to: directory.appending(path: "\(name).tsv"))
     }
 
     private static func write(_ png: Data, name: String) throws {

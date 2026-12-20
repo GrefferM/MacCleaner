@@ -194,7 +194,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Потрібна для"
+            "value": "Кому потрібна"
           }
         }
       }
@@ -265,6 +265,39 @@
         }
       }
     },
+    "installed.go.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Утиліти з go install"
+          }
+        }
+      }
+    },
+    "installed.go.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ти встановив її через go install, і вона ставиться знову однією командою. Перевір, чи на неї не покладається твій редактор."
+          }
+        }
+      }
+    },
+    "installed.go.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Утиліта, зібрана й встановлена командою go install."
+          }
+        }
+      }
+    },
     "installed.how.dependency": {
       "extractionState": "manual",
       "localizations": {
@@ -293,7 +326,150 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "жодної формули"
+            "value": "нікому"
+          }
+        }
+      }
+    },
+    "installed.npm.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Глобальні пакети npm у %1$(place)@"
+          }
+        }
+      }
+    },
+    "installed.npm.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ти встановив його глобально сам. Якщо команда вже не потрібна, видаляй через npm uninstall -g."
+          }
+        }
+      }
+    },
+    "installed.npm.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Глобальний пакет, встановлений командою npm install -g."
+          }
+        }
+      }
+    },
+    "installed.pip.dependency.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Потрібен для %1$(packages)@. Окремо його не чіпай."
+          }
+        }
+      }
+    },
+    "installed.pip.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Python %1$(version)@ · %2$(place)@"
+          }
+        }
+      }
+    },
+    "installed.pip.orphan.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підтягнувся як залежність, але жоден пакет, який ти ставив сам, його вже не потребує. Перевір, чи не імпортують його твої скрипти напряму."
+          }
+        }
+      }
+    },
+    "installed.pip.place.framework": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "python.org"
+          }
+        }
+      }
+    },
+    "installed.pip.place.homebrew": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homebrew"
+          }
+        }
+      }
+    },
+    "installed.pip.place.user": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "користувач"
+          }
+        }
+      }
+    },
+    "installed.pip.place.uv": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "uv"
+          }
+        }
+      }
+    },
+    "installed.pip.requested.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ти встановив його сам. Якщо твої скрипти його вже не використовують, видаляй через pip."
+          }
+        }
+      }
+    },
+    "installed.pip.summary.dependency": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пакет pip, який підтягнувся як залежність."
+          }
+        }
+      }
+    },
+    "installed.pip.summary.requested": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пакет pip, який ти встановив сам."
           }
         }
       }
@@ -305,6 +481,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Homebrew"
+          }
+        }
+      }
+    },
+    "installed.source.npm": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "npm"
+          }
+        }
+      }
+    },
+    "installed.source.pip": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pip"
           }
         }
       }
@@ -327,6 +525,72 @@
           "stringUnit": {
             "state": "translated",
             "value": "невідомо"
+          }
+        }
+      }
+    },
+    "installed.uv.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "uv"
+          }
+        }
+      }
+    },
+    "installed.uv.python.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Від нього можуть залежати віртуальні середовища проєктів. Якщо знадобиться, uv завантажить його знову."
+          }
+        }
+      }
+    },
+    "installed.uv.python.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Python, який uv завантажив сам для проєктів і скриптів."
+          }
+        }
+      }
+    },
+    "installed.uv.python.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Python %1$(version)@"
+          }
+        }
+      }
+    },
+    "installed.uv.tool.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ти встановив її сам. Якщо вже не потрібна, видаляй через uv tool uninstall."
+          }
+        }
+      }
+    },
+    "installed.uv.tool.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Утиліта, встановлена командою uv tool install."
           }
         }
       }

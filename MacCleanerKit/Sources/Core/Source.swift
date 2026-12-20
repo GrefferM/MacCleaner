@@ -3,6 +3,7 @@ public enum Source: Sendable {
     case homebrew
     case npm
     case pip
+    case uvInstall
     case goInstall
     case curlScript
     case pkgInstaller

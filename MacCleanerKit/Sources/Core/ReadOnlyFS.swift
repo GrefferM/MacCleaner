@@ -136,6 +136,10 @@ public struct ReadOnlyFS: FileReading {
         try? url.resourceValues(forKeys: [.contentAccessDateKey]).contentAccessDate
     }
 
+    public func created(_ url: URL) -> Date? {
+        try? url.resourceValues(forKeys: [.creationDateKey]).creationDate
+    }
+
     public func allocatedSize(of url: URL) throws -> SizeMeasurement {
         let root = try url.resourceValues(forKeys: Self.sizeKeys)
 

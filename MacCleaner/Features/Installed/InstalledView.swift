@@ -84,7 +84,7 @@ enum InstalledSegment: CaseIterable {
         case .appBundle: self == .apps
         case .homebrew: self == .homebrew
         case .npm: self == .npm
-        case .pip: self == .pip
+        case .pip, .uvInstall: self == .pip
         case .goInstall: self == .goTools
         case .curlScript, .pkgInstaller, .gitClone, .manualCopy, .system, .unknown: self == .outside
         }

@@ -8,6 +8,7 @@ extension Source {
         case .homebrew: .sourceHomebrew
         case .npm: .sourceNpm
         case .pip: .sourcePip
+        case .uvInstall: .sourceUv
         case .goInstall: .sourceGoInstall
         case .curlScript: .sourceCurlScript
         case .pkgInstaller: .sourcePkgInstaller
@@ -22,7 +23,7 @@ extension Source {
         switch self {
         case .appBundle: "app"
         case .homebrew: "mug"
-        case .npm, .pip, .goInstall: "shippingbox"
+        case .npm, .pip, .uvInstall, .goInstall: "shippingbox"
         case .curlScript: "terminal"
         case .pkgInstaller: "archivebox"
         case .gitClone: "arrow.triangle.branch"

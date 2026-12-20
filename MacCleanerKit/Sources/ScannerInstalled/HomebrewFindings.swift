@@ -3,15 +3,11 @@ import Foundation
 import Inventory
 
 struct HomebrewFindings: Sendable {
-    private static let staleMonths = 3
-
     let files: any FileReading
     let home: URL
     var now = Date.now
 
-    private var staleSince: Date {
-        Calendar.current.date(byAdding: .month, value: -Self.staleMonths, to: now) ?? now
-    }
+    private var staleSince: Date { Staleness.since(now) }
 
     func collect(_ brew: Homebrew) async throws -> [Finding] {
         let apps = Dictionary(uniqueKeysWithValues: brew.casks.map { ($0.token, apps(of: $0)) })
@@ -32,21 +28,24 @@ struct HomebrewFindings: Sendable {
         return requested + casks + dependencies
     }
 
-    private func role(of formula: BrewFormula, in brew: Homebrew) -> BrewRole {
-        guard !formula.isOnRequest else { return .requested }
-
-        let users = brew.users(of: formula)
-
-        return users.isEmpty ? .orphan : .dependency(users: users)
+    private func role(of formula: BrewFormula, in brew: Homebrew) -> PackageRole {
+        formula.isOnRequest ? .requested : .of(isRequested: false, users: brew.users(of: formula))
     }
 
-    private func formula(_ formula: BrewFormula, role: BrewRole, sizes: [URL: Int64]) -> (rank: Int, finding: Finding) {
+    private func formula(
+        _ formula: BrewFormula,
+        role: PackageRole,
+        sizes: [URL: Int64]
+    ) -> (rank: Int, finding: Finding) {
         let size = formula.versions.compactMap { sizes[$0] }.reduce(0, +)
         let old = formula.oldVersions.compactMap { sizes[$0] }.reduce(0, +)
         let opened = role.isRequested ? lastOpened(formula) : nil
         let isStale = opened.map { $0 < staleSince } ?? false
         let reclaimable = role.isOrphan || isStale ? size : old
         let how = [Fact(.installedFactHow, String(localized: role.how))]
+        let group: LocalizedStringResource = role.isRequested
+            ? .installedBrewGroupRequested
+            : .installedBrewGroupDependencies
         let usage = role.isRequested
             ? opened.map { Fact(.installedFactLastOpened, $0.formatted(date: .long, time: .omitted)) }
             : Fact(.installedFactRequiredBy, role.users)
@@ -54,9 +53,9 @@ struct HomebrewFindings: Sendable {
         let finding = Finding(
             id: "installed.brew.\(formula.url.path(percentEncoded: false))",
             scanner: .installed,
-            group: String(localized: role.group),
+            group: String(localized: group),
             title: formula.name,
-            summary: String(localized: role.summary),
+            summary: String(localized: Self.summary(role)),
             subtitle: subtitle(formula.version, old: formula.oldVersions.count),
             paths: [formula.url],
             size: size > 0 ? size : nil,
@@ -69,7 +68,7 @@ struct HomebrewFindings: Sendable {
             ],
             flags: isStale ? [.unused] : [],
             owner: .tool(formula.name),
-            proposal: role.proposal
+            proposal: Self.proposal(role)
         )
 
         return (role.rank, finding)
@@ -107,6 +106,22 @@ struct HomebrewFindings: Sendable {
                 ?? .tool(cask.token),
             proposal: SafetyProposal(.review, because: .installedBrewCaskSafety)
         )
+    }
+
+    private static func summary(_ role: PackageRole) -> LocalizedStringResource {
+        switch role {
+        case .requested: .installedBrewSummaryRequested
+        case .orphan: .installedBrewSummaryOrphan
+        case .dependency: .installedBrewSummaryDependency
+        }
+    }
+
+    private static func proposal(_ role: PackageRole) -> SafetyProposal {
+        switch role {
+        case .requested: SafetyProposal(.review, because: .installedBrewRequestedSafety)
+        case .orphan: SafetyProposal(.safe, because: .installedBrewOrphanSafety)
+        case .dependency: SafetyProposal(.protected, because: .installedBrewDependencySafety(formulas: role.users))
+        }
     }
 
     private func origin(_ version: String, installed: Date?, how: [Fact]) -> FactSection {
