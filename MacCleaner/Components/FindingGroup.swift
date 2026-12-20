@@ -11,6 +11,7 @@ struct FindingGroup: Identifiable {
     let findings: [Finding]
     var contexts: [Finding.ID: [Finding]] = [:]
     var showsSize = true
+    var showsMarker = true
 
     var size: Int64 { findings.reduce(0) { $0 + ($1.size ?? 0) } }
     var count: Int { findings.reduce(0) { $0 + (contexts[$1.id]?.count ?? 1) } }
@@ -59,6 +60,30 @@ struct FindingGroup: Identifiable {
                 findings: members,
                 contexts: contexts,
                 showsSize: !members.contains { contexts[$0.id] != nil }
+            )
+        }
+    }
+
+    static func byGroup(_ findings: [Finding]) -> [FindingGroup] {
+        var order: [String] = []
+        var members: [String: [Finding]] = [:]
+
+        for finding in findings {
+            if members[finding.group] == nil {
+                order.append(finding.group)
+            }
+
+            members[finding.group, default: []].append(finding)
+        }
+
+        return order.map { name in
+            FindingGroup(
+                id: "group.\(name)",
+                title: name,
+                color: .textSecondary,
+                findings: members[name] ?? [],
+                showsSize: false,
+                showsMarker: false
             )
         }
     }

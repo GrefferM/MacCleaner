@@ -7,6 +7,9 @@ public enum AllowedCommand: Sendable {
     case pipCache
     case brewCache
     case uvCache
+    case launchctlList
+    case launchctlDisabled
+    case processes
 
     public static let packageCaches: [AllowedCommand] = [.npmCache, .goCaches, .pipCache, .brewCache, .uvCache]
 
@@ -22,6 +25,10 @@ public enum AllowedCommand: Sendable {
             Self.binRoots.map { "\($0)/uv" } + [".local/bin/uv", ".cargo/bin/uv"].map(Self.inHome)
         case .pipCache:
             Self.binRoots.map { "\($0)/pip3" } + ["/Library/Frameworks/Python.framework/Versions/Current/bin/pip3"]
+        case .launchctlList, .launchctlDisabled:
+            ["/bin/launchctl"]
+        case .processes:
+            ["/bin/ps"]
         case .npmCache, .brewCache:
             Self.binRoots.map { "\($0)/\(tool)" }
         }
@@ -35,6 +42,9 @@ public enum AllowedCommand: Sendable {
         case .pipCache: ["cache", "dir"]
         case .brewCache: ["--cache"]
         case .uvCache: ["cache", "dir"]
+        case .launchctlList: ["list"]
+        case .launchctlDisabled: ["print-disabled", "gui/\(getuid())"]
+        case .processes: ["-axo", "pid=,%cpu=,rss=,comm="]
         }
     }
 
@@ -46,6 +56,8 @@ public enum AllowedCommand: Sendable {
         case .pipCache: "pip"
         case .brewCache: "brew"
         case .uvCache: "uv"
+        case .launchctlList, .launchctlDisabled: "launchctl"
+        case .processes: "ps"
         }
     }
 

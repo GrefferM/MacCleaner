@@ -1,5 +1,6 @@
 import CoreServices
 import Foundation
+import Security
 
 public struct ReadOnlyFS: FileReading {
     private static let sizeKeys: Set<URLResourceKey> = [.isRegularFileKey, .totalFileAllocatedSizeKey]
@@ -102,6 +103,27 @@ public struct ReadOnlyFS: FileReading {
         }
 
         return size.map { LargeItem(url: url, size: $0, modified: values.contentModificationDate) }
+    }
+
+    public func signature(of url: URL) -> Signature? {
+        var code: SecStaticCode?
+        var info: CFDictionary?
+        let flags = SecCSFlags(rawValue: kSecCSSigningInformation)
+
+        let isBundle = (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true
+
+        guard isBundle || canOpen(url),
+            SecStaticCodeCreateWithPath(url as CFURL, [], &code) == errSecSuccess,
+            let code,
+            SecCodeCopySigningInformation(code, flags, &info) == errSecSuccess,
+            let values = info as? [String: Any]
+        else { return nil }
+
+        guard let leaf = (values[kSecCodeInfoCertificates as String] as? [SecCertificate])?.first,
+            let summary = SecCertificateCopySubjectSummary(leaf) as String?
+        else { return .unsigned }
+
+        return .signed(summary.replacing(#/^[A-Za-z ]+:\s/#, with: ""))
     }
 
     public func lastUsed(_ url: URL) -> Date? {

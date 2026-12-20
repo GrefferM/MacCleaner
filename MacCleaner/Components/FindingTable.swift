@@ -2,7 +2,13 @@ import Core
 import SwiftUI
 
 struct FindingTable: View {
+    enum Columns {
+        case disk
+        case background
+    }
+
     let groups: [FindingGroup]
+    var columns = Columns.disk
     @Binding var selection: String?
     let sortsGroups: Bool
 
@@ -13,8 +19,15 @@ struct FindingTable: View {
 
     private static let waveLimit = 12
 
-    init(groups: [FindingGroup], selection: Binding<String?>, sortsGroups: Bool = true, expanded: Set<String> = []) {
+    init(
+        groups: [FindingGroup],
+        selection: Binding<String?>,
+        columns: Columns = .disk,
+        sortsGroups: Bool = true,
+        expanded: Set<String> = []
+    ) {
         self.groups = groups
+        self.columns = columns
         _selection = selection
         self.sortsGroups = sortsGroups
         _expanded = State(initialValue: expanded)
@@ -51,7 +64,43 @@ struct FindingTable: View {
         }
     }
 
-    private var table: some View {
+    @ViewBuilder private var table: some View {
+        switch columns {
+        case .disk: diskTable
+        case .background: backgroundTable
+        }
+    }
+
+    private var backgroundTable: some View {
+        Table(rows, selection: $selection) {
+            TableColumn(String(localized: .columnLabel)) { row in
+                FindingName(row: row)
+                    .rowToggle(row, action: toggle)
+            }
+            .width(min: 160, ideal: 220)
+
+            TableColumn(String(localized: .columnSigner)) { row in
+                DetailText(text: row.finding?.signer?.replacing(#/\s\([A-Z0-9]{10}\)$/#, with: ""))
+                    .rowToggle(row, action: toggle)
+            }
+            .width(100)
+
+            TableColumn(String(localized: .columnState)) { row in
+                StateText(finding: row.finding)
+                    .rowToggle(row, action: toggle)
+            }
+            .width(84)
+
+            TableColumn(String(localized: .columnSafety)) { row in
+                SafetyCell(row: row)
+                    .rowToggle(row, action: toggle)
+            }
+            .width(104)
+        }
+        .alternatingRowBackgrounds(.disabled)
+    }
+
+    private var diskTable: some View {
         Table(rows, selection: $selection) {
             TableColumn(String(localized: .columnName)) { row in
                 FindingName(row: row)
@@ -178,224 +227,6 @@ struct FindingTable: View {
 
         visibleCounts[id] = nil
         reveals[id] = nil
-    }
-}
-
-private struct FindingTableRow: Identifiable {
-    enum Content {
-        case group(FindingGroup)
-        case finding(Finding)
-        case context(Finding, [Finding])
-    }
-
-    let id: String
-    let content: Content
-    let depth: Int
-    let isLast: Bool
-    let continuing: [Bool]
-    let childCount: Int
-    let isExpanded: Bool
-
-    var isExpandable: Bool { childCount > 0 }
-
-    var isContext: Bool {
-        guard case .context = content else { return false }
-
-        return true
-    }
-
-    var isToggleable: Bool { isExpandable }
-
-    var isSizeBlank: Bool {
-        switch content {
-        case let .group(group): !group.showsSize
-        case .context: true
-        case .finding: false
-        }
-    }
-
-    var size: Int64? {
-        switch content {
-        case let .group(group): group.size
-        case let .finding(finding): finding.size
-        case .context: nil
-        }
-    }
-
-    var reclaimable: Int64? {
-        switch content {
-        case let .group(group):
-            group.reclaimable
-        case let .finding(finding):
-            finding.reclaimable
-        case let .context(_, children):
-            children.compactMap(\.reclaimable).reduce(0, +)
-        }
-    }
-
-    var reclaimableHelp: String {
-        guard case let .finding(finding) = content, finding.reclaimable == nil else { return "" }
-
-        return finding.summary
-    }
-}
-
-private struct FindingName: View {
-    let row: FindingTableRow
-
-    private static let slot: CGFloat = 16
-    private static let afterChevron: CGFloat = 6
-    private static let afterMarker: CGFloat = 8
-    private static let titleGap: CGFloat = 6
-    private static let subtitleGap: CGFloat = 2
-    private static let rowInset: CGFloat = 4
-
-    var body: some View {
-        HStack(spacing: 0) {
-            Group {
-                if row.isExpandable {
-                    Image(systemName: "chevron.right")
-                        .font(.detail.weight(.semibold))
-                        .tone(.textTertiary)
-                        .rotationEffect(.degrees(row.isExpanded ? 90 : 0))
-                } else {
-                    Color.clear
-                }
-            }
-            .frame(width: Self.slot)
-            .padding(.leading, CGFloat(row.depth) * TreeGuide.indent)
-            .padding(.trailing, Self.afterChevron)
-
-            switch row.content {
-            case let .group(group):
-                HStack(spacing: Self.afterMarker) {
-                    GroupMarker(group: group)
-
-                    HStack(spacing: Self.titleGap) {
-                        Text(group.title)
-                            .font(.headline)
-                            .tone(.textPrimary)
-
-                        Text(group.count, format: .number)
-                            .tone(.textTertiary)
-                    }
-                }
-            case let .finding(finding):
-                VStack(alignment: .leading, spacing: Self.subtitleGap) {
-                    HStack(spacing: Self.titleGap) {
-                        Text(finding.title)
-                            .font(.headline)
-                            .tone(.textPrimary)
-
-                        if let tag = finding.tag {
-                            FindingTag(title: tag)
-                        }
-                    }
-
-                    FindingSubtitle(finding: finding)
-                }
-            case let .context(finding, _):
-                VStack(alignment: .leading, spacing: Self.subtitleGap) {
-                    Text(finding.title)
-                        .tone(.textSecondary)
-
-                    FindingSubtitle(finding: finding)
-                }
-            }
-        }
-        .lineLimit(1)
-        .padding(.vertical, Spacing.tight)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .background(alignment: .leading) {
-            TreeGuide(
-                depth: row.depth,
-                isLast: row.isLast,
-                continuing: row.continuing,
-                isExpanded: row.isExpanded,
-                isLeaf: !row.isExpandable,
-                inset: Self.rowInset
-            )
-        }
-    }
-}
-
-struct GroupMarker: View {
-    let group: FindingGroup
-
-    private static let size: CGFloat = 8
-    private static let radius: CGFloat = 2
-
-    var body: some View {
-        if let symbol = group.symbol {
-            Image(systemName: symbol)
-                .font(.detail)
-                .tone(group.color)
-                .frame(width: Self.size)
-        } else {
-            RoundedRectangle(cornerRadius: Self.radius)
-                .fill(group.color)
-                .frame(width: Self.size, height: Self.size)
-        }
-    }
-}
-
-struct FindingSubtitle: View {
-    let finding: Finding
-
-    var body: some View {
-        if let subtitle = finding.subtitle {
-            Text(subtitle)
-                .font(.detail)
-                .tone(.textTertiary)
-                .truncationMode(.tail)
-        } else if let path = finding.paths.first?.displayPath {
-            Text(path)
-                .font(.path)
-                .tone(.textTertiary)
-                .truncationMode(.middle)
-        }
-    }
-}
-
-private struct SafetyCell: View {
-    let row: FindingTableRow
-
-    var body: some View {
-        Group {
-            if case let .finding(finding) = row.content {
-                SafetyBadge(safety: finding.safety)
-                    .help(finding.safetyReason)
-            } else {
-                Color.clear
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-}
-
-private struct SizeText: View {
-    let bytes: Int64?
-    var isBlank = false
-    var isMuted = false
-
-    var body: some View {
-        Text(isBlank ? "" : bytes?.fileSize ?? String(localized: .valueNone))
-            .monospacedDigit()
-            .tone(isMuted ? .textTertiary : .textPrimary)
-            .frame(maxWidth: .infinity, alignment: .trailing)
-    }
-}
-
-private extension View {
-    func rowToggle(_ row: FindingTableRow, action: @escaping (FindingTableRow) -> Void) -> some View {
-        frame(maxHeight: .infinity)
-            .contentShape(.rect)
-            .onTapGesture {
-                guard row.isToggleable else { return }
-
-                action(row)
-            }
-            .accessibilityAddTraits(row.isToggleable ? .isButton : [])
     }
 }
 

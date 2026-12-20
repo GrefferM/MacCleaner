@@ -1,0 +1,7 @@
+/Users/developer/Library/LaunchAgents/com.globex.GlobexUpdater.wake.plist	com.globex.GlobexUpdater.wake	/Users/developer/Library/Application Support/Globex/GlobexUpdater/Current/GlobexUpdater.app/Contents/MacOS/GlobexUpdater
+/Users/developer/Library/LaunchAgents/com.globex.keystone.agent.plist		
+/Users/developer/Library/LaunchAgents/com.globex.keystone.xpcservice.plist		
+/Library/LaunchDaemons/com.docker.socket.plist	com.docker.socket	/Library/PrivilegedHelperTools/com.docker.socket
+/Library/LaunchDaemons/com.docker.vmnetd.plist	com.docker.vmnetd	/Library/PrivilegedHelperTools/com.docker.vmnetd
+/Library/LaunchDaemons/org.opennet.client.plist	org.opennet.client	/Library/Frameworks/OpenNetConnect.framework/Versions/Current/usr/sbin/onetagent
+/Library/LaunchDaemons/org.opennet.helper.plist	org.opennet.helper	/Library/Frameworks/ONETHelper.framework/Versions/Current/usr/sbin/onethelper

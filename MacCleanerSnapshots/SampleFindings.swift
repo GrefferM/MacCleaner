@@ -72,6 +72,48 @@ enum SampleFindings {
         proposal: SafetyProposal(.review, because: "Усередині дані застосунків.")
     )
 
+    static let background = [
+        AgentSample(
+            title: "DockerHelper",
+            group: "Об'єкти входу",
+            path: "/Applications/Docker.app",
+            signer: "Docker Inc (9BNSXJN65R)",
+            state: .loaded
+        ),
+        AgentSample(
+            title: "com.globex.GlobexUpdater.wake",
+            group: "Агенти користувача",
+            path: "~/Library/LaunchAgents/com.globex.GlobexUpdater.wake.plist",
+            signer: "Globex LLC (F6G7H8J9K0)",
+            state: .loaded
+        ),
+        AgentSample(
+            title: "com.globex.keystone.agent",
+            group: "Агенти користувача",
+            path: "~/Library/LaunchAgents/com.globex.keystone.agent.plist",
+            signer: "невідомо",
+            state: .notLoaded,
+            safety: .protected
+        ),
+        AgentSample(
+            title: "com.docker.vmnetd",
+            group: "Глобальні агенти й демони",
+            path: "/Library/LaunchDaemons/com.docker.vmnetd.plist",
+            signer: "Docker Inc (9BNSXJN65R)",
+            state: .running(pid: 412),
+            safety: .risky,
+            load: Load(cpuPercent: 0.4, memoryBytes: 19_070_976)
+        ),
+        AgentSample(
+            title: "org.opennet.client",
+            group: "Глобальні агенти й демони",
+            path: "/Library/LaunchDaemons/org.opennet.client.plist",
+            signer: "OpenNet Inc. (A1B2C3D4E5)",
+            state: .enabled
+        ),
+    ]
+    .map(\.finding)
+
     static let inspected = [
         CacheSample(
             title: "projector",
@@ -220,6 +262,31 @@ private struct CacheSample {
             flags: flags,
             owner: ownerKind,
             proposal: SafetyProposal(safety, because: reason)
+        )
+    }
+}
+
+private struct AgentSample {
+    let title: String
+    let group: String
+    let path: String
+    let signer: String
+    let state: RunState
+    var safety = Safety.review
+    var load: Load?
+
+    var finding: Finding {
+        Finding(
+            id: "background.\(title)",
+            scanner: .background,
+            group: group,
+            title: title,
+            summary: title,
+            paths: [URL(filePath: path.replacing("~", with: URL.homeDirectory.path(percentEncoded: false)))],
+            load: load,
+            signer: signer,
+            state: state,
+            proposal: SafetyProposal(safety, because: title)
         )
     }
 }

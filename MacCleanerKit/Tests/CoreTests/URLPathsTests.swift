@@ -15,5 +15,6 @@ struct URLPathsTests {
     @Test func tildePathShortensHome() {
         #expect(URL(filePath: "/Users/test/Documents/shop").tildePath(home: home) == "~/Documents/shop")
         #expect(URL(filePath: "/opt/homebrew").tildePath(home: home) == "/opt/homebrew")
+        #expect(URL(filePath: "/Applications/Docker.app/").tildePath(home: home) == "/Applications/Docker.app")
     }
 }

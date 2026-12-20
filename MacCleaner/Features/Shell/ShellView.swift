@@ -101,10 +101,10 @@ struct ShellView: View {
             }
         }
         .onChange(of: selection) { _, screen in
-            if screen != .disk {
-                focus = nil
-                selectedFinding = nil
-            }
+            guard inspected.map(\.scanner) != screen?.scannerID else { return }
+
+            focus = nil
+            selectedFinding = nil
         }
         .onGeometryChange(for: Bool.self) { proxy in
             proxy.size.width < Self.compactWidth
@@ -126,7 +126,10 @@ struct ShellView: View {
         case .disk:
             DiskView(focus: focus, selection: $selectedFinding, filter: $safetyFilter, onScan: scan)
                 .padding(Spacing.large)
-        case .installed, .leftovers, .background, .system, .report:
+        case .background:
+            BackgroundView(selection: $selectedFinding, onScan: scan)
+                .padding(Spacing.large)
+        case .installed, .leftovers, .system, .report:
             EmptyState(
                 symbol: screen.symbol,
                 title: .stateNotScanned,

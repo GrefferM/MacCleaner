@@ -14,6 +14,7 @@ public struct Finding: Identifiable, Sendable {
     public let lastChange: Date?
     public let source: Source
     public let signer: String?
+    public let state: RunState?
     public let summary: String
     public let facts: [FactSection]
     public let evidence: [String]
@@ -39,6 +40,7 @@ public struct Finding: Identifiable, Sendable {
         lastChange: Date? = nil,
         source: Source = .unknown,
         signer: String? = nil,
+        state: RunState? = nil,
         facts: [FactSection] = [],
         evidence: [String] = [],
         related: [String] = [],
@@ -63,6 +65,7 @@ public struct Finding: Identifiable, Sendable {
         self.lastChange = lastChange
         self.source = source
         self.signer = signer
+        self.state = state
         self.facts = facts
         self.evidence = evidence
         self.related = related

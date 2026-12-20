@@ -8,12 +8,15 @@ public protocol FileReading: Sendable {
     func allocatedSize(of url: URL) throws -> SizeMeasurement
     func directories(named name: String, in root: URL, excluding excluded: [URL]) throws -> [URL]
     func lastUsed(_ url: URL) -> Date?
+    func signature(of url: URL) -> Signature?
     func largeItems(in root: URL, atLeast minimum: Int64, excluding excluded: [URL], skipping names: Set<String>) throws
         -> [LargeItem]
 }
 
 extension FileReading {
     public func lastUsed(_ url: URL) -> Date? { nil }
+
+    public func signature(of url: URL) -> Signature? { nil }
 
     public func largeItems(
         in root: URL,

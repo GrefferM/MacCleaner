@@ -1,0 +1,358 @@
+{
+  "sourceLanguage": "uk",
+  "strings": {
+    "background.agent.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Агент сторонньої програми. Якщо він не потрібен, його можна вимкнути."
+          }
+        }
+      }
+    },
+    "background.agent.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Агент launchd: запускає програму від твого імені."
+          }
+        }
+      }
+    },
+    "background.daemon.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Від демона залежить робота %1$(app)@: без нього програма може не працювати."
+          }
+        }
+      }
+    },
+    "background.daemon.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Демон launchd: запускає програму від імені системи."
+          }
+        }
+      }
+    },
+    "background.fact.cpu": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU"
+          }
+        }
+      }
+    },
+    "background.fact.developer": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Розробник"
+          }
+        }
+      }
+    },
+    "background.fact.memory": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пам'ять"
+          }
+        }
+      }
+    },
+    "background.fact.program": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програма"
+          }
+        }
+      }
+    },
+    "background.fact.starts": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запускається"
+          }
+        }
+      }
+    },
+    "background.fact.state": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стан"
+          }
+        }
+      }
+    },
+    "background.facts.load": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Як працює"
+          }
+        }
+      }
+    },
+    "background.facts.origin": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звідки"
+          }
+        }
+      }
+    },
+    "background.global": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Глобальні агенти й демони"
+          }
+        }
+      }
+    },
+    "background.login": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Об'єкти входу"
+          }
+        }
+      }
+    },
+    "background.login.item.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Об'єкт входу програми %1$(app)@: запускається, коли ти входиш у систему."
+          }
+        }
+      }
+    },
+    "background.login.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Об'єкт входу сторонньої програми. Вимкни, якщо він тобі не потрібен."
+          }
+        }
+      }
+    },
+    "background.missing.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програми, яку він запускає, немає або вона в Кошику; схоже на залишок."
+          }
+        }
+      }
+    },
+    "background.starts.always": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "постійно, перезапускається"
+          }
+        }
+      }
+    },
+    "background.starts.at.boot": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "при запуску Mac"
+          }
+        }
+      }
+    },
+    "background.starts.at.login": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "при вході"
+          }
+        }
+      }
+    },
+    "background.starts.on.demand": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "на вимогу"
+          }
+        }
+      }
+    },
+    "background.starts.scheduled": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "за розкладом"
+          }
+        }
+      }
+    },
+    "background.state.disabled": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "вимкнено"
+          }
+        }
+      }
+    },
+    "background.state.enabled": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "увімкнено"
+          }
+        }
+      }
+    },
+    "background.state.loaded": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "завантажено"
+          }
+        }
+      }
+    },
+    "background.state.running": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "запущено, PID %1$(pid)lld"
+          }
+        }
+      }
+    },
+    "background.state.unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "не запущено"
+          }
+        }
+      }
+    },
+    "background.unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "невідомо"
+          }
+        }
+      }
+    },
+    "background.unreadable.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Невідомо, що запускає цей плист, тож чіпати його без перевірки не варто."
+          }
+        }
+      }
+    },
+    "background.unreadable.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Плист агента не читається, тож невідомо, що він запускає."
+          }
+        }
+      }
+    },
+    "background.unsigned": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "не підписано"
+          }
+        }
+      }
+    },
+    "background.user.agents": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Агенти користувача"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.1"
+}

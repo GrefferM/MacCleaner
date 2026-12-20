@@ -1,4 +1,5 @@
 import Core
+import ScannerBackground
 import ScannerDisk
 import SwiftUI
 
@@ -6,9 +7,10 @@ import SwiftUI
 struct MacCleanerApp: App {
     @State private var store: ScanStore = {
         let files = ReadOnlyFS()
+        let runner = ProcessRunner(files: files)
 
         return ScanStore(
-            scanners: [DiskScanner(files: files, runner: ProcessRunner(files: files))],
+            scanners: [DiskScanner(files: files, runner: runner), BackgroundScanner(files: files, runner: runner)],
             access: FullDiskAccess(files: files),
             volumes: files
         )

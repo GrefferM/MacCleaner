@@ -15,7 +15,7 @@ extension URL {
     }
 
     public func tildePath(home: URL) -> String {
-        guard isSameOrInside(home) else { return path(percentEncoded: false) }
+        guard isSameOrInside(home) else { return "/" + components.dropFirst().joined(separator: "/") }
 
         return (["~"] + components.dropFirst(home.components.count)).joined(separator: "/")
     }

@@ -1,6 +1,7 @@
 {
   "sourceLanguage": "uk",
   "strings": {
+    "": {},
     "access.message": {
       "extractionState": "manual",
       "localizations": {
@@ -166,6 +167,94 @@
         }
       }
     },
+    "background.filter.all": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Усі"
+          }
+        }
+      }
+    },
+    "background.filter.empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нічого не підходить під цей фільтр."
+          }
+        }
+      }
+    },
+    "background.filter.missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без власника"
+          }
+        }
+      }
+    },
+    "background.filter.running": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запущені"
+          }
+        }
+      }
+    },
+    "background.metric.missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "без власника"
+          }
+        }
+      }
+    },
+    "background.metric.running": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "запущено зараз"
+          }
+        }
+      }
+    },
+    "background.metric.total": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "агентів і демонів"
+          }
+        }
+      }
+    },
+    "background.nothing.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сторонніх агентів, демонів і об'єктів входу не знайдено. Агенти Apple сканер пропускає."
+          }
+        }
+      }
+    },
     "category.apps": {
       "extractionState": "manual",
       "localizations": {
@@ -276,6 +365,17 @@
         }
       }
     },
+    "column.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Label і програма"
+          }
+        }
+      }
+    },
     "column.name": {
       "extractionState": "manual",
       "localizations": {
@@ -320,6 +420,17 @@
         }
       }
     },
+    "column.signer": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підпис"
+          }
+        }
+      }
+    },
     "column.size": {
       "extractionState": "manual",
       "localizations": {
@@ -327,6 +438,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Займає"
+          }
+        }
+      }
+    },
+    "column.state": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стан"
           }
         }
       }
@@ -370,12 +492,6 @@
         "uk": {
           "variations": {
             "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$(count)lld знахідка"
-                }
-              },
               "few": {
                 "stringUnit": {
                   "state": "translated",
@@ -386,6 +502,12 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%1$(count)lld знахідок"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld знахідка"
                 }
               },
               "other": {
@@ -1037,6 +1159,39 @@
         }
       }
     },
+    "state.cpu": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(percent)@ CPU"
+          }
+        }
+      }
+    },
+    "state.disabled": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "вимкнено"
+          }
+        }
+      }
+    },
+    "state.enabled": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "увімкнено"
+          }
+        }
+      }
+    },
     "state.failed": {
       "extractionState": "manual",
       "localizations": {
@@ -1044,6 +1199,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сканування не вдалося"
+          }
+        }
+      }
+    },
+    "state.loaded": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "завантажено"
+          }
+        }
+      }
+    },
+    "state.not.loaded": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "не запущено"
           }
         }
       }
@@ -1077,6 +1254,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Поки нічого"
+          }
+        }
+      }
+    },
+    "state.running": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "запущено"
           }
         }
       }
