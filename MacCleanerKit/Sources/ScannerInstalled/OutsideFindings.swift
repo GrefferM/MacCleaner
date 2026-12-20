@@ -3,28 +3,23 @@ import Foundation
 import Inventory
 
 struct OutsideFindings: Sendable {
-    private static let systemRoots = ["/System", "/usr/bin", "/bin", "/usr/sbin", "/sbin", "/Library/Apple", "/var"]
-        .map { URL(filePath: $0) }
-    private static let frameworks = URL(filePath: "/Library/Frameworks")
-    private static let homebrewParts = ["Cellar", "Caskroom", "opt", "Homebrew"]
-
     let files: any FileReading
     let home: URL
     var now = Date.now
 
     func collect(receipts: [PackageReceipt], claimed: [URL]) async throws -> [Finding] {
         let traces = ShellTraces.read(files: files, home: home)
-        var homes = ToolHomes(files: files, home: home).all(traces: traces, claimed: claimed, apps: appNames())
-        let owned = Set(receipts.flatMap(\.paths).map(\.components))
-        let foreign = homebrewRoots() + claimed + [Self.frameworks]
+        var homes = ToolHomes(files: files, home: home).all(traces: traces, claimed: claimed)
+        let ownership = CommandOwnership(files: files, receipts: receipts, claimed: claimed)
+        let commands = CommandFolders(files: files, home: home).commands(traces: traces, homes: homes, claimed: claimed)
         var loose: [URL] = []
 
-        for entry in entries(traces: traces, homes: homes, claimed: claimed) {
+        for entry in commands {
             let target = files.resolved(entry)
 
             if let index = homes.firstIndex(where: { $0.contains(target) }) {
                 homes[index].links.append(entry)
-            } else if isLoose(entry, target: target, owned: owned, foreign: foreign) {
+            } else if ownership.isLoose(entry, target: target) {
                 loose.append(entry)
             }
         }
@@ -37,58 +32,6 @@ struct OutsideFindings: Sendable {
 
         return homes.map { tool($0, traces: traces, sizes: sizes) }
             + loose.map { copied($0, traces: traces, size: sizes[$0]) }
-    }
-
-    private func entries(traces: [ShellTrace], homes: [ToolHome], claimed: [URL]) -> [URL] {
-        let standard = [URL(filePath: "/usr/local/bin")] + [".local/bin", "bin"].map { home.appending(path: $0) }
-        let traced = traces.map(\.path).filter { $0.lastPathComponent == "bin" }
-        var seen: Set<[String]> = []
-
-        return (standard + traced + pathsD())
-            .filter { folder in
-                !Self.systemRoots.contains { folder.isSameOrInside($0) }
-                    && !claimed.contains { folder.isSameOrInside($0) }
-                    && !homes.contains { $0.contains(folder) }
-                    && seen.insert(folder.components).inserted
-            }
-            .flatMap { ((try? files.contents(of: $0)) ?? []).filter { !$0.lastPathComponent.hasPrefix(".") } }
-            .sorted { $0.lastPathComponent < $1.lastPathComponent }
-    }
-
-    private func isLoose(_ entry: URL, target: URL, owned: Set<[String]>, foreign: [URL]) -> Bool {
-        files.isExecutable(target)
-            && !owned.contains(entry.components)
-            && !owned.contains(target.components)
-            && !target.components.contains { $0.hasSuffix(".app") || $0 == "node_modules" }
-            && !foreign.contains { target.isSameOrInside($0) }
-    }
-
-    private func pathsD() -> [URL] {
-        let folder = URL(filePath: "/etc/paths.d")
-
-        return ((try? files.contents(of: folder)) ?? []).flatMap { file in
-            ((try? files.data(at: file)).flatMap { String(bytes: $0, encoding: .utf8) } ?? "")
-                .split(whereSeparator: \.isNewline)
-                .map { URL(filePath: $0.trimmingCharacters(in: .whitespaces)) }
-        }
-    }
-
-    private func homebrewRoots() -> [URL] {
-        Homebrew.prefixes.flatMap { prefix in
-            files.exists(prefix.appending(path: ".git"))
-                ? [prefix]
-                : Self.homebrewParts.map { prefix.appending(path: $0) }
-        }
-    }
-
-    private func appNames() -> Set<String> {
-        Set(AppBundles.all(files: files, home: home).flatMap { app in
-            let id = AppBundles.info(of: app, files: files)?["CFBundleIdentifier"] as? String ?? ""
-
-            return [AppBundles.name(of: app), String(id.split(separator: ".").last ?? "")]
-                .map(ToolHome.normalized)
-                .filter { !$0.isEmpty }
-        })
     }
 
     private func tool(_ tool: ToolHome, traces: [ShellTrace], sizes: [URL: Int64]) -> Finding {

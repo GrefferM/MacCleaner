@@ -12,7 +12,7 @@ public struct BrewCask: Sendable {
     public var version: String { versions.last?.lastPathComponent ?? "" }
 
     static func read(_ url: URL, files: any FileReading) -> BrewCask? {
-        let versions = Homebrew.children(url, files)
+        let versions = files.children(of: url)
 
         guard !versions.isEmpty else { return nil }
 

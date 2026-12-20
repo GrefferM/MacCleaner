@@ -14,9 +14,8 @@ struct UvPythons {
     static func all(files: any FileReading, home: URL) -> [Python] {
         var seen: Set<String> = []
 
-        return ((try? files.contents(of: root(home: home))) ?? [])
-            .filter { !$0.lastPathComponent.hasPrefix(".") }
-            .sorted { $0.lastPathComponent > $1.lastPathComponent }
+        return files.children(of: root(home: home))
+            .reversed()
             .map { $0.resolvingSymlinksInPath() }
             .filter { seen.insert($0.path(percentEncoded: false)).inserted }
             .map { Python(url: $0, version: version(of: $0)) }

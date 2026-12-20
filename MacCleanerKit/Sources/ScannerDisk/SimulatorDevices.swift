@@ -1,12 +1,6 @@
 import Core
 import Foundation
 
-struct SimulatorDevice: Sendable {
-    let url: URL
-    let name: String
-    let system: String
-}
-
 enum SimulatorDevices {
     static func read(in root: URL, files: any FileReading) -> [SimulatorDevice] {
         ((try? files.contents(of: root)) ?? []).compactMap { url in

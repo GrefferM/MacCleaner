@@ -17,7 +17,7 @@ struct PipFindings: Sendable {
     }
 
     private func environments() -> [Environment] {
-        let user = children(home.appending(path: "Library/Python")).map {
+        let user = files.children(of: home.appending(path: "Library/Python")).map {
             Environment(
                 sitePackages: $0.appending(path: "lib/python/site-packages"),
                 version: $0.lastPathComponent,
@@ -25,12 +25,12 @@ struct PipFindings: Sendable {
             )
         }
 
-        let framework = children(URL(filePath: "/Library/Frameworks/Python.framework/Versions"))
+        let framework = files.children(of: URL(filePath: "/Library/Frameworks/Python.framework/Versions"))
             .filter { $0.lastPathComponent != "Current" }
             .flatMap { sites(in: $0, version: $0.lastPathComponent, place: .installedPipPlaceFramework) }
 
         let homebrew = Homebrew.prefixes.flatMap { prefix in
-            children(prefix.appending(path: "lib"))
+            files.children(of: prefix.appending(path: "lib"))
                 .filter { $0.lastPathComponent.hasPrefix("python3") }
                 .map {
                     Environment(
@@ -49,13 +49,13 @@ struct PipFindings: Sendable {
     }
 
     private func sites(in root: URL, version: String, place: LocalizedStringResource) -> [Environment] {
-        children(root.appending(path: "lib"))
+        files.children(of: root.appending(path: "lib"))
             .filter { $0.lastPathComponent.hasPrefix("python") }
             .map { Environment(sitePackages: $0.appending(path: "site-packages"), version: version, place: place) }
     }
 
     private func findings(_ environment: Environment) -> [Finding] {
-        let packages = children(environment.sitePackages)
+        let packages = files.children(of: environment.sitePackages)
             .compactMap { PipPackage.read($0, files: files) }
             .filter { !$0.isInstaller }
         let byKey = Dictionary(packages.map { ($0.key, $0) }) { first, _ in first }
@@ -132,11 +132,5 @@ struct PipFindings: Sendable {
         case .orphan: SafetyProposal(.review, because: .installedPipOrphanSafety)
         case .dependency: SafetyProposal(.protected, because: .installedPipDependencySafety(packages: role.users))
         }
-    }
-
-    private func children(_ url: URL) -> [URL] {
-        ((try? files.contents(of: url)) ?? [])
-            .filter { !$0.lastPathComponent.hasPrefix(".") }
-            .sorted { $0.lastPathComponent < $1.lastPathComponent }
     }
 }

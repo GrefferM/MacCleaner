@@ -1,11 +1,6 @@
 import Core
 import Foundation
 
-struct ReportedCache: Sendable {
-    let url: URL
-    let command: AllowedCommand
-}
-
 struct PackageCaches: Sendable {
     let runner: any ProcessRunning
     let home: URL

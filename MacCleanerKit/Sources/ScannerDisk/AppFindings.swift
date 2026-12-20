@@ -2,17 +2,13 @@ import Core
 import Foundation
 
 struct AppFindings: Sendable {
-    private static let staleMonths = 3
-
     let files: any FileReading
     let home: URL
     var now = Date.now
 
     private var group: String { String(localized: .appsGroup) }
 
-    private var staleSince: Date {
-        Calendar.current.date(byAdding: .month, value: -Self.staleMonths, to: now) ?? now
-    }
+    private var staleSince: Date { Staleness.since(now) }
 
     func collect() async throws -> [Finding] {
         let bundles = AppBundles.all(files: files, home: home)

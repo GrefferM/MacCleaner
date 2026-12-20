@@ -16,7 +16,7 @@ struct NpmFindings: Sendable {
     let home: URL
 
     func collect() async throws -> [Finding] {
-        let nvm = children(home.appending(path: ".nvm/versions/node"))
+        let nvm = files.children(of: home.appending(path: ".nvm/versions/node"))
         let packages = (Homebrew.prefixes + nvm).flatMap(packages)
         let sizes = try await files.sizes(of: packages.map(\.url))
 
@@ -27,8 +27,8 @@ struct NpmFindings: Sendable {
         let modules = prefix.appending(path: "lib/node_modules")
         let node = files.created(prefix.appending(path: "bin/node"))
 
-        return children(modules)
-            .flatMap { $0.lastPathComponent.hasPrefix("@") ? children($0) : [$0] }
+        return files.children(of: modules)
+            .flatMap { $0.lastPathComponent.hasPrefix("@") ? files.children(of: $0) : [$0] }
             .filter { !isBundled($0, node: node) }
             .compactMap { package($0, prefix: prefix) }
     }
@@ -76,11 +76,5 @@ struct NpmFindings: Sendable {
             owner: .tool(package.name),
             proposal: SafetyProposal(.review, because: .installedNpmSafety)
         )
-    }
-
-    private func children(_ url: URL) -> [URL] {
-        ((try? files.contents(of: url)) ?? [])
-            .filter { !$0.lastPathComponent.hasPrefix(".") }
-            .sorted { $0.lastPathComponent < $1.lastPathComponent }
     }
 }

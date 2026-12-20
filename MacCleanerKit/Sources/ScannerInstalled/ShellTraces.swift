@@ -1,12 +1,6 @@
 import Core
 import Foundation
 
-struct ShellTrace {
-    let path: URL
-    let file: URL
-    let line: Int
-}
-
 struct ShellTraces {
     private static let names = [".zshrc", ".zprofile", ".zshenv", ".bash_profile", ".bashrc", ".profile"]
     private static let separators = Set(" \t:=\"'();")

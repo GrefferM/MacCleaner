@@ -9,11 +9,11 @@ public struct Homebrew: Sendable {
 
     public init(files: any FileReading, prefixes: [URL] = Self.prefixes) {
         formulas = prefixes.flatMap { prefix in
-            Self.children(prefix.appending(path: "Cellar"), files).compactMap { BrewFormula.read($0, files: files) }
+            files.children(of: prefix.appending(path: "Cellar")).compactMap { BrewFormula.read($0, files: files) }
         }
 
         casks = prefixes.flatMap { prefix in
-            Self.children(prefix.appending(path: "Caskroom"), files).compactMap { BrewCask.read($0, files: files) }
+            files.children(of: prefix.appending(path: "Caskroom")).compactMap { BrewCask.read($0, files: files) }
         }
     }
 
@@ -36,12 +36,6 @@ public struct Homebrew: Sendable {
         }
 
         return seen
-    }
-
-    static func children(_ url: URL, _ files: any FileReading) -> [URL] {
-        ((try? files.contents(of: url)) ?? [])
-            .filter { !$0.lastPathComponent.hasPrefix(".") }
-            .sorted { $0.lastPathComponent < $1.lastPathComponent }
     }
 
     static func receipt(_ url: URL, _ files: any FileReading) -> [String: Any]? {

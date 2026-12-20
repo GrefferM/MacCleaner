@@ -9,7 +9,8 @@ struct ToolHomes {
     let files: any FileReading
     let home: URL
 
-    func all(traces: [ShellTrace], claimed: [URL], apps: Set<String>) -> [ToolHome] {
+    func all(traces: [ShellTrace], claimed: [URL]) -> [ToolHome] {
+        let apps = appNames()
         let candidates = hidden() + shared() + traced(traces)
         var homes: [String: ToolHome] = [:]
         var order: [String] = []
@@ -43,14 +44,24 @@ struct ToolHomes {
         return order.compactMap { homes[$0] }
     }
 
+    private func appNames() -> Set<String> {
+        Set(AppBundles.all(files: files, home: home).flatMap { app in
+            let id = AppBundles.info(of: app, files: files)?["CFBundleIdentifier"] as? String ?? ""
+
+            return [AppBundles.name(of: app), String(id.split(separator: ".").last ?? "")]
+                .map(ToolHome.normalized)
+                .filter { !$0.isEmpty }
+        })
+    }
+
     private func hidden() -> [URL] {
-        children(home, hidden: true).filter {
+        files.children(of: home, includingHidden: true).filter {
             $0.lastPathComponent.hasPrefix(".") && !Self.containers.contains($0.lastPathComponent)
         }
     }
 
     private func shared() -> [URL] {
-        [".local/share", ".config"].flatMap { children(home.appending(path: $0), hidden: false) }
+        [".local/share", ".config"].flatMap { files.children(of: home.appending(path: $0)) }
     }
 
     private func traced(_ traces: [ShellTrace]) -> [URL] {
@@ -67,7 +78,7 @@ struct ToolHomes {
         while !queue.isEmpty, found.count < Self.executableLimit {
             let folder = queue.removeFirst()
 
-            for child in children(folder.url, hidden: false) {
+            for child in files.children(of: folder.url) {
                 if files.isExecutable(child) {
                     found.append((child, folder.depth + 1))
                 } else if folder.depth + 1 < Self.searchDepth {
@@ -77,11 +88,5 @@ struct ToolHomes {
         }
 
         return found
-    }
-
-    private func children(_ url: URL, hidden: Bool) -> [URL] {
-        ((try? files.contents(of: url)) ?? [])
-            .filter { hidden || !$0.lastPathComponent.hasPrefix(".") }
-            .sorted { $0.lastPathComponent < $1.lastPathComponent }
     }
 }

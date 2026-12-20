@@ -14,7 +14,7 @@ public struct BrewFormula: Sendable {
     public var oldVersions: [URL] { Array(versions.dropLast()) }
 
     static func read(_ url: URL, files: any FileReading) -> BrewFormula? {
-        let versions = Homebrew.children(url, files)
+        let versions = files.children(of: url)
             .map { ($0, Homebrew.receipt($0.appending(path: "INSTALL_RECEIPT.json"), files)) }
             .sorted { (Homebrew.date($0.1) ?? .distantPast) < (Homebrew.date($1.1) ?? .distantPast) }
 
