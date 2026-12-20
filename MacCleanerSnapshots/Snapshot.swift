@@ -79,9 +79,9 @@ enum Snapshot {
         return png
     }
 
-    static func record(_ text: String, name: String) throws {
+    static func record(_ text: String, name: String, ext: String = "tsv") throws {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        try Data(text.utf8).write(to: directory.appending(path: "\(name).tsv"))
+        try Data(text.utf8).write(to: directory.appending(path: "\(name).\(ext)"))
     }
 
     private static func write(_ png: Data, name: String) throws {

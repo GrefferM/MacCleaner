@@ -57,8 +57,8 @@ enum Screen: Hashable, CaseIterable {
 
     var hasInspector: Bool {
         switch self {
-        case .overview, .system: false
-        case .disk, .installed, .leftovers, .background, .report: true
+        case .overview, .system, .report: false
+        case .disk, .installed, .leftovers, .background: true
         }
     }
 

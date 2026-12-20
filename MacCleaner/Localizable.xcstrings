@@ -57,6 +57,17 @@
         }
       }
     },
+    "action.ok": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
     "action.report": {
       "extractionState": "manual",
       "localizations": {
@@ -354,6 +365,17 @@
         }
       }
     },
+    "column.amount": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обсяг"
+          }
+        }
+      }
+    },
     "column.app": {
       "extractionState": "manual",
       "localizations": {
@@ -376,6 +398,17 @@
         }
       }
     },
+    "column.finding": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Знахідка"
+          }
+        }
+      }
+    },
     "column.label": {
       "extractionState": "manual",
       "localizations": {
@@ -394,6 +427,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Назва"
+          }
+        }
+      }
+    },
+    "column.origin": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Джерело"
           }
         }
       }
@@ -1100,6 +1144,217 @@
           "stringUnit": {
             "state": "translated",
             "value": "ще %1$(size)@ не оцінено: %2$(sources)@"
+          }
+        }
+      }
+    },
+    "report.export": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Експорт…"
+          }
+        }
+      }
+    },
+    "report.export.date": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Створено: %1$(date)@"
+          }
+        }
+      }
+    },
+    "report.export.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося зберегти звіт"
+          }
+        }
+      }
+    },
+    "report.export.filename": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звіт Mac Cleaner"
+          }
+        }
+      }
+    },
+    "report.export.json": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JSON…"
+          }
+        }
+      }
+    },
+    "report.export.markdown": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markdown…"
+          }
+        }
+      }
+    },
+    "report.export.path": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шлях"
+          }
+        }
+      }
+    },
+    "report.export.reason": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чому такий рівень"
+          }
+        }
+      }
+    },
+    "report.export.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Знахідок: %1$(count)lld, можна звільнити %2$(size)@"
+          }
+        }
+      }
+    },
+    "report.export.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звіт Mac Cleaner"
+          }
+        }
+      }
+    },
+    "report.memory": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(size)@ пам'яті"
+          }
+        }
+      }
+    },
+    "report.metric.found": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "знахідок у %1$(count)lld сканерах"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "знахідок у %1$(count)lld сканерах"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "знахідок у %1$(count)lld сканері"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "знахідок у %1$(count)lld сканерах"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "report.metric.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "за рівнями безпечності"
+          }
+        }
+      }
+    },
+    "report.missing.app": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "видалена програма"
+          }
+        }
+      }
+    },
+    "report.open.scanner": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрити на екрані сканера"
+          }
+        }
+      }
+    },
+    "report.scope.all": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Усі %1$(count)lld"
+          }
+        }
+      }
+    },
+    "report.scope.scanner": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(scanner)@ %2$(count)lld"
           }
         }
       }

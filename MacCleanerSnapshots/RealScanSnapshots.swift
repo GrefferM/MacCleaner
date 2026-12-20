@@ -60,6 +60,34 @@ struct RealScanSnapshots {
     }
 
     @Test(.enabled(if: isOn))
+    func report() async throws {
+        let files = ReadOnlyFS()
+        let runner = ProcessRunner(files: files)
+        let scanners: [any Scanning] = [
+            DiskScanner(files: files, runner: runner),
+            InstalledScanner(files: files, runner: runner),
+            LeftoversScanner(files: files, runner: runner, apps: LaunchServicesLookup()),
+            BackgroundScanner(files: files, runner: runner),
+            SystemScanner(files: files, runner: runner),
+        ]
+
+        var stubs: [StubScanner] = []
+
+        for scanner in scanners {
+            stubs.append(StubScanner(id: scanner.id, findings: try await collect(scanner)))
+        }
+
+        let rows = stubs.flatMap(\.findings).leaves.map(ReportRow.init).sorted { $0.amount > $1.amount }
+        let markdown = try #require(String(bytes: try ReportFormat.markdown.render(rows, at: .now), encoding: .utf8))
+
+        try Snapshot.record(markdown, name: "real-report", ext: "md")
+
+        let shell = ShellFixture.shell(.report, scanners: stubs)
+
+        try await Snapshot.record("real-report", size: Self.size, settle: .seconds(8), content: shell)
+    }
+
+    @Test(.enabled(if: isOn))
     func system() async throws {
         let files = ReadOnlyFS()
         let findings = try await collect(SystemScanner(files: files, runner: ProcessRunner(files: files)))

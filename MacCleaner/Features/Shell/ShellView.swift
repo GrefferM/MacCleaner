@@ -89,7 +89,7 @@ struct ShellView: View {
                     scanTitle: screen.scanTitle,
                     scanChoices: screen.scannerID == nil ? Screen.scanners : [],
                     canScan: store.canScan(screen.scannerIDs),
-                    filter: screen == .disk ? $safetyFilter : nil,
+                    filter: screen == .disk || screen == .report ? $safetyFilter : nil,
                     isScanning: store.isScanning,
                     hasInspector: canShowInspector,
                     isInspectorPresented: $isInspectorPresented,
@@ -139,15 +139,8 @@ struct ShellView: View {
             SystemView(onScan: scan)
                 .padding(Spacing.large)
         case .report:
-            EmptyState(
-                symbol: screen.symbol,
-                title: .stateNotScanned,
-                message: Text(screen.summary),
-                actionTitle: screen.scanTitle,
-                action: scan
-            )
-            .disabled(!store.canScan(screen.scannerIDs))
-            .padding(Spacing.large)
+            ReportView(search: searchText, filter: safetyFilter, onScan: scan, onOpen: open)
+                .padding(Spacing.large)
         }
     }
 

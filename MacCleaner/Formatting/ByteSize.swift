@@ -5,6 +5,10 @@ extension Int64 {
         formatted(.byteCount(style: .file))
     }
 
+    var memorySize: String {
+        formatted(.byteCount(style: .memory))
+    }
+
     var fileSizeNumber: String {
         let formatter = ByteCountFormatter()
 

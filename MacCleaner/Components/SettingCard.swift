@@ -72,7 +72,7 @@ struct SettingCard: View {
         guard let load = finding.load else { return nil }
 
         let cpu = ((load.cpuPercent ?? 0) / 100).formatted(.percent.precision(.fractionLength(1)))
-        let memory = (load.memoryBytes ?? 0).formatted(.byteCount(style: .memory))
+        let memory = (load.memoryBytes ?? 0).memorySize
         let size = finding.size.map { String(localized: .systemModelsLine(size: $0.fileSize)) }
 
         return ([String(localized: .systemLoadLine(cpu: cpu, memory: memory))] + [size].compactMap(\.self))

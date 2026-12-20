@@ -14,11 +14,8 @@ struct OverviewMetrics: View {
                 }
             }
 
-            if !store.isScanning, let unassessed {
-                Text(unassessed)
-                    .font(.callout)
-                    .monospacedDigit()
-                    .foregroundStyle(.textTertiary)
+            if !store.isScanning {
+                UnassessedNote(findings: store.findings(for: .disk))
             }
         }
     }
@@ -63,26 +60,8 @@ struct OverviewMetrics: View {
         String(localized: .overviewCoverageValue(count: store.decomposedCount, total: DiskCategory.allCases.count))
     }
 
-    private var unassessed: String? {
-        let disk = store.findings(for: .disk)
-        let bytes = disk.unassessedBytes
-
-        guard bytes > 0 else { return nil }
-
-        let sources = Dictionary(grouping: disk.filter { $0.unassessedBytes > 0 }, by: source)
-            .mapValues(\.unassessedBytes)
-            .sorted { $0.value > $1.value }
-            .map(\.key)
-
-        return String(localized: .overviewUnassessed(size: bytes.fileSize, sources: sources.joined(separator: ", ")))
-    }
-
     private var progress: String {
         String(localized: .overviewScannersProgress(finished: store.finishedCount, total: store.scanningIDs.count))
-    }
-
-    private func source(of finding: Finding) -> String {
-        String(localized: finding.category?.title ?? .categoryOther)
     }
 
     private func elapsed(since start: Date, at date: Date) -> String {

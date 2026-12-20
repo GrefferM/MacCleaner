@@ -1,4 +1,5 @@
 import Core
+import Foundation
 @testable import MacCleaner
 import Testing
 
@@ -133,6 +134,31 @@ struct ShellSnapshots {
     @Test func report() async throws {
         try await Snapshot.record("shell-report", content: ShellFixture.shell(.report))
     }
+
+    @Test func reportWithFindings() async throws {
+        let shell = ShellFixture.shell(.report, scanners: Self.everything)
+
+        try await Snapshot.record("shell-report-findings", content: shell)
+    }
+
+    @Test func reportExport() throws {
+        let rows = Self.everything.flatMap(\.findings).leaves.map(ReportRow.init)
+        let date = Date(timeIntervalSince1970: 1_797_760_000)
+
+        for format in ReportFormat.allCases {
+            let text = try #require(String(bytes: try format.render(rows, at: date), encoding: .utf8))
+
+            try Snapshot.record(text, name: "report-export", ext: format == .json ? "json" : "md")
+        }
+    }
+
+    private static let everything = [
+        StubScanner(id: .disk, findings: SampleFindings.docker + SampleFindings.developer),
+        StubScanner(id: .installed, findings: SampleFindings.installed),
+        StubScanner(id: .leftovers, findings: SampleFindings.leftovers),
+        StubScanner(id: .background, findings: SampleFindings.background),
+        StubScanner(id: .system, findings: SampleFindings.system),
+    ]
 
     @Test func minimumWindow() async throws {
         try await Snapshot.record("shell-disk", size: Snapshot.minimumSize, content: ShellFixture.shell(.disk))
