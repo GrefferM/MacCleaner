@@ -7,6 +7,7 @@ final class ScanStore {
     private(set) var states: [ScannerID: ScannerState] = [:]
     private(set) var findings: [Finding] = []
     private(set) var unreadable: [ScannerID: [UnreadablePath]] = [:]
+    private(set) var coverage: [DiskCategory: CoverageState] = [:]
     private(set) var lastScan: Date?
     private(set) var lastScanDuration: Duration?
     private(set) var scanStart: Date?
@@ -32,6 +33,8 @@ final class ScanStore {
     }
 
     var hasScanned: Bool { lastScan != nil || isScanning }
+
+    var decomposedCount: Int { coverage.values.count { $0 == .checked } }
 
     var finishedCount: Int {
         scanningIDs.count { state(for: $0).isDone }
@@ -63,6 +66,11 @@ final class ScanStore {
         guard !selected.isEmpty, !isScanning else { return }
 
         findings.removeAll { ids.contains($0.scanner) }
+
+        if ids.contains(.disk) {
+            coverage = [:]
+        }
+
         scanningIDs = selected.map(\.id)
         scanStart = .now
         isScanning = true
@@ -118,6 +126,8 @@ final class ScanStore {
             findings.append(finding)
         case let .unreadable(path):
             unreadable[id, default: []].append(path)
+        case let .coverage(item):
+            coverage[item.category] = item.state
         }
     }
 }

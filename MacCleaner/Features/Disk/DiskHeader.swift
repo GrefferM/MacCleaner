@@ -5,6 +5,7 @@ struct DiskHeader: View {
     let findings: [Finding]
     let volume: VolumeUsage?
     var filtered: [FindingGroup]?
+    var decomposed: Int?
 
     private static let barGap: CGFloat = 14
 
@@ -42,7 +43,7 @@ struct DiskHeader: View {
             }
 
             if let volume {
-                DiskBar(segments: DiskBar.segments(for: findings), volume: volume, isThin: true)
+                DiskBar(segments: DiskBar.segments(for: findings), volume: volume, decomposed: decomposed, isThin: true)
             }
         }
     }

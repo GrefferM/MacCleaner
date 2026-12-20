@@ -11,6 +11,7 @@ struct DiskBar: View {
 
     let segments: [Segment]
     let volume: VolumeUsage
+    var decomposed: Int?
     var isThin = false
 
     private static let barHeight: CGFloat = 14
@@ -18,9 +19,19 @@ struct DiskBar: View {
     private static let gap: CGFloat = 2
     private static let headGap: CGFloat = 14
     private static let legendGap: CGFloat = 16
+    private static let legendLineGap: CGFloat = 6
     private static let swatchSize: CGFloat = 8
     private static let swatchRadius: CGFloat = 2
     private static let swatchGap: CGFloat = 5
+    private static let categoryCount = DiskCategory.allCases.count
+
+    private var isPartial: Bool { (decomposed ?? Self.categoryCount) < Self.categoryCount }
+
+    private var unsorted: Int64 {
+        guard isPartial else { return 0 }
+
+        return max(0, volume.total - volume.available - segments.reduce(0) { $0 + $1.bytes })
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Self.headGap) {
@@ -29,7 +40,11 @@ struct DiskBar: View {
                     ForEach(segments) { segment in
                         Rectangle()
                             .fill(segment.category.color)
-                            .frame(width: width(of: segment, in: proxy.size.width))
+                            .frame(width: width(of: segment.bytes, in: proxy.size.width))
+                    }
+
+                    if unsorted > 0 {
+                        Hatching().frame(width: width(of: unsorted, in: proxy.size.width))
                     }
                 }
             }
@@ -39,26 +54,37 @@ struct DiskBar: View {
             .accessibilityHidden(true)
 
             if !isThin {
-                HStack(spacing: Self.legendGap) {
-                    ForEach(segments) { segment in
-                        HStack(spacing: Self.swatchGap) {
-                            RoundedRectangle(cornerRadius: Self.swatchRadius)
-                                .fill(segment.category.color)
-                                .frame(width: Self.swatchSize, height: Self.swatchSize)
-
-                            Text(legend(for: segment))
-                        }
-                    }
-
-                    Text(.diskBarFree(free: volume.available.fileSize, total: volume.total.fileSize))
-                }
-                .font(.detail)
-                .monospacedDigit()
-                .foregroundStyle(.textSecondary)
-                .lineLimit(1)
+                legend
             }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private var legend: some View {
+        FlowLayout(spacing: Self.legendGap, lineSpacing: Self.legendLineGap) {
+            ForEach(segments) { segment in
+                item(Text(legend(for: segment))) {
+                    RoundedRectangle(cornerRadius: Self.swatchRadius).fill(segment.category.color)
+                }
+            }
+
+            if unsorted > 0 {
+                item(Text(.diskBarUnsorted(size: unsorted.fileSize))) {
+                    Hatching().clipShape(.rect(cornerRadius: Self.swatchRadius))
+                }
+            }
+
+            Text(.diskBarFree(free: volume.available.fileSize, total: volume.total.fileSize))
+
+            if isPartial, let decomposed {
+                Text(.diskBarDecomposed(count: decomposed, total: Self.categoryCount))
+                    .foregroundStyle(.textTertiary)
+            }
+        }
+        .font(.detail)
+        .monospacedDigit()
+        .foregroundStyle(.textSecondary)
+        .lineLimit(1)
     }
 
     static func segments(for findings: [Finding]) -> [Segment] {
@@ -69,26 +95,34 @@ struct DiskBar: View {
         }
     }
 
+    private func item(_ label: Text, @ViewBuilder swatch: () -> some View) -> some View {
+        HStack(spacing: Self.swatchGap) {
+            swatch().frame(width: Self.swatchSize, height: Self.swatchSize)
+
+            label
+        }
+    }
+
     private func legend(for segment: Segment) -> LocalizedStringResource {
         .categorySize(category: String(localized: segment.category.title), size: segment.bytes.fileSize)
     }
 
-    private func width(of segment: Segment, in available: CGFloat) -> CGFloat {
+    private func width(of bytes: Int64, in available: CGFloat) -> CGFloat {
         guard volume.total > 0 else { return 0 }
 
-        return max(0, available * CGFloat(segment.bytes) / CGFloat(volume.total) - Self.gap)
+        return max(0, available * CGFloat(bytes) / CGFloat(volume.total) - Self.gap)
     }
 }
 
 #Preview("Light") {
-    DiskBar(segments: DiskBarPreview.segments, volume: DiskBarPreview.volume)
+    DiskBar(segments: DiskBarPreview.segments, volume: DiskBarPreview.volume, decomposed: 2)
         .padding(Spacing.large)
         .frame(width: 900)
         .preferredColorScheme(.light)
 }
 
 #Preview("Dark") {
-    DiskBar(segments: DiskBarPreview.segments, volume: DiskBarPreview.volume)
+    DiskBar(segments: DiskBarPreview.segments, volume: DiskBarPreview.volume, decomposed: 2)
         .padding(Spacing.large)
         .frame(width: 900)
         .preferredColorScheme(.dark)

@@ -30,7 +30,7 @@ struct ShellSnapshots {
     }
 
     @Test func overviewScanned() async throws {
-        let scanner = StubScanner(id: .disk, findings: SampleFindings.docker)
+        let scanner = StubScanner(id: .disk, findings: SampleFindings.docker, coverage: [Coverage(.docker, .checked)])
 
         try await Snapshot.record(
             "shell-overview-scanned",
@@ -39,7 +39,16 @@ struct ShellSnapshots {
     }
 
     @Test func overviewDockerStopped() async throws {
-        let scanner = StubScanner(id: .disk, findings: SampleFindings.dockerStopped)
+        let scanner = StubScanner(
+            id: .disk,
+            findings: SampleFindings.dockerStopped,
+            coverage: [
+                Coverage(.docker, .skipped("Docker не відповідає, можливо, Docker Desktop не запущено")),
+                Coverage(.caches, .checked),
+                Coverage(.ide, .checked),
+                Coverage(.node, .failed("~/Projects недоступна")),
+            ]
+        )
 
         try await Snapshot.record(
             "shell-overview-docker-stopped",

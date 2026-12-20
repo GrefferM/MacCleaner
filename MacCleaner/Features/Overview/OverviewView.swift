@@ -30,6 +30,17 @@ struct OverviewView: View {
 
     private var diskSegments: [DiskBar.Segment] { DiskBar.segments(for: store.findings(for: .disk)) }
 
+    private var coverage: [CoverageItem]? {
+        let state = store.state(for: .disk)
+
+        guard state.isDone else { return nil }
+
+        let failure: String? = if case let .failed(reason) = state { reason } else { nil }
+        let items = CoverageItem.items(states: store.coverage, findings: store.findings(for: .disk), failure: failure)
+
+        return items.allSatisfy { $0.status == .done } ? nil : items
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.large) {
@@ -46,7 +57,7 @@ struct OverviewView: View {
                         OverviewMetrics()
 
                         if let volume = store.volume {
-                            DiskBar(segments: diskSegments, volume: volume)
+                            DiskBar(segments: diskSegments, volume: volume, decomposed: store.decomposedCount)
                         }
                     }
                 } else {
@@ -72,6 +83,10 @@ struct OverviewView: View {
                         onOpen: onOpen,
                         onFocus: onFocus
                     )
+                }
+
+                if let coverage {
+                    ScanCoverage(items: coverage)
                 }
             }
             .padding(Spacing.large)

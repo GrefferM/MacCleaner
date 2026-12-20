@@ -1,6 +1,8 @@
 import Core
 import Foundation
 @testable import MacCleaner
+import ScannerBackground
+import ScannerDisk
 import ScannerInstalled
 import ScannerLeftovers
 import ScannerSystem
@@ -42,6 +44,22 @@ struct RealScanSnapshots {
     }
 
     @Test(.enabled(if: isOn))
+    func overview() async throws {
+        let files = ReadOnlyFS()
+        let events = try await events(DiskScanner(files: files, runner: ProcessRunner(files: files)))
+        let findings = events.compactMap { if case let .finding(finding) = $0 { finding } else { nil } }
+        let coverage = events.compactMap { if case let .coverage(item) = $0 { item } else { nil } }
+
+        try write(findings, name: "real-disk")
+
+        let agents = try await collect(BackgroundScanner(files: files, runner: ProcessRunner(files: files)))
+        let disk = StubScanner(id: .disk, findings: findings, coverage: coverage)
+        let shell = ShellFixture.shell(.overview, scanners: [disk, StubScanner(id: .background, findings: agents)])
+
+        try await Snapshot.record("real-overview", size: Self.size, settle: .seconds(8), content: shell)
+    }
+
+    @Test(.enabled(if: isOn))
     func system() async throws {
         let files = ReadOnlyFS()
         let findings = try await collect(SystemScanner(files: files, runner: ProcessRunner(files: files)))
@@ -54,15 +72,17 @@ struct RealScanSnapshots {
     }
 
     private func collect(_ scanner: some Scanning) async throws -> [Finding] {
-        var findings: [Finding] = []
+        try await events(scanner).compactMap { if case let .finding(finding) = $0 { finding } else { nil } }
+    }
+
+    private func events(_ scanner: some Scanning) async throws -> [ScanEvent] {
+        var events: [ScanEvent] = []
 
         for try await event in scanner.scan() {
-            if case let .finding(finding) = event {
-                findings.append(finding)
-            }
+            events.append(event)
         }
 
-        return findings
+        return events
     }
 
     private func write(_ findings: [Finding], name: String) throws {

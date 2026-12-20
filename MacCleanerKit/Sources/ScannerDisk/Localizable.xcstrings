@@ -595,6 +595,17 @@
         }
       }
     },
+    "docker.not.responding": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker не відповідає, можливо, Docker Desktop не запущено"
+          }
+        }
+      }
+    },
     "docker.usage.subtitle": {
       "extractionState": "manual",
       "localizations": {

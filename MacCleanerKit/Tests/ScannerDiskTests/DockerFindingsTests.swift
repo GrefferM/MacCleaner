@@ -10,10 +10,17 @@ struct DockerFindingsTests {
         home.appending(path: "Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw")
     }
 
-    private func findings(_ result: Result<Data, CommandError>, sizes: [URL: Int64] = [:]) async throws -> [Finding] {
+    private func section(
+        _ result: Result<Data, CommandError>,
+        sizes: [URL: Int64] = [:]
+    ) async throws -> SectionResult {
         let docker = DockerFindings(files: StubFiles(sizes: sizes), runner: StubRunner(result: result), home: home)
 
         return try await docker.collect()
+    }
+
+    private func findings(_ result: Result<Data, CommandError>, sizes: [URL: Int64] = [:]) async throws -> [Finding] {
+        try await section(result, sizes: sizes).findings
     }
 
     private func usage() throws -> Result<Data, CommandError> {
@@ -72,6 +79,16 @@ struct DockerFindingsTests {
         #expect(result.first?.reclaimable == nil)
         #expect(result.first?.children == nil)
         #expect(result.first?.safety == .risky)
+    }
+
+    @Test func skippedReasonTellsWhyThereIsNoBreakdown() async throws {
+        let stopped = CommandError.failed(status: 1, message: "Cannot connect to the Docker daemon")
+
+        #expect(try await section(try usage()).skipped == nil)
+        #expect(try await section(.failure(.notInstalled)).skipped == "Команду docker не знайдено")
+        let reason = try await section(.failure(stopped)).skipped
+
+        #expect(reason == "Docker не відповідає, можливо, Docker Desktop не запущено")
     }
 
     @Test func failedCommandWithoutDiskImageGivesNothing() async throws {

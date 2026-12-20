@@ -475,6 +475,94 @@
         }
       }
     },
+    "coverage.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "не вдалося: %1$(reason)@"
+          }
+        }
+      }
+    },
+    "coverage.nothing": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "нічого не знайдено"
+          }
+        }
+      }
+    },
+    "coverage.reclaimable": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(size)@ можна звільнити"
+          }
+        }
+      }
+    },
+    "coverage.size": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "займає %1$(size)@"
+          }
+        }
+      }
+    },
+    "coverage.skipped": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "пропущено: %1$(reason)@"
+          }
+        }
+      }
+    },
+    "coverage.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Що перевірено"
+          }
+        }
+      }
+    },
+    "coverage.todo": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ще не рахується"
+          }
+        }
+      }
+    },
+    "disk.bar.decomposed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "розкладено %1$(count)lld з %2$(total)lld категорій"
+          }
+        }
+      }
+    },
     "disk.bar.free": {
       "extractionState": "manual",
       "localizations": {
@@ -482,6 +570,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Вільно %1$(free)@ з %2$(total)@"
+          }
+        }
+      }
+    },
+    "disk.bar.unsorted": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не розкладено %1$(size)@"
           }
         }
       }
@@ -873,6 +972,39 @@
         }
       }
     },
+    "overview.agents.missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "агентів і демонів, %1$(missing)lld без власника"
+          }
+        }
+      }
+    },
+    "overview.coverage.caption": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "категорій диска перевірено"
+          }
+        }
+      }
+    },
+    "overview.coverage.value": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(count)lld з %2$(total)lld"
+          }
+        }
+      }
+    },
     "overview.elapsed": {
       "extractionState": "manual",
       "localizations": {
@@ -957,6 +1089,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Знахідки за категоріями"
+          }
+        }
+      }
+    },
+    "overview.unassessed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ще %1$(size)@ не оцінено: %2$(sources)@"
           }
         }
       }

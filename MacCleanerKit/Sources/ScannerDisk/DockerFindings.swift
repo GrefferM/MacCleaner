@@ -13,7 +13,7 @@ struct DockerFindings: Sendable {
         home.appending(path: "Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw")
     }
 
-    func collect() async throws -> [Finding] {
+    func collect() async throws -> SectionResult {
         let contents: [Finding]
         let reason: String?
 
@@ -27,12 +27,17 @@ struct DockerFindings: Sendable {
         } catch CommandError.notInstalled {
             contents = []
             reason = String(localized: .dockerCliMissing)
+        } catch is CommandError {
+            contents = []
+            reason = String(localized: .dockerNotResponding)
         } catch {
             contents = []
             reason = error.localizedDescription
         }
 
-        return try diskImageFinding(contents: contents, unavailableBecause: reason).map { [$0] } ?? []
+        let image = try diskImageFinding(contents: contents, unavailableBecause: reason)
+
+        return SectionResult(image.map { [$0] } ?? [], skipped: reason)
     }
 
     private func finding(_ usage: DockerUsage) -> Finding {

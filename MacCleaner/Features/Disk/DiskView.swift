@@ -59,7 +59,12 @@ struct DiskView: View {
             let visible = visible(groups)
 
             VStack(alignment: .leading, spacing: Spacing.large) {
-                DiskHeader(findings: findings, volume: store.volume, filtered: filtered)
+                DiskHeader(
+                    findings: findings,
+                    volume: store.volume,
+                    filtered: filtered,
+                    decomposed: store.decomposedCount
+                )
 
                 HStack {
                     Picker(String(localized: .columnCategory), selection: $grouping) {

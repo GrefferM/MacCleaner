@@ -20,6 +20,17 @@ public struct DiskScanner: Scanning {
             case .other: String(localized: .otherGroup)
             }
         }
+
+        var categories: [DiskCategory] {
+            switch self {
+            case .docker: [.docker]
+            case .xcode: [.xcode]
+            case .caches: [.caches, .ide]
+            case .node: [.node]
+            case .apps: [.apps]
+            case .other: [.other]
+            }
+        }
     }
 
     public let id = ScannerID.disk
@@ -66,14 +77,14 @@ public struct DiskScanner: Scanning {
 
         continuation.yield(.progress(path: Self.label(running), fraction: nil))
 
-        try await withThrowingTaskGroup(of: (Section, [Finding]).self) { group in
+        try await withThrowingTaskGroup(of: (Section, Result<SectionResult, any Error>).self) { group in
             for section in Section.allCases {
-                group.addTask { (section, try await collect(section)) }
+                group.addTask { (section, try await attempt(section)) }
             }
 
-            for try await (section, findings) in group {
-                for finding in findings {
-                    continuation.yield(.finding(finding))
+            for try await (section, result) in group {
+                for event in Self.events(section, result) {
+                    continuation.yield(event)
                 }
 
                 running.removeAll { $0 == section }
@@ -85,19 +96,29 @@ public struct DiskScanner: Scanning {
         }
     }
 
+    private func attempt(_ section: Section) async throws -> Result<SectionResult, any Error> {
+        do {
+            return .success(try await collect(section))
+        } catch let error as CancellationError {
+            throw error
+        } catch {
+            return .failure(error)
+        }
+    }
+
     @concurrent
-    private func collect(_ section: Section) async throws -> [Finding] {
+    private func collect(_ section: Section) async throws -> SectionResult {
         switch section {
         case .docker:
             return try await docker.collect()
         case .xcode:
-            return try await xcode.collect()
+            return SectionResult(try await xcode.collect())
         case .node:
-            return try await node.collect()
+            return SectionResult(try await node.collect())
         case .apps:
-            return try await apps.collect()
+            return SectionResult(try await apps.collect())
         case .other:
-            return try await other.collect()
+            return SectionResult(try await other.collect())
         case .caches:
             async let reported = packages.collect()
 
@@ -107,7 +128,18 @@ public struct DiskScanner: Scanning {
             caches.claimed = editors.flatMap { ($0.children ?? []).flatMap(\.paths) }
             caches.reported = await reported
 
-            return editors + (try await caches.collect())
+            return SectionResult(editors + (try await caches.collect()))
+        }
+    }
+
+    private static func events(_ section: Section, _ result: Result<SectionResult, any Error>) -> [ScanEvent] {
+        switch result {
+        case let .success(outcome):
+            let state = outcome.skipped.map(CoverageState.skipped) ?? .checked
+
+            return outcome.findings.map(ScanEvent.finding) + section.categories.map { .coverage(Coverage($0, state)) }
+        case let .failure(error):
+            return section.categories.map { .coverage(Coverage($0, .failed(error.localizedDescription))) }
         }
     }
 
