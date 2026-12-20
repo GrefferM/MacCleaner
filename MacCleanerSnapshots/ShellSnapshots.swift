@@ -81,6 +81,14 @@ struct ShellSnapshots {
         try await Snapshot.record("shell-background-findings", content: shell)
     }
 
+    @Test func installedWithFindings() async throws {
+        let scanner = StubScanner(id: .installed, findings: SampleFindings.installed)
+
+        let shell = ShellFixture.shell(.installed, scanners: [scanner])
+
+        try await Snapshot.record("shell-installed-findings", content: shell)
+    }
+
     @Test func installed() async throws {
         try await Snapshot.record("shell-installed", content: ShellFixture.shell(.installed))
     }

@@ -1,0 +1,10 @@
+framedec	1.5.4	false
+colorlib	2.3.0	false
+wavecodec	1.8.1	false
+hashbox	1.2.0	false
+keyring	2.5.24_1	false
+mediakit	9.0.1_1	true
+notesync	1.4.2	true
+pagekit	26.11.0	true
+swiftlint	0.65.1	true
+treeview	2.1.0	true

@@ -1,0 +1,31 @@
+{
+  "homebrew_version": "6.0.0",
+  "installed_on_request": true,
+  "time": 1788000000,
+  "runtime_dependencies": [
+    {
+      "full_name": "framedec",
+      "version": "1.5.4",
+      "revision": 0,
+      "bottle_rebuild": 0,
+      "pkg_version": "1.5.4",
+      "declared_directly": true
+    },
+    {
+      "full_name": "colorlib",
+      "version": "2.3.0",
+      "revision": 0,
+      "bottle_rebuild": 0,
+      "pkg_version": "2.3.0",
+      "declared_directly": true
+    },
+    {
+      "full_name": "wavecodec",
+      "version": "1.8.1",
+      "revision": 0,
+      "bottle_rebuild": 0,
+      "pkg_version": "1.8.1",
+      "declared_directly": true
+    }
+  ]
+}

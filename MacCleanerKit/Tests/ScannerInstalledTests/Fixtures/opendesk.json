@@ -1,0 +1,33 @@
+{
+  "homebrew_version": "6.0.0",
+  "installed_on_request": true,
+  "time": 1794000000,
+  "runtime_dependencies": {},
+  "source": {
+    "tap": "homebrew/cask",
+    "version": "26.8.2"
+  },
+  "arch": "arm64",
+  "uninstall_artifacts": [
+    {
+      "app": [
+        "OpenDesk.app"
+      ]
+    },
+    {
+      "binary": [
+        "/Applications/OpenDesk.app/Contents/MacOS/desktool"
+      ]
+    },
+    {
+      "zap": [
+        {
+          "trash": [
+            "~/Library/Application Support/OpenDesk",
+            "~/Library/Preferences/org.opendesk.script.plist"
+          ]
+        }
+      ]
+    }
+  ]
+}

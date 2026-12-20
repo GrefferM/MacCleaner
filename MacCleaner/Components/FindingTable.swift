@@ -5,6 +5,7 @@ struct FindingTable: View {
     enum Columns {
         case disk
         case background
+        case installed
     }
 
     let groups: [FindingGroup]
@@ -68,6 +69,7 @@ struct FindingTable: View {
         switch columns {
         case .disk: diskTable
         case .background: backgroundTable
+        case .installed: installedTable
         }
     }
 
@@ -87,6 +89,41 @@ struct FindingTable: View {
 
             TableColumn(String(localized: .columnState)) { row in
                 StateText(finding: row.finding)
+                    .rowToggle(row, action: toggle)
+            }
+            .width(84)
+
+            TableColumn(String(localized: .columnSafety)) { row in
+                SafetyCell(row: row)
+                    .rowToggle(row, action: toggle)
+            }
+            .width(104)
+        }
+        .alternatingRowBackgrounds(.disabled)
+    }
+
+    private var installedTable: some View {
+        Table(rows, selection: $selection) {
+            TableColumn(String(localized: .columnName)) { row in
+                FindingName(row: row)
+                    .rowToggle(row, action: toggle)
+            }
+            .width(min: 160, ideal: 240)
+
+            TableColumn(String(localized: .columnSource)) { row in
+                Group {
+                    if let source = row.finding?.source {
+                        SourceChip(source: source)
+                    } else {
+                        Color.clear
+                    }
+                }
+                .rowToggle(row, action: toggle)
+            }
+            .width(118)
+
+            TableColumn(String(localized: .columnSize)) { row in
+                SizeText(bytes: row.size, isBlank: row.isSizeBlank)
                     .rowToggle(row, action: toggle)
             }
             .width(84)

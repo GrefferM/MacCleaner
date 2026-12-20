@@ -442,6 +442,17 @@
         }
       }
     },
+    "column.source": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Як потрапило"
+          }
+        }
+      }
+    },
     "column.state": {
       "extractionState": "manual",
       "localizations": {
@@ -660,6 +671,127 @@
           "stringUnit": {
             "state": "translated",
             "value": "Що це"
+          }
+        }
+      }
+    },
+    "installed.metric.outside": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "поза менеджерами"
+          }
+        }
+      }
+    },
+    "installed.metric.total": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "програм і пакетів"
+          }
+        }
+      }
+    },
+    "installed.metric.unused": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "не запускались 3+ міс."
+          }
+        }
+      }
+    },
+    "installed.nothing.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не знайдено нічого встановленого через менеджери пакетів чи повз них."
+          }
+        }
+      }
+    },
+    "installed.segment.apps": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програми"
+          }
+        }
+      }
+    },
+    "installed.segment.count": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(title)@  %2$(count)lld"
+          }
+        }
+      }
+    },
+    "installed.segment.go": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go"
+          }
+        }
+      }
+    },
+    "installed.segment.homebrew": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homebrew"
+          }
+        }
+      }
+    },
+    "installed.segment.npm": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "npm"
+          }
+        }
+      }
+    },
+    "installed.segment.outside": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поза менеджерами"
+          }
+        }
+      }
+    },
+    "installed.segment.pip": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pip"
           }
         }
       }
@@ -1155,6 +1287,127 @@
           "stringUnit": {
             "state": "translated",
             "value": "Підсумок"
+          }
+        }
+      }
+    },
+    "source.app.bundle": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "програма"
+          }
+        }
+      }
+    },
+    "source.curl.script": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "curl-скрипт"
+          }
+        }
+      }
+    },
+    "source.git.clone": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "git clone"
+          }
+        }
+      }
+    },
+    "source.go.install": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "go install"
+          }
+        }
+      }
+    },
+    "source.homebrew": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homebrew"
+          }
+        }
+      }
+    },
+    "source.manual.copy": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "скопійовано"
+          }
+        }
+      }
+    },
+    "source.npm": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "npm"
+          }
+        }
+      }
+    },
+    "source.pip": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pip"
+          }
+        }
+      }
+    },
+    "source.pkg.installer": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "інсталятор .pkg"
+          }
+        }
+      }
+    },
+    "source.system": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS"
+          }
+        }
+      }
+    },
+    "source.unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "невідомо"
           }
         }
       }

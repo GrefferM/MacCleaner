@@ -72,6 +72,31 @@ enum SampleFindings {
         proposal: SafetyProposal(.review, because: "Усередині дані застосунків.")
     )
 
+    static let installed = [
+        PackageSample(
+            title: "x86_64-demo-gcc",
+            group: "Формули, встановлені тобою",
+            version: "16.2.0",
+            size: 412_000_000
+        ),
+        PackageSample(title: "mediakit", group: "Формули, встановлені тобою", version: "9.0.1_1", size: 58_300_000),
+        PackageSample(
+            title: "pagekit",
+            group: "Формули, встановлені тобою",
+            version: "26.11.0",
+            size: 31_200_000,
+            flags: [.unused]
+        ),
+        PackageSample(
+            title: "OpenDesk",
+            group: "Програми й утиліти з cask",
+            version: "26.8.2",
+            size: 1_020_000_000
+        ),
+        PackageSample(title: "keyring", group: "Залежності", version: "2.5.24_1", size: 14_800_000, safety: .safe),
+        PackageSample(title: "framedec", group: "Залежності", version: "1.5.4", size: 2_100_000, safety: .protected),
+    ].map(\.finding)
+
     static let background = [
         AgentSample(
             title: "DockerHelper",
@@ -286,6 +311,32 @@ private struct AgentSample {
             load: load,
             signer: signer,
             state: state,
+            proposal: SafetyProposal(safety, because: title)
+        )
+    }
+}
+
+struct PackageSample {
+    let title: String
+    let group: String
+    let version: String
+    let size: Int64
+    var safety = Safety.review
+    var flags: Set<Flag> = []
+
+    var finding: Finding {
+        Finding(
+            id: "installed.\(title)",
+            scanner: .installed,
+            group: group,
+            title: title,
+            summary: title,
+            subtitle: version,
+            size: size,
+            reclaimable: safety == .safe || !flags.isEmpty ? size : nil,
+            source: .homebrew,
+            flags: flags,
+            owner: .tool(title),
             proposal: SafetyProposal(safety, because: title)
         )
     }

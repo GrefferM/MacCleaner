@@ -1,0 +1,336 @@
+{
+  "sourceLanguage": "uk",
+  "strings": {
+    "installed.brew.cask.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Встановлено через Homebrew cask. Видаляй через Homebrew, щоб зникли й посилання на програму."
+          }
+        }
+      }
+    },
+    "installed.brew.dependency.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Потрібна для %1$(formulas)@. Окремо її не чіпай."
+          }
+        }
+      }
+    },
+    "installed.brew.group.casks": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програми й утиліти з cask"
+          }
+        }
+      }
+    },
+    "installed.brew.group.dependencies": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Залежності"
+          }
+        }
+      }
+    },
+    "installed.brew.group.requested": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Формули, встановлені тобою"
+          }
+        }
+      }
+    },
+    "installed.brew.orphan.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жодна встановлена формула її не потребує. Саме такі залежності прибирає brew autoremove."
+          }
+        }
+      }
+    },
+    "installed.brew.requested.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ти встановив її сам. Якщо вже не користуєшся, видаляй через Homebrew: він прибере й непотрібні залежності."
+          }
+        }
+      }
+    },
+    "installed.brew.summary.cask": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Встановлено через Homebrew cask «%1$(token)@»."
+          }
+        }
+      }
+    },
+    "installed.brew.summary.dependency": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Залежність Homebrew: її потребують інші формули."
+          }
+        }
+      }
+    },
+    "installed.brew.summary.orphan": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Залежність Homebrew, яка вже не потрібна жодній формулі."
+          }
+        }
+      }
+    },
+    "installed.brew.summary.requested": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Формула Homebrew, яку ти встановив сам."
+          }
+        }
+      }
+    },
+    "installed.fact.how": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Як потрапило"
+          }
+        }
+      }
+    },
+    "installed.fact.installed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Встановлено"
+          }
+        }
+      }
+    },
+    "installed.fact.last.opened": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Востаннє запускалась"
+          }
+        }
+      }
+    },
+    "installed.fact.last.used": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Востаннє відкривалась"
+          }
+        }
+      }
+    },
+    "installed.fact.program": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програма"
+          }
+        }
+      }
+    },
+    "installed.fact.reclaimable": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Можна звільнити"
+          }
+        }
+      }
+    },
+    "installed.fact.required.by": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Потрібна для"
+          }
+        }
+      }
+    },
+    "installed.fact.size": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Займає"
+          }
+        }
+      }
+    },
+    "installed.fact.source": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Джерело"
+          }
+        }
+      }
+    },
+    "installed.fact.version": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Версія"
+          }
+        }
+      }
+    },
+    "installed.facts.amount": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скільки"
+          }
+        }
+      }
+    },
+    "installed.facts.origin": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звідки"
+          }
+        }
+      }
+    },
+    "installed.facts.usage": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використання"
+          }
+        }
+      }
+    },
+    "installed.how.dependency": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "як залежність"
+          }
+        }
+      }
+    },
+    "installed.how.requested": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ти встановив сам"
+          }
+        }
+      }
+    },
+    "installed.nobody": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "жодної формули"
+          }
+        }
+      }
+    },
+    "installed.source.homebrew": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homebrew"
+          }
+        }
+      }
+    },
+    "installed.subtitle.old.versions": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(version)@, старих версій: %2$(count)lld"
+          }
+        }
+      }
+    },
+    "installed.unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "невідомо"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.1"
+}

@@ -129,7 +129,10 @@ struct ShellView: View {
         case .background:
             BackgroundView(selection: $selectedFinding, onScan: scan)
                 .padding(Spacing.large)
-        case .installed, .leftovers, .system, .report:
+        case .installed:
+            InstalledView(selection: $selectedFinding, onScan: scan)
+                .padding(Spacing.large)
+        case .leftovers, .system, .report:
             EmptyState(
                 symbol: screen.symbol,
                 title: .stateNotScanned,

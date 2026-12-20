@@ -132,6 +132,10 @@ public struct ReadOnlyFS: FileReading {
         return MDItemCopyAttribute(item, kMDItemLastUsedDate) as? Date
     }
 
+    public func lastOpened(_ url: URL) -> Date? {
+        try? url.resourceValues(forKeys: [.contentAccessDateKey]).contentAccessDate
+    }
+
     public func allocatedSize(of url: URL) throws -> SizeMeasurement {
         let root = try url.resourceValues(forKeys: Self.sizeKeys)
 
