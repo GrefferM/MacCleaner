@@ -7,6 +7,7 @@ struct ReportTable: View {
     let onOpen: (Finding) -> Void
 
     @State private var selection: ReportRow.ID?
+    @Environment(\.searchQuery) private var query
 
     private static let subtitleGap: CGFloat = 2
 
@@ -51,6 +52,11 @@ struct ReportTable: View {
             .width(104)
         }
         .alternatingRowBackgrounds(.disabled)
+        .overlay {
+            if !query.isEmpty, rows.isEmpty {
+                ContentUnavailableView.search(text: query)
+            }
+        }
         .contextMenu(forSelectionType: ReportRow.ID.self) { ids in
             if let row = row(ids) {
                 Button(String(localized: .reportOpenScanner)) { onOpen(row.finding) }

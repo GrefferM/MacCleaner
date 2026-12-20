@@ -36,11 +36,7 @@ nonisolated struct ReportRow: Identifiable, Sendable {
     }
 
     @MainActor func matches(_ query: String) -> Bool {
-        guard !query.isEmpty else { return true }
-
-        let fields = [title, origin, finding.subtitle ?? "", finding.group] + finding.paths.map(\.displayPath)
-
-        return fields.contains { $0.localizedStandardContains(query) }
+        finding.matches(query) || origin.localizedStandardContains(query)
     }
 
     @MainActor private static func origin(of finding: Finding) -> String {

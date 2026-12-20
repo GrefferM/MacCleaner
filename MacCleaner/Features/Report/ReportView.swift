@@ -3,7 +3,7 @@ import SwiftUI
 
 struct ReportView: View {
     @Environment(ScanStore.self) private var store
-    let search: String
+    @Environment(\.searchQuery) private var search
     let filter: Safety?
     let onScan: () -> Void
     let onOpen: (Finding) -> Void

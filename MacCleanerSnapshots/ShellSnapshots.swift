@@ -83,6 +83,20 @@ struct ShellSnapshots {
         try await Snapshot.record("shell-disk-filtered", content: shell)
     }
 
+    @Test func diskSearched() async throws {
+        let scanner = StubScanner(id: .disk, findings: SampleFindings.docker + SampleFindings.developer)
+        let shell = ShellFixture.shell(.disk, scanners: [scanner], search: "swift")
+
+        try await Snapshot.record("shell-disk-searched", content: shell)
+    }
+
+    @Test func overviewSearchedNothing() async throws {
+        let scanner = StubScanner(id: .disk, findings: SampleFindings.docker)
+        let shell = ShellFixture.shell(.overview, scanners: [scanner], search: "postgres")
+
+        try await Snapshot.record("shell-overview-searched-nothing", content: shell)
+    }
+
     @Test func backgroundWithFindings() async throws {
         let scanner = StubScanner(id: .background, findings: SampleFindings.background)
 

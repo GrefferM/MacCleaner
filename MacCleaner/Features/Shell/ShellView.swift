@@ -15,9 +15,10 @@ struct ShellView: View {
 
     nonisolated private static let compactWidth: CGFloat = 1100
 
-    init(screen: Screen = .overview, filter: Safety? = nil) {
+    init(screen: Screen = .overview, filter: Safety? = nil, search: String = "") {
         _selection = State(initialValue: screen)
         _safetyFilter = State(initialValue: filter)
+        _searchText = State(initialValue: search)
     }
 
     private var screen: Screen { selection ?? .overview }
@@ -61,6 +62,7 @@ struct ShellView: View {
             HStack(spacing: 0) {
                 detail
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .environment(\.searchQuery, searchText)
 
                 if isInspectorShown {
                     InspectorPane {
@@ -140,7 +142,7 @@ struct ShellView: View {
             SystemView(onScan: scan)
                 .padding(Spacing.large)
         case .report:
-            ReportView(search: searchText, filter: safetyFilter, onScan: scan, onOpen: open)
+            ReportView(filter: safetyFilter, onScan: scan, onOpen: open)
                 .padding(Spacing.large)
         }
     }

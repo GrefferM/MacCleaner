@@ -8,7 +8,7 @@ struct FindingGroup: Identifiable {
     let title: String
     let color: Color
     var symbol: String?
-    let findings: [Finding]
+    var findings: [Finding]
     var contexts: [Finding.ID: [Finding]] = [:]
     var showsSize = true
     var showsMarker = true

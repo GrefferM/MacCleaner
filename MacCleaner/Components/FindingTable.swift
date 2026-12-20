@@ -18,6 +18,7 @@ struct FindingTable: View {
     @State private var visibleCounts: [String: Int] = [:]
     @State private var reveals: [String: Task<Void, Never>] = [:]
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.searchQuery) private var query
 
     private static let waveLimit = 12
 
@@ -35,8 +36,10 @@ struct FindingTable: View {
         _expanded = State(initialValue: expanded)
     }
 
+    private var searchedGroups: [FindingGroup] { groups.compactMap { $0.searched(query) } }
+
     private var rows: [FindingTableRow] {
-        let groups = sortsGroups ? groups.byReclaimable : groups
+        let groups = sortsGroups ? searchedGroups.byReclaimable : searchedGroups
 
         return groups.enumerated().flatMap { index, group in
             let findings = group.findings.byReclaimable
@@ -58,10 +61,20 @@ struct FindingTable: View {
     var body: some View {
         ScrollViewReader { proxy in
             table
+                .overlay {
+                    if !query.isEmpty, searchedGroups.isEmpty {
+                        ContentUnavailableView.search(text: query)
+                    }
+                }
                 .onAppear {
+                    expandMatches()
+
                     guard let selection else { return }
 
                     proxy.scrollTo(selection, anchor: .center)
+                }
+                .onChange(of: searchedGroups.map(\.id)) {
+                    expandMatches()
                 }
         }
     }
@@ -196,6 +209,12 @@ struct FindingTable: View {
             .width(104)
         }
         .alternatingRowBackgrounds(.disabled)
+    }
+
+    private func expandMatches() {
+        guard !query.isEmpty else { return }
+
+        expanded.formUnion(searchedGroups.flatMap { [$0.id] + $0.findings.filter { $0.children != nil }.map(\.id) })
     }
 
     private func isOpen(_ id: String, _ childCount: Int) -> Bool {

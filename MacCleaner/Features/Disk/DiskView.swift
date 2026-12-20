@@ -9,6 +9,7 @@ struct DiskView: View {
     let onScan: () -> Void
 
     @AppStorage("disk.grouping") private var grouping = DiskGrouping.category
+    @Environment(\.searchQuery) private var search
 
     private func expanded(_ groups: [FindingGroup]) -> Set<String> {
         guard let focus else { return [] }
@@ -37,6 +38,12 @@ struct DiskView: View {
     }
 
     private func count(_ filtered: [FindingGroup]?, of findings: [Finding]) -> LocalizedStringResource {
+        if !search.isEmpty {
+            let groups = (filtered ?? FindingGroup.byCategory(findings)).compactMap { $0.searched(search) }
+
+            return .diskFindingsFiltered(count: groups.reduce(0) { $0 + $1.count })
+        }
+
         guard let filtered else { return .diskFindingsCount(count: findings.count) }
 
         return .diskFindingsFiltered(count: filtered.reduce(0) { $0 + $1.count })
