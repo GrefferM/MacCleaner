@@ -40,6 +40,10 @@ struct InstalledView: View {
                 .labelsHidden()
                 .fixedSize()
 
+                if current == .outside {
+                    InfoBanner(text: .installedOutsideBanner)
+                }
+
                 FindingTable(
                     groups: groups,
                     selection: $selection,
@@ -80,8 +84,10 @@ enum InstalledSegment: CaseIterable {
     }
 
     func matches(_ finding: Finding) -> Bool {
-        switch finding.source {
-        case .appBundle: self == .apps
+        guard finding.category != .apps else { return self == .apps }
+
+        return switch finding.source {
+        case .appBundle, .appStore: self == .apps
         case .homebrew: self == .homebrew
         case .npm: self == .npm
         case .pip, .uvInstall: self == .pip

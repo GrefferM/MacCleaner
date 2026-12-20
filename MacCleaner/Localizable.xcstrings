@@ -719,6 +719,17 @@
         }
       }
     },
+    "installed.outside.banner": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тут усе, що встановили інсталятори .pkg, curl-скрипти або ручне копіювання. Жоден менеджер пакетів про це не знає, тож оновлювати й прибирати доведеться вручну."
+          }
+        }
+      }
+    },
     "installed.segment.apps": {
       "extractionState": "manual",
       "localizations": {
@@ -1297,7 +1308,18 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "програма"
+            "value": "перетягнуто"
+          }
+        }
+      }
+    },
+    "source.app.store": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store"
           }
         }
       }

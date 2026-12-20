@@ -1,6 +1,6 @@
 import Foundation
 
-public enum AllowedCommand: Sendable {
+public enum AllowedCommand: Hashable, Sendable {
     case dockerSystemDF
     case npmCache
     case goCaches
@@ -10,6 +10,9 @@ public enum AllowedCommand: Sendable {
     case launchctlList
     case launchctlDisabled
     case processes
+    case packages
+    case packageInfo(PackageID)
+    case packageFiles(PackageID)
 
     public static let packageCaches: [AllowedCommand] = [.npmCache, .goCaches, .pipCache, .brewCache, .uvCache]
 
@@ -29,6 +32,8 @@ public enum AllowedCommand: Sendable {
             ["/bin/launchctl"]
         case .processes:
             ["/bin/ps"]
+        case .packages, .packageInfo, .packageFiles:
+            ["/usr/sbin/pkgutil"]
         case .npmCache, .brewCache:
             Self.binRoots.map { "\($0)/\(tool)" }
         }
@@ -45,6 +50,9 @@ public enum AllowedCommand: Sendable {
         case .launchctlList: ["list"]
         case .launchctlDisabled: ["print-disabled", "gui/\(getuid())"]
         case .processes: ["-axo", "pid=,%cpu=,rss=,comm="]
+        case .packages: ["--pkgs"]
+        case let .packageInfo(id): ["--pkg-info-plist", id.value]
+        case let .packageFiles(id): ["--files", id.value]
         }
     }
 
@@ -58,6 +66,7 @@ public enum AllowedCommand: Sendable {
         case .uvCache: "uv"
         case .launchctlList, .launchctlDisabled: "launchctl"
         case .processes: "ps"
+        case .packages, .packageInfo, .packageFiles: "pkgutil"
         }
     }
 

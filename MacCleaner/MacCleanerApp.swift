@@ -13,7 +13,7 @@ struct MacCleanerApp: App {
         return ScanStore(
             scanners: [
                 DiskScanner(files: files, runner: runner),
-                InstalledScanner(files: files),
+                InstalledScanner(files: files, runner: runner),
                 BackgroundScanner(files: files, runner: runner),
             ],
             access: FullDiskAccess(files: files),

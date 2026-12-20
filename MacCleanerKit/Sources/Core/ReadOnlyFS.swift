@@ -140,6 +140,16 @@ public struct ReadOnlyFS: FileReading {
         try? url.resourceValues(forKeys: [.creationDateKey]).creationDate
     }
 
+    public func isExecutable(_ url: URL) -> Bool {
+        let values = try? url.resourceValues(forKeys: [.isRegularFileKey, .isExecutableKey])
+
+        return values?.isRegularFile == true && values?.isExecutable == true
+    }
+
+    public func resolved(_ url: URL) -> URL {
+        url.resolvingSymlinksInPath()
+    }
+
     public func allocatedSize(of url: URL) throws -> SizeMeasurement {
         let root = try url.resourceValues(forKeys: Self.sizeKeys)
 

@@ -1,5 +1,6 @@
 public enum Source: Sendable {
     case appBundle
+    case appStore
     case homebrew
     case npm
     case pip

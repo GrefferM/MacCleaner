@@ -10,6 +10,8 @@ public protocol FileReading: Sendable {
     func lastUsed(_ url: URL) -> Date?
     func lastOpened(_ url: URL) -> Date?
     func created(_ url: URL) -> Date?
+    func isExecutable(_ url: URL) -> Bool
+    func resolved(_ url: URL) -> URL
     func signature(of url: URL) -> Signature?
     func largeItems(in root: URL, atLeast minimum: Int64, excluding excluded: [URL], skipping names: Set<String>) throws
         -> [LargeItem]
@@ -21,6 +23,10 @@ extension FileReading {
     public func lastOpened(_ url: URL) -> Date? { nil }
 
     public func created(_ url: URL) -> Date? { nil }
+
+    public func isExecutable(_ url: URL) -> Bool { false }
+
+    public func resolved(_ url: URL) -> URL { url }
 
     public func signature(of url: URL) -> Signature? { nil }
 

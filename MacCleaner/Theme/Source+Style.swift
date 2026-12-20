@@ -5,6 +5,7 @@ extension Source {
     var title: LocalizedStringResource {
         switch self {
         case .appBundle: .sourceAppBundle
+        case .appStore: .sourceAppStore
         case .homebrew: .sourceHomebrew
         case .npm: .sourceNpm
         case .pip: .sourcePip
@@ -22,6 +23,7 @@ extension Source {
     var symbol: String {
         switch self {
         case .appBundle: "app"
+        case .appStore: "bag"
         case .homebrew: "mug"
         case .npm, .pip, .uvInstall, .goInstall: "shippingbox"
         case .curlScript: "terminal"

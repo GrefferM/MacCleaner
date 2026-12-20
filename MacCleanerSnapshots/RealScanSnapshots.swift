@@ -8,28 +8,21 @@ struct RealScanSnapshots {
     nonisolated private static let isOn = ProcessInfo.processInfo.environment["REAL_SCAN"] != nil
     private static let size = CGSize(width: 1200, height: 1600)
 
-    private static let segments: [(String, Set<Source>)] = [
-        ("homebrew", [.homebrew]),
-        ("python", [.pip, .uvInstall]),
-        ("npm", [.npm]),
-        ("go", [.goInstall]),
-        ("outside", [.curlScript, .pkgInstaller, .gitClone, .manualCopy, .system, .unknown]),
-    ]
-
     @Test(.enabled(if: isOn))
     func installed() async throws {
-        let findings = try await collect(InstalledScanner(files: ReadOnlyFS()))
+        let files = ReadOnlyFS()
+        let findings = try await collect(InstalledScanner(files: files, runner: ProcessRunner(files: files)))
 
         try write(findings, name: "real-installed")
 
-        for (name, sources) in Self.segments {
-            let part = findings.filter { sources.contains($0.source) }
+        for segment in InstalledSegment.allCases {
+            let part = findings.filter(segment.matches)
 
             guard !part.isEmpty else { continue }
 
             let shell = ShellFixture.shell(.installed, scanners: [StubScanner(id: .installed, findings: part)])
 
-            try await Snapshot.record("real-installed-\(name)", size: Self.size, settle: .seconds(3), content: shell)
+            try await Snapshot.record("real-installed-\(segment)", size: Self.size, settle: .seconds(3), content: shell)
         }
     }
 

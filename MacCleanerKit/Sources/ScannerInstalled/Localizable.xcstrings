@@ -1,6 +1,94 @@
 {
   "sourceLanguage": "uk",
   "strings": {
+    "installed.app.apple.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програма Apple, яка йде разом з macOS."
+          }
+        }
+      }
+    },
+    "installed.app.manual.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програму перетягнули в Програми з образу диска чи архіву. Разом з нею варто прибирати її дані в ~/Library."
+          }
+        }
+      }
+    },
+    "installed.app.store.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Встановлена з App Store: видаляється через Launchpad чи Finder, а повернути її можна там само."
+          }
+        }
+      }
+    },
+    "installed.app.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програма %1$(name)@."
+          }
+        }
+      }
+    },
+    "installed.apple.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Від Apple"
+          }
+        }
+      }
+    },
+    "installed.apps.apple.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Від Apple"
+          }
+        }
+      }
+    },
+    "installed.apps.manual.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перетягнуто в Програми"
+          }
+        }
+      }
+    },
+    "installed.apps.store.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "З App Store"
+          }
+        }
+      }
+    },
     "installed.brew.cask.safety": {
       "extractionState": "manual",
       "localizations": {
@@ -122,6 +210,72 @@
         }
       }
     },
+    "installed.clt.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без них перестануть працювати Homebrew, git і збирання з коду."
+          }
+        }
+      }
+    },
+    "installed.clt.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Компілятори, git і заголовки SDK від Apple, на які спираються Homebrew і більшість інструментів розробника."
+          }
+        }
+      }
+    },
+    "installed.clt.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Command Line Tools"
+          }
+        }
+      }
+    },
+    "installed.copy.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопійовано вручну"
+          }
+        }
+      }
+    },
+    "installed.copy.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жоден менеджер пакетів про цей файл не знає. Перевір, чи він ще потрібен і чи не поклав його інсталятор разом з іншими файлами поруч."
+          }
+        }
+      }
+    },
+    "installed.copy.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виконуваний файл, який поклали в %1$(place)@ вручну або скриптом."
+          }
+        }
+      }
+    },
     "installed.fact.how": {
       "extractionState": "manual",
       "localizations": {
@@ -166,6 +320,17 @@
         }
       }
     },
+    "installed.fact.packages": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пакети"
+          }
+        }
+      }
+    },
     "installed.fact.program": {
       "extractionState": "manual",
       "localizations": {
@@ -195,6 +360,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Кому потрібна"
+          }
+        }
+      }
+    },
+    "installed.fact.shell": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Слід у shell"
           }
         }
       }
@@ -261,6 +437,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Використання"
+          }
+        }
+      }
+    },
+    "installed.git.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Склоновано з git"
+          }
+        }
+      }
+    },
+    "installed.git.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Склоновано з git у %1$(place)@ і запускається звідти."
           }
         }
       }
@@ -474,6 +672,105 @@
         }
       }
     },
+    "installed.pkg.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Інсталятори .pkg"
+          }
+        }
+      }
+    },
+    "installed.pkg.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Інсталятор розклав файли по системних папках. Прибирати їх доведеться вручну за списком файлів пакета."
+          }
+        }
+      }
+    },
+    "installed.pkg.services.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Інсталятор поставив ще й фонові служби. Без них програма може не працювати, а прибирати їх треба разом з усім іншим."
+          }
+        }
+      }
+    },
+    "installed.pkg.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Встановлено інсталятором .pkg (пакетів: %1$(count)lld). Жоден менеджер пакетів про це не знає, тож оновлювати й прибирати доведеться вручну."
+          }
+        }
+      }
+    },
+    "installed.script.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Встановлено скриптами"
+          }
+        }
+      }
+    },
+    "installed.script.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жоден менеджер пакетів про це не знає. Прибирати доведеться вручну: саму теку й рядок у файлі shell, якщо він є."
+          }
+        }
+      }
+    },
+    "installed.script.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Встановлено скриптом у %1$(place)@ повз менеджери пакетів."
+          }
+        }
+      }
+    },
+    "installed.shell.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "немає"
+          }
+        }
+      }
+    },
+    "installed.shell.trace": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(file)@, рядок %2$(line)lld"
+          }
+        }
+      }
+    },
     "installed.source.homebrew": {
       "extractionState": "manual",
       "localizations": {
@@ -503,6 +800,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "pip"
+          }
+        }
+      }
+    },
+    "installed.source.pkg": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "інсталятор .pkg"
+          }
+        }
+      }
+    },
+    "installed.source.xcode.select": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "xcode-select --install"
           }
         }
       }
