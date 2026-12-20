@@ -2,12 +2,6 @@ import Core
 import Foundation
 
 struct LaunchStatus: Sendable {
-    struct RunningProcess: Sendable {
-        let pid: Int
-        let cpu: Double
-        let memory: Int64
-    }
-
     let running: [String: Int]
     let loaded: Set<String>
     let disabled: Set<String>
@@ -74,21 +68,8 @@ struct LaunchStatus: Sendable {
         }
 
         var status = LaunchStatus(running: running, loaded: loaded, disabled: turnedOff, enabled: turnedOn)
-        status.processes = parse(processes: processes)
+        status.processes = Dictionary(RunningProcess.parse(processes).map { ($0.path, $0) }) { _, newer in newer }
 
         return status
-    }
-
-    private static func parse(processes: String) -> [String: RunningProcess] {
-        processes.split(separator: "\n").reduce(into: [:]) { table, line in
-            guard let match = line.wholeMatch(of: /\s*(\d+)\s+([\d.,]+)\s+(\d+)\s+(.+)/),
-                let pid = Int(match.1),
-                let rss = Int64(match.3)
-            else { return }
-
-            let cpu = Double(match.2.replacing(",", with: ".")) ?? 0
-
-            table[String(match.4)] = RunningProcess(pid: pid, cpu: cpu, memory: rss * 1_024)
-        }
     }
 }

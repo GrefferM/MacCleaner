@@ -1,0 +1,435 @@
+{
+  "sourceLanguage": "uk",
+  "strings": {
+    "system.analytics.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звіти про збої й використання для Apple і розробників програм. Невелике, але постійне фонове навантаження."
+          }
+        }
+      }
+    },
+    "system.analytics.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Аналітика й діагностика"
+          }
+        }
+      }
+    },
+    "system.evidence.mismatch": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вимкнено, але працюють процеси (%1$(count)lld): разом %2$(cpu)@ CPU і %3$(memory)@ пам'яті"
+          }
+        }
+      }
+    },
+    "system.fact.cpu": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU"
+          }
+        }
+      }
+    },
+    "system.fact.memory": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пам'ять"
+          }
+        }
+      }
+    },
+    "system.fact.models": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Моделі на диску"
+          }
+        }
+      }
+    },
+    "system.fact.processes": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Процеси"
+          }
+        }
+      }
+    },
+    "system.fact.state": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Налаштування"
+          }
+        }
+      }
+    },
+    "system.facts.load": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Навантаження"
+          }
+        }
+      }
+    },
+    "system.facts.state": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стан"
+          }
+        }
+      }
+    },
+    "system.group.loads": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вантажать Mac"
+          }
+        }
+      }
+    },
+    "system.group.normal": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У нормі"
+          }
+        }
+      }
+    },
+    "system.intelligence.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Локальні моделі для письма, підсумків і Siri. Займають місце на диску й пам'ять під час роботи."
+          }
+        }
+      }
+    },
+    "system.intelligence.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence"
+          }
+        }
+      }
+    },
+    "system.loads.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Налаштування вмикає фонову роботу. Чи вимикати, вирішуєш ти в Системних параметрах: застосунок нічого не змінює."
+          }
+        }
+      }
+    },
+    "system.media.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Розпізнає обличчя, об'єкти й текст у фото та відео бібліотеки у фоні."
+          }
+        }
+      }
+    },
+    "system.media.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Аналіз фото й медіа"
+          }
+        }
+      }
+    },
+    "system.mismatch.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Функцію вимкнено, але її служби працюють. Частина з них потрібна іншим функціям, наприклад диктуванню, тож перевір, що саме тобі не потрібно."
+          }
+        }
+      }
+    },
+    "system.normal.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Налаштування не створює помітного навантаження."
+          }
+        }
+      }
+    },
+    "system.siri.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Голосовий асистент. Навіть вимкнений, тримає фонові служби для підказок, диктування й пошуку."
+          }
+        }
+      }
+    },
+    "system.siri.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri"
+          }
+        }
+      }
+    },
+    "system.spotlight.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Індексує файли для пошуку, зокрема теки проєктів з node_modules і DerivedData: після кожного встановлення залежностей індексатор знову працює."
+          }
+        }
+      }
+    },
+    "system.spotlight.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotlight"
+          }
+        }
+      }
+    },
+    "system.state.automatic": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автоматично"
+          }
+        }
+      }
+    },
+    "system.state.available": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доступна"
+          }
+        }
+      }
+    },
+    "system.state.background": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Працює у фоні"
+          }
+        }
+      }
+    },
+    "system.state.idle": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не працює"
+          }
+        }
+      }
+    },
+    "system.state.indexing": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Індексує"
+          }
+        }
+      }
+    },
+    "system.state.manual": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вручну"
+          }
+        }
+      }
+    },
+    "system.state.models": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Моделі на диску"
+          }
+        }
+      }
+    },
+    "system.state.not.sending": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не надсилається"
+          }
+        }
+      }
+    },
+    "system.state.off": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вимкнено"
+          }
+        }
+      }
+    },
+    "system.state.on": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увімкнено"
+          }
+        }
+      }
+    },
+    "system.state.sending": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Надсилається"
+          }
+        }
+      }
+    },
+    "system.state.unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Невідомо"
+          }
+        }
+      }
+    },
+    "system.suggestions.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Збирає історію дій у програмах, щоб підказувати в Spotlight, Siri і клавіатурі."
+          }
+        }
+      }
+    },
+    "system.suggestions.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пропозиції й знання"
+          }
+        }
+      }
+    },
+    "system.updates.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантажує й встановлює оновлення macOS у фоні."
+          }
+        }
+      }
+    },
+    "system.updates.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автоматичні оновлення"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.1"
+}

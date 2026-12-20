@@ -983,6 +983,17 @@
         }
       }
     },
+    "result.loads": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "вантажать"
+          }
+        }
+      }
+    },
     "result.reclaimable": {
       "extractionState": "manual",
       "localizations": {
@@ -1628,6 +1639,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сканується…"
+          }
+        }
+      }
+    },
+    "system.load.line": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(cpu)@ CPU, %2$(memory)@ пам'яті"
+          }
+        }
+      }
+    },
+    "system.metric.loads": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "налаштування вантажать"
+          }
+        }
+      }
+    },
+    "system.metric.mismatch": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "поводиться не так, як вибрано"
+          }
+        }
+      }
+    },
+    "system.metric.normal": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "у нормі"
+          }
+        }
+      }
+    },
+    "system.models.line": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "моделі %1$(size)@"
+          }
+        }
+      }
+    },
+    "system.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На етапі 1 застосунок лише показує стан і відкриває потрібний розділ Системних параметрів. Змінюєш налаштування ти сам."
+          }
+        }
+      }
+    },
+    "system.nothing.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося прочитати жодного налаштування."
+          }
+        }
+      }
+    },
+    "system.open.settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрити в Параметрах"
           }
         }
       }

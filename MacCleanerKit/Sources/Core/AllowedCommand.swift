@@ -13,6 +13,7 @@ public enum AllowedCommand: Hashable, Sendable {
     case packages
     case packageInfo(PackageID)
     case packageFiles(PackageID)
+    case spotlightStatus
 
     public static let packageCaches: [AllowedCommand] = [.npmCache, .goCaches, .pipCache, .brewCache, .uvCache]
 
@@ -34,6 +35,8 @@ public enum AllowedCommand: Hashable, Sendable {
             ["/bin/ps"]
         case .packages, .packageInfo, .packageFiles:
             ["/usr/sbin/pkgutil"]
+        case .spotlightStatus:
+            ["/usr/bin/mdutil"]
         case .npmCache, .brewCache:
             Self.binRoots.map { "\($0)/\(tool)" }
         }
@@ -53,6 +56,7 @@ public enum AllowedCommand: Hashable, Sendable {
         case .packages: ["--pkgs"]
         case let .packageInfo(id): ["--pkg-info-plist", id.value]
         case let .packageFiles(id): ["--files", id.value]
+        case .spotlightStatus: ["-s", "/"]
         }
     }
 
@@ -67,6 +71,7 @@ public enum AllowedCommand: Hashable, Sendable {
         case .launchctlList, .launchctlDisabled: "launchctl"
         case .processes: "ps"
         case .packages, .packageInfo, .packageFiles: "pkgutil"
+        case .spotlightStatus: "mdutil"
         }
     }
 

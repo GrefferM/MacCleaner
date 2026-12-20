@@ -3,6 +3,7 @@ import Foundation
 @testable import MacCleaner
 import ScannerInstalled
 import ScannerLeftovers
+import ScannerSystem
 import Testing
 
 struct RealScanSnapshots {
@@ -38,6 +39,18 @@ struct RealScanSnapshots {
         let shell = ShellFixture.shell(.leftovers, scanners: [StubScanner(id: .leftovers, findings: findings)])
 
         try await Snapshot.record("real-leftovers", size: Self.size, settle: .seconds(3), content: shell)
+    }
+
+    @Test(.enabled(if: isOn))
+    func system() async throws {
+        let files = ReadOnlyFS()
+        let findings = try await collect(SystemScanner(files: files, runner: ProcessRunner(files: files)))
+
+        try write(findings, name: "real-system")
+
+        let shell = ShellFixture.shell(.system, scanners: [StubScanner(id: .system, findings: findings)])
+
+        try await Snapshot.record("real-system", size: Self.size, settle: .seconds(3), content: shell)
     }
 
     private func collect(_ scanner: some Scanning) async throws -> [Finding] {

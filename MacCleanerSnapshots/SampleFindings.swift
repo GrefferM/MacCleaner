@@ -130,6 +130,32 @@ enum SampleFindings {
         ),
     ].map(\.finding)
 
+    static let system = [
+        SettingSample(
+            id: "siri",
+            title: "Siri",
+            status: "Вимкнено",
+            summary: "Голосовий асистент. Навіть вимкнений, тримає фонові служби для підказок, диктування й пошуку.",
+            load: Load(cpuPercent: 0.4, memoryBytes: 182_000_000),
+            safety: .review,
+            evidence: ["Вимкнено, але працюють процеси (9): разом 0,4% CPU і 182 МБ пам'яті"]
+        ),
+        SettingSample(
+            id: "spotlight",
+            title: "Spotlight",
+            status: "Індексує",
+            summary: "Індексує файли для пошуку, зокрема теки проєктів з node_modules і DerivedData.",
+            load: Load(cpuPercent: 12.5, memoryBytes: 240_000_000),
+            safety: .review
+        ),
+        SettingSample(
+            id: "analytics",
+            title: "Аналітика й діагностика",
+            status: "Не надсилається",
+            summary: "Звіти про збої й використання для Apple і розробників програм."
+        ),
+    ].map(\.finding)
+
     static let background = [
         AgentSample(
             title: "DockerHelper",

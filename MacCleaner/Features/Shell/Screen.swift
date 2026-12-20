@@ -96,6 +96,10 @@ enum Screen: Hashable, CaseIterable {
     }
 
     func result(_ findings: [Finding]) -> (value: String, caption: LocalizedStringResource) {
+        if self == .system {
+            return (findings.filter { $0.safety != .safe }.count.formatted(), .resultLoads)
+        }
+
         guard self == .disk else { return (findings.leaves.count.formatted(), .resultFound) }
 
         let unassessed = findings.unassessedBytes
