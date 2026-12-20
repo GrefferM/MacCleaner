@@ -29,9 +29,15 @@ struct RealScanSnapshots {
 
     @Test(.enabled(if: isOn))
     func leftovers() async throws {
-        let findings = try await collect(LeftoversScanner(files: ReadOnlyFS(), apps: LaunchServicesLookup()))
+        let files = ReadOnlyFS()
+        let scanner = LeftoversScanner(files: files, runner: ProcessRunner(files: files), apps: LaunchServicesLookup())
+        let findings = try await collect(scanner)
 
         try write(findings, name: "real-leftovers")
+
+        let shell = ShellFixture.shell(.leftovers, scanners: [StubScanner(id: .leftovers, findings: findings)])
+
+        try await Snapshot.record("real-leftovers", size: Self.size, settle: .seconds(3), content: shell)
     }
 
     private func collect(_ scanner: some Scanning) async throws -> [Finding] {

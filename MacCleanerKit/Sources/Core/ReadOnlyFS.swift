@@ -154,6 +154,13 @@ public struct ReadOnlyFS: FileReading {
         url.resolvingSymlinksInPath()
     }
 
+    public func linkDestination(_ url: URL) -> URL? {
+        guard let path = try? FileManager.default.destinationOfSymbolicLink(atPath: url.path(percentEncoded: false))
+        else { return nil }
+
+        return URL(filePath: path, relativeTo: url.deletingLastPathComponent()).standardizedFileURL
+    }
+
     public func allocatedSize(of url: URL) throws -> SizeMeasurement {
         let root = try url.resourceValues(forKeys: Self.sizeKeys)
 

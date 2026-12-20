@@ -2,6 +2,7 @@ import Core
 import ScannerBackground
 import ScannerDisk
 import ScannerInstalled
+import ScannerLeftovers
 import SwiftUI
 
 @main
@@ -14,6 +15,7 @@ struct MacCleanerApp: App {
             scanners: [
                 DiskScanner(files: files, runner: runner),
                 InstalledScanner(files: files, runner: runner),
+                LeftoversScanner(files: files, runner: runner, apps: LaunchServicesLookup()),
                 BackgroundScanner(files: files, runner: runner),
             ],
             access: FullDiskAccess(files: files),

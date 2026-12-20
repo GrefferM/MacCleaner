@@ -354,6 +354,17 @@
         }
       }
     },
+    "column.app": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програма"
+          }
+        }
+      }
+    },
     "column.category": {
       "extractionState": "manual",
       "localizations": {
@@ -653,6 +664,17 @@
         }
       }
     },
+    "inspector.evidence": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чому це залишок"
+          }
+        }
+      }
+    },
     "inspector.path": {
       "extractionState": "manual",
       "localizations": {
@@ -803,6 +825,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Python"
+          }
+        }
+      }
+    },
+    "leftovers.metric.reclaimable": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "можна звільнити"
+          }
+        }
+      }
+    },
+    "leftovers.metric.removed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "програм, яких уже немає"
+          }
+        }
+      }
+    },
+    "leftovers.metric.total": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "знахідок"
+          }
+        }
+      }
+    },
+    "leftovers.nothing.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Слідів видалених програм, битих посилань і осиротілих конфігів не знайдено."
           }
         }
       }

@@ -55,6 +55,7 @@ struct StubFiles: FileReading {
     func modified(_ url: URL) -> Date? { changes[Self.key(url)] }
     func isExecutable(_ url: URL) -> Bool { executables.contains(Self.key(url)) }
     func resolved(_ url: URL) -> URL { links[Self.key(url)] ?? url }
+    func linkDestination(_ url: URL) -> URL? { links[Self.key(url)] }
     func canOpen(_ url: URL) -> Bool { exists(url) }
 
     func data(at url: URL) throws -> Data {

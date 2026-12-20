@@ -93,6 +93,14 @@ struct ShellSnapshots {
         try await Snapshot.record("shell-installed", content: ShellFixture.shell(.installed))
     }
 
+    @Test func leftoversWithFindings() async throws {
+        let scanner = StubScanner(id: .leftovers, findings: SampleFindings.leftovers)
+
+        let shell = ShellFixture.shell(.leftovers, scanners: [scanner])
+
+        try await Snapshot.record("shell-leftovers-findings", content: shell)
+    }
+
     @Test func leftovers() async throws {
         try await Snapshot.record("shell-leftovers", content: ShellFixture.shell(.leftovers))
     }

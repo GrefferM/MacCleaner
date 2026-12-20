@@ -63,6 +63,7 @@ struct MissingAppFindings: Sendable {
             size: size > 0 ? size : nil,
             reclaimable: size > 0 ? size : nil,
             lastChange: modified,
+            status: String(localized: .leftoversStatusRemoved),
             facts: [
                 FactSection(
                     .leftoversFactsOrigin,

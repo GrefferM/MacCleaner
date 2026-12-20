@@ -1,11 +1,11 @@
 import Core
 import Foundation
 
-struct ShellTraces {
+public enum ShellTraces {
     private static let names = [".zshrc", ".zprofile", ".zshenv", ".bash_profile", ".bashrc", ".profile"]
     private static let separators = Set(" \t:=\"'();")
 
-    static func read(files: any FileReading, home: URL) -> [ShellTrace] {
+    public static func read(files: any FileReading, home: URL) -> [ShellTrace] {
         let homePath = home.path(percentEncoded: false).trimmingSuffix("/")
 
         return names.map { home.appending(path: $0) }.flatMap { file -> [ShellTrace] in

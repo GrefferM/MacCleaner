@@ -30,7 +30,7 @@ let package = Package(
             dependencies: ["ScannerBackground"],
             resources: [.copy("Fixtures")]
         ),
-        .testTarget(name: "ScannerLeftoversTests", dependencies: ["ScannerLeftovers"]),
+        .testTarget(name: "ScannerLeftoversTests", dependencies: ["ScannerLeftovers", "Inventory"]),
         .testTarget(
             name: "ScannerInstalledTests",
             dependencies: ["ScannerInstalled", "Inventory"],

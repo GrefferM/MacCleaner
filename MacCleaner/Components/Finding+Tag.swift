@@ -3,7 +3,7 @@ import SwiftUI
 
 extension Finding {
     var tag: LocalizedStringResource? {
-        if flags.contains(.ownerMissing) {
+        if flags.contains(.ownerMissing), scanner != .leftovers {
             return .tagLeftover
         }
 

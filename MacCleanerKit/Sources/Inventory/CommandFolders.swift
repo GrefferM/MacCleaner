@@ -1,30 +1,22 @@
 import Core
 import Foundation
 
-struct CommandFolders {
+public enum CommandFolders {
     private static let systemRoots = ["/System", "/usr/bin", "/bin", "/usr/sbin", "/sbin", "/Library/Apple", "/var"]
         .map { URL(filePath: $0) }
 
-    let files: any FileReading
-    let home: URL
-
-    func commands(traces: [ShellTrace], homes: [ToolHome], claimed: [URL]) -> [URL] {
+    public static func all(traces: [ShellTrace], files: any FileReading, home: URL) -> [URL] {
         let standard = [URL(filePath: "/usr/local/bin")] + [".local/bin", "bin"].map { home.appending(path: $0) }
         let traced = traces.map(\.path).filter { $0.lastPathComponent == "bin" }
         var seen: Set<[String]> = []
 
-        return (standard + traced + pathsD())
+        return (standard + traced + pathsD(files))
             .filter { folder in
-                !Self.systemRoots.contains { folder.isSameOrInside($0) }
-                    && !claimed.contains { folder.isSameOrInside($0) }
-                    && !homes.contains { $0.contains(folder) }
-                    && seen.insert(folder.components).inserted
+                !systemRoots.contains { folder.isSameOrInside($0) } && seen.insert(folder.components).inserted
             }
-            .flatMap { files.children(of: $0) }
-            .sorted { $0.lastPathComponent < $1.lastPathComponent }
     }
 
-    private func pathsD() -> [URL] {
+    private static func pathsD(_ files: any FileReading) -> [URL] {
         files.children(of: URL(filePath: "/etc/paths.d")).flatMap { file in
             ((try? files.data(at: file)).flatMap { String(bytes: $0, encoding: .utf8) } ?? "")
                 .split(whereSeparator: \.isNewline)

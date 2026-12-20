@@ -97,6 +97,39 @@ enum SampleFindings {
         PackageSample(title: "framedec", group: "Залежності", version: "1.5.4", size: 2_100_000, safety: .protected),
     ].map(\.finding)
 
+    static let leftovers = [
+        LeftoverSample(
+            title: "com.boxapp.BOX",
+            group: "Від видалених програм",
+            path: "~/Library/Containers/com.boxapp.BOX",
+            status: "видалена",
+            size: 2_730_000_000
+        ),
+        LeftoverSample(
+            title: "org.peers.transfer",
+            group: "Від видалених програм",
+            path: "~/Library/Preferences/org.peers.transfer.plist",
+            status: "видалена",
+            size: 12_288
+        ),
+        LeftoverSample(
+            title: "code",
+            group: "Биті посилання",
+            path: "/usr/local/bin/code → /Applications/Vector Studio Code.app",
+            status: "ціль зникла",
+            size: nil,
+            safety: .safe
+        ),
+        LeftoverSample(
+            title: ".kit",
+            group: "Осиротілі конфіги",
+            path: "~/.kit",
+            status: "не знайдено",
+            size: 33_230_848,
+            safety: .protected
+        ),
+    ].map(\.finding)
+
     static let background = [
         AgentSample(
             title: "DockerHelper",

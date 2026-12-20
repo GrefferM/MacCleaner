@@ -11,7 +11,12 @@ struct OutsideFindings: Sendable {
         let traces = ShellTraces.read(files: files, home: home)
         var homes = ToolHomes(files: files, home: home).all(traces: traces, claimed: claimed)
         let ownership = CommandOwnership(files: files, receipts: receipts, claimed: claimed)
-        let commands = CommandFolders(files: files, home: home).commands(traces: traces, homes: homes, claimed: claimed)
+        let commands = CommandFolders.all(traces: traces, files: files, home: home)
+            .filter { folder in
+                !claimed.contains { folder.isSameOrInside($0) } && !homes.contains { $0.contains(folder) }
+            }
+            .flatMap { files.children(of: $0) }
+            .sorted { $0.lastPathComponent < $1.lastPathComponent }
         var loose: [URL] = []
 
         for entry in commands {

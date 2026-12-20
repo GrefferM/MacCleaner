@@ -1,5 +1,6 @@
 import Core
 import Foundation
+import Inventory
 
 struct ToolHomes {
     private static let containers: Set<String> = [".Trash", ".cache", ".local", ".config", ".ssh", ".gnupg"]

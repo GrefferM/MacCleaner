@@ -13,6 +13,7 @@ public protocol FileReading: Sendable {
     func modified(_ url: URL) -> Date?
     func isExecutable(_ url: URL) -> Bool
     func resolved(_ url: URL) -> URL
+    func linkDestination(_ url: URL) -> URL?
     func signature(of url: URL) -> Signature?
     func largeItems(in root: URL, atLeast minimum: Int64, excluding excluded: [URL], skipping names: Set<String>) throws
         -> [LargeItem]
@@ -30,6 +31,8 @@ extension FileReading {
     public func isExecutable(_ url: URL) -> Bool { false }
 
     public func resolved(_ url: URL) -> URL { url }
+
+    public func linkDestination(_ url: URL) -> URL? { nil }
 
     public func signature(of url: URL) -> Signature? { nil }
 

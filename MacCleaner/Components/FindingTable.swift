@@ -6,6 +6,7 @@ struct FindingTable: View {
         case disk
         case background
         case installed
+        case leftovers
     }
 
     let groups: [FindingGroup]
@@ -70,6 +71,7 @@ struct FindingTable: View {
         case .disk: diskTable
         case .background: backgroundTable
         case .installed: installedTable
+        case .leftovers: leftoversTable
         }
     }
 
@@ -121,6 +123,35 @@ struct FindingTable: View {
                 .rowToggle(row, action: toggle)
             }
             .width(118)
+
+            TableColumn(String(localized: .columnSize)) { row in
+                SizeText(bytes: row.size, isBlank: row.isSizeBlank)
+                    .rowToggle(row, action: toggle)
+            }
+            .width(84)
+
+            TableColumn(String(localized: .columnSafety)) { row in
+                SafetyCell(row: row)
+                    .rowToggle(row, action: toggle)
+            }
+            .width(104)
+        }
+        .alternatingRowBackgrounds(.disabled)
+    }
+
+    private var leftoversTable: some View {
+        Table(rows, selection: $selection) {
+            TableColumn(String(localized: .columnName)) { row in
+                FindingName(row: row)
+                    .rowToggle(row, action: toggle)
+            }
+            .width(min: 160, ideal: 240)
+
+            TableColumn(String(localized: .columnApp)) { row in
+                DetailText(text: row.finding?.status)
+                    .rowToggle(row, action: toggle)
+            }
+            .width(104)
 
             TableColumn(String(localized: .columnSize)) { row in
                 SizeText(bytes: row.size, isBlank: row.isSizeBlank)

@@ -34,6 +34,83 @@
         }
       }
     },
+    "leftovers.config.removed.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Схоже, лишилась від програми, якої вже немає. Перевір, чи не потрібні тобі ці дані."
+          }
+        }
+      }
+    },
+    "leftovers.config.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тека з налаштуваннями чи даними в домашній папці, для якої не знайшлося ні програми, ні команди."
+          }
+        }
+      }
+    },
+    "leftovers.config.unknown.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Власника не знайдено, але тека може належати розширенню редактора, плагіну IDE чи інструменту, який запускається через npx. Без впевненості її не чіпаємо."
+          }
+        }
+      }
+    },
+    "leftovers.configs.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Осиротілі конфіги"
+          }
+        }
+      }
+    },
+    "leftovers.duplicate.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Та сама програма вже є в іншому місці, новішої або тієї ж версії. Перевір, яку з копій ти відкриваєш."
+          }
+        }
+      }
+    },
+    "leftovers.duplicate.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ще одна копія програми %1$(name)@."
+          }
+        }
+      }
+    },
+    "leftovers.duplicates.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дублікати програм"
+          }
+        }
+      }
+    },
     "leftovers.evidence.modified": {
       "extractionState": "manual",
       "localizations": {
@@ -56,6 +133,61 @@
         }
       }
     },
+    "leftovers.evidence.no.files": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жодного з %1$(count)lld файлів пакета немає на диску"
+          }
+        }
+      }
+    },
+    "leftovers.evidence.no.owner": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Немає програми, команди чи пакета з назвою %1$(name)@"
+          }
+        }
+      }
+    },
+    "leftovers.evidence.no.target": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(target)@ не існує"
+          }
+        }
+      }
+    },
+    "leftovers.evidence.other.copy": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Та сама програма є в %1$(path)@, версія %2$(version)@"
+          }
+        }
+      }
+    },
+    "leftovers.evidence.removed.app": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Схоже на дані видаленої програми %1$(identifier)@"
+          }
+        }
+      }
+    },
     "leftovers.fact.identifier": {
       "extractionState": "manual",
       "localizations": {
@@ -67,6 +199,28 @@
         }
       }
     },
+    "leftovers.fact.installed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Встановлено"
+          }
+        }
+      }
+    },
+    "leftovers.fact.link": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Посилання"
+          }
+        }
+      }
+    },
     "leftovers.fact.modified": {
       "extractionState": "manual",
       "localizations": {
@@ -74,6 +228,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Остання зміна"
+          }
+        }
+      }
+    },
+    "leftovers.fact.other.copy": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Інша копія"
           }
         }
       }
@@ -100,6 +265,28 @@
         }
       }
     },
+    "leftovers.fact.target": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Веде в"
+          }
+        }
+      }
+    },
+    "leftovers.fact.version": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Версія"
+          }
+        }
+      }
+    },
     "leftovers.facts.amount": {
       "extractionState": "manual",
       "localizations": {
@@ -118,6 +305,127 @@
           "stringUnit": {
             "state": "translated",
             "value": "Звідки"
+          }
+        }
+      }
+    },
+    "leftovers.link.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Посилання нікуди не веде, тож нічого не робить. Прибрати його можна без наслідків."
+          }
+        }
+      }
+    },
+    "leftovers.link.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Посилання на файл чи програму, яких уже немає."
+          }
+        }
+      }
+    },
+    "leftovers.links.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Биті посилання"
+          }
+        }
+      }
+    },
+    "leftovers.receipt.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програму вже видалено, лишився тільки запис macOS про встановлення. Прибирається командою sudo pkgutil --forget з ідентифікатором пакета."
+          }
+        }
+      }
+    },
+    "leftovers.receipt.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Квитанція інсталятора .pkg, від якого на диску не лишилось жодного файлу."
+          }
+        }
+      }
+    },
+    "leftovers.receipts.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Квитанції без файлів"
+          }
+        }
+      }
+    },
+    "leftovers.status.newer.copy": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "є новіша копія"
+          }
+        }
+      }
+    },
+    "leftovers.status.no.files": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "файлів немає"
+          }
+        }
+      }
+    },
+    "leftovers.status.no.owner": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "не знайдено"
+          }
+        }
+      }
+    },
+    "leftovers.status.no.target": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ціль зникла"
+          }
+        }
+      }
+    },
+    "leftovers.status.removed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "видалена"
           }
         }
       }

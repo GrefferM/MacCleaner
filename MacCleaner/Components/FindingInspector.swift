@@ -38,6 +38,12 @@ struct FindingInspector: View {
                         .foregroundStyle(.textPrimary)
                 }
 
+                if !finding.evidence.isEmpty {
+                    InspectorSection(title: String(localized: .inspectorEvidence)) {
+                        EvidenceList(reasons: finding.evidence)
+                    }
+                }
+
                 ForEach(finding.facts, id: \.title) { section in
                     InspectorSection(title: section.title) {
                         FactList(facts: section.facts)
