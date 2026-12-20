@@ -1,0 +1,127 @@
+{
+  "sourceLanguage": "uk",
+  "strings": {
+    "leftovers.app.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програми з цим ідентифікатором немає, тож самі вони вже нікому не потрібні. Перевір, чи не хочеш зберегти дані на випадок повторного встановлення."
+          }
+        }
+      }
+    },
+    "leftovers.app.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дані програми, якої вже немає на цьому Mac: налаштування, контейнер, збережений стан чи сховища."
+          }
+        }
+      }
+    },
+    "leftovers.apps.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Від видалених програм"
+          }
+        }
+      }
+    },
+    "leftovers.evidence.modified": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Востаннє змінювалось: %1$(date)@"
+          }
+        }
+      }
+    },
+    "leftovers.evidence.no.app": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програми з ідентифікатором %1$(identifier)@ немає ні в Програмах, ні серед відомих macOS"
+          }
+        }
+      }
+    },
+    "leftovers.fact.identifier": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ідентифікатор"
+          }
+        }
+      }
+    },
+    "leftovers.fact.modified": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Остання зміна"
+          }
+        }
+      }
+    },
+    "leftovers.fact.places": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Де лежить"
+          }
+        }
+      }
+    },
+    "leftovers.fact.size": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Займає"
+          }
+        }
+      }
+    },
+    "leftovers.facts.amount": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скільки"
+          }
+        }
+      }
+    },
+    "leftovers.facts.origin": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звідки"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.1"
+}

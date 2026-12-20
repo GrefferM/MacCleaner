@@ -140,6 +140,10 @@ public struct ReadOnlyFS: FileReading {
         try? url.resourceValues(forKeys: [.creationDateKey]).creationDate
     }
 
+    public func modified(_ url: URL) -> Date? {
+        try? url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate
+    }
+
     public func isExecutable(_ url: URL) -> Bool {
         let values = try? url.resourceValues(forKeys: [.isRegularFileKey, .isExecutableKey])
 

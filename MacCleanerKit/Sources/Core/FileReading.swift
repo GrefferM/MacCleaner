@@ -10,6 +10,7 @@ public protocol FileReading: Sendable {
     func lastUsed(_ url: URL) -> Date?
     func lastOpened(_ url: URL) -> Date?
     func created(_ url: URL) -> Date?
+    func modified(_ url: URL) -> Date?
     func isExecutable(_ url: URL) -> Bool
     func resolved(_ url: URL) -> URL
     func signature(of url: URL) -> Signature?
@@ -23,6 +24,8 @@ extension FileReading {
     public func lastOpened(_ url: URL) -> Date? { nil }
 
     public func created(_ url: URL) -> Date? { nil }
+
+    public func modified(_ url: URL) -> Date? { nil }
 
     public func isExecutable(_ url: URL) -> Bool { false }
 

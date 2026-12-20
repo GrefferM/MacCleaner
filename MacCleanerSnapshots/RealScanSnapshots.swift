@@ -2,6 +2,7 @@ import Core
 import Foundation
 @testable import MacCleaner
 import ScannerInstalled
+import ScannerLeftovers
 import Testing
 
 struct RealScanSnapshots {
@@ -24,6 +25,13 @@ struct RealScanSnapshots {
 
             try await Snapshot.record("real-installed-\(segment)", size: Self.size, settle: .seconds(3), content: shell)
         }
+    }
+
+    @Test(.enabled(if: isOn))
+    func leftovers() async throws {
+        let findings = try await collect(LeftoversScanner(files: ReadOnlyFS(), apps: LaunchServicesLookup()))
+
+        try write(findings, name: "real-leftovers")
     }
 
     private func collect(_ scanner: some Scanning) async throws -> [Finding] {
