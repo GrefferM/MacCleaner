@@ -21,6 +21,7 @@ public struct CleanupEntry: Identifiable, Hashable, Codable, Sendable {
     public let identity: FileIdentity?
     public let command: String?
     public let service: String?
+    public let isAttachment: Bool?
     public internal(set) var size: Int64
     public internal(set) var trashed: URL?
     public var state: State
@@ -36,6 +37,7 @@ public struct CleanupEntry: Identifiable, Hashable, Codable, Sendable {
         identity = item.identity
         command = item.command?.commandLine
         service = nil
+        isAttachment = item.requires == nil ? nil : true
         size = item.size
         self.trashed = trashed
         self.state = state
@@ -52,9 +54,18 @@ public struct CleanupEntry: Identifiable, Hashable, Codable, Sendable {
         identity = nil
         command = ServiceCommand.disable(service).commandLine
         self.service = service.label
+        isAttachment = nil
         size = 0
         self.state = state
     }
 
     public var itemID: CleanupItem.ID { original?.path(percentEncoded: false) ?? command ?? findingID }
+
+    func failed(_ obstacle: CleanupObstacle) -> CleanupEntry {
+        var copy = self
+
+        copy.state = .failed(obstacle)
+
+        return copy
+    }
 }

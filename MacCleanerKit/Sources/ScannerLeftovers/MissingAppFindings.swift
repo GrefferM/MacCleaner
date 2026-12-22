@@ -1,5 +1,6 @@
 import Core
 import Foundation
+import Inventory
 
 struct MissingAppFindings: Sendable {
     private struct Trace {
@@ -14,7 +15,7 @@ struct MissingAppFindings: Sendable {
 
     func collect() async throws -> [Finding] {
         let known = installedNames()
-        let traces = LeftoverPlace.all.flatMap { place in
+        let traces = LibraryPlace.all.flatMap { place in
             files.children(of: home.appending(path: "Library/\(place.folder)")).compactMap { url in
                 place.identifier(of: url).map { Trace(identifier: $0, url: url, place: place.folder) }
             }

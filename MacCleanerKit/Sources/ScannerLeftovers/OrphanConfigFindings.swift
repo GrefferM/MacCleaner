@@ -1,5 +1,6 @@
 import Core
 import Foundation
+import Inventory
 
 struct OrphanConfigFindings: Sendable {
     private static let containers: Set<String> = [".Trash", ".cache", ".local", ".config", ".ssh", ".gnupg"]

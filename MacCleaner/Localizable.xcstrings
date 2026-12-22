@@ -679,6 +679,17 @@
         }
       }
     },
+    "cleanup.move.app": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перемістити в Кошик разом із даними"
+          }
+        }
+      }
+    },
     "cleanup.move.marked": {
       "extractionState": "manual",
       "localizations": {
@@ -696,7 +707,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Власника не визначено, або в папці можуть бути дані програми. Варто переглянути кожен рядок."
+            "value": "Тут можуть бути дані програм, або власника не визначено. Варто переглянути кожен рядок."
           }
         }
       }
@@ -708,6 +719,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Після переносу можуть зникнути дані, які самі не відновляться. Переносити, лише якщо точно відомо, що це."
+          }
+        }
+      }
+    },
+    "cleanup.obstacle.app": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програма лишилась на місці, тому її дані не чіпали"
           }
         }
       }
@@ -1016,6 +1038,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$(size)@ прибрано"
+          }
+        }
+      }
+    },
+    "cleanup.reason.locked": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спершу закрий програму, потім відкрий це вікно знову"
           }
         }
       }

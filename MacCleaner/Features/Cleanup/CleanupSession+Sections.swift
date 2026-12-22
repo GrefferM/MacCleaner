@@ -77,7 +77,7 @@ extension CleanupSession {
     private func row(_ item: CleanupItem) -> CleanupRow {
         let finding = findings.first { $0.id == item.findingID }
         let isBusy = phase == .confirming && !running[item.findingID, default: []].isEmpty
-        let (status, reason) = outcome(of: item, finding: finding, isBusy: isBusy)
+        let (status, reason) = outcome(of: item, isBusy: isBusy)
 
         return CleanupRow(
             id: item.id,
@@ -93,11 +93,12 @@ extension CleanupSession {
 
     private func outcome(
         of item: CleanupItem,
-        finding: Finding?,
         isBusy: Bool
     ) -> (CleanupRow.Status, String) {
         guard phase != .confirming else {
-            let reason = item.safety == .safe && item.command == nil ? "" : finding?.safetyReason ?? ""
+            guard !isLocked(item) else { return (.refused, String(localized: .cleanupReasonLocked)) }
+
+            let reason = item.safety == .safe && item.command == nil ? "" : item.reason
 
             return (
                 .choice(isOn: chosen.contains(item.id)),

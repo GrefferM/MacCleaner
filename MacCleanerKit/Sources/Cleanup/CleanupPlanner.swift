@@ -37,6 +37,18 @@ struct CleanupPlanner: Sendable {
                     refusals.append(refusal(finding, at: url, obstacle))
                 }
             }
+
+            for attachment in finding.attachments {
+                try Task.checkCancellation()
+
+                do {
+                    items.append(try item(finding, attachment: attachment))
+                } catch CleanupObstacle.missing {
+                    continue
+                } catch let obstacle as CleanupObstacle {
+                    refusals.append(refusal(finding, at: attachment.url, obstacle))
+                }
+            }
         }
 
         return CleanupPlan(items: outermost(items), refusals: refusals)
@@ -53,15 +65,24 @@ struct CleanupPlanner: Sendable {
     }
 
     private func item(_ finding: Finding, at url: URL) throws -> CleanupItem {
+        let (target, size) = try target(at: url)
+
+        return CleanupItem(finding: finding, target: target, size: size)
+    }
+
+    private func item(_ finding: Finding, attachment: AttachedItem) throws -> CleanupItem {
+        let (target, size) = try target(at: attachment.url)
+        let app = finding.paths.first?.standardizedFileURL.path(percentEncoded: false)
+
+        return CleanupItem(finding: finding, attachment: attachment, target: target, size: size, requires: app)
+    }
+
+    private func target(at url: URL) throws -> (CleanupTarget, Int64) {
         if let obstacle = paths.obstacle(at: url) { throw obstacle }
 
         guard let identity = files.identity(of: url) else { throw CleanupObstacle.missing }
 
-        return CleanupItem(
-            finding: finding,
-            target: .file(url.standardizedFileURL, identity),
-            size: try size(of: url)
-        )
+        return (.file(url.standardizedFileURL, identity), try size(of: url))
     }
 
     private func size(of url: URL) throws -> Int64 {

@@ -73,9 +73,23 @@ final class CleanupSession: Identifiable {
     }
 
     func toggle(_ id: CleanupItem.ID) {
-        guard phase == .confirming else { return }
+        guard phase == .confirming, !isLocked(id) else { return }
 
-        chosen.formSymmetricDifference([id])
+        if chosen.remove(id) == nil {
+            chosen.insert(id)
+        } else {
+            chosen.subtract(plan.items.filter { $0.requires == id }.map(\.id))
+        }
+    }
+
+    func isLocked(_ item: CleanupItem) -> Bool {
+        let isApp = item.requires != nil || item.url?.pathExtension == "app"
+
+        return isApp && !running[item.findingID, default: []].isEmpty
+    }
+
+    private func isLocked(_ id: CleanupItem.ID) -> Bool {
+        plan.items.first { $0.id == id }.map(isLocked) ?? false
     }
 
     func start() {

@@ -6,6 +6,6 @@ extension Finding {
     }
 
     public var removableBytes: Int64 {
-        (command?.isEstimate == true ? reclaimable : size) ?? 0
+        attachments.reduce((command?.isEstimate == true ? reclaimable : size) ?? 0) { $0 + $1.size }
     }
 }

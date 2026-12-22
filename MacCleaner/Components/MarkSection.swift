@@ -6,6 +6,12 @@ struct MarkSection: View {
 
     @Environment(\.findingMarks) private var marks
 
+    private var title: LocalizedStringResource {
+        guard finding.command == nil else { return .cleanupRemove }
+
+        return finding.attachments.isEmpty ? .cleanupMove : .cleanupMoveApp
+    }
+
     var body: some View {
         InspectorSection(title: String(localized: .cleanupTitle)) {
             if let obstacle = finding.markObstacle {
@@ -13,7 +19,6 @@ struct MarkSection: View {
                     .foregroundStyle(.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
-                let title: LocalizedStringResource = finding.command == nil ? .cleanupMove : .cleanupRemove
                 let running = marks.runningApps(finding)
 
                 VStack(alignment: .leading, spacing: Spacing.small) {

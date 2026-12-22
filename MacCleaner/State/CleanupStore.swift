@@ -103,7 +103,7 @@ final class CleanupStore {
         for entry in left {
             moved[entry.id] = nil
 
-            if entry.isRestored {
+            if entry.isRestored, entry.isAttachment != true {
                 scans.show(entry.findingID)
             }
         }

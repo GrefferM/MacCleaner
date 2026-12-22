@@ -233,4 +233,44 @@ struct CleanupRunnerTests {
         #expect(try await runner.disable(agent().finding).state == .failed(.serviceRemains))
         #expect(try await runner.entries().count == 1)
     }
+
+    private func app(_ home: borrowing TemporaryDirectory) throws -> Finding {
+        let app = try home.file("Applications/Tool.app/Contents/a", bytes: 1)
+        let data = try home.file("Library/Caches/com.vendor.tool/a", bytes: 1).deletingLastPathComponent()
+
+        return Finding(
+            id: "app",
+            scanner: .installed,
+            group: "a",
+            title: "Tool",
+            summary: "a",
+            paths: [app.deletingLastPathComponent().deletingLastPathComponent()],
+            removal: .trash,
+            attachments: [AttachedItem(url: data, place: "Caches", size: 1, safety: .safe, reason: "")],
+            proposal: SafetyProposal(.review, because: "a")
+        )
+    }
+
+    @Test func appGoesWithItsData() async throws {
+        let home = try TemporaryDirectory()
+        let plan = try await CleanupPlanner(files: files, home: home.url).plan([app(home)])
+        let entries = try await run(plan.confirmed(Set(plan.items.map(\.id))), with: runner(home.url))
+
+        #expect(entries.map(\.title) == ["Tool", "Tool · Caches"])
+        #expect(entries.map(\.state) == [.trashed, .trashed])
+        #expect(plan.items.map(\.safety) == [.review, .safe])
+    }
+
+    @Test func dataStaysWhenAppDoes() async throws {
+        let home = try TemporaryDirectory()
+        let finding = try app(home)
+        let plan = try await CleanupPlanner(files: files, home: home.url).plan([finding])
+
+        try FileManager.default.moveItem(at: #require(finding.paths.first), to: home.url.appending(path: "moved"))
+
+        let entries = try await run(plan.confirmed(Set(plan.items.map(\.id))), with: runner(home.url))
+
+        #expect(entries.map(\.state) == [.failed(.missing), .failed(.appRemains)])
+        #expect(files.exists(home.url.appending(path: "Library/Caches/com.vendor.tool/a")))
+    }
 }

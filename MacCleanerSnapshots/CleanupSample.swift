@@ -25,6 +25,53 @@ enum CleanupSample {
         command("iOS 26.4 для симуляторів", 8_490_000_000, .review, .simulatorRuntime([UUID(), UUID()])),
     ]
 
+    static let app = Finding(
+        id: "Courier",
+        scanner: .installed,
+        group: "Програми",
+        title: "Courier",
+        summary: "Courier",
+        category: .apps,
+        paths: [URL(filePath: "/Applications/Courier.app")],
+        size: 499_700_000,
+        owner: .apps([Owner.App(name: "Courier", bundleID: "com.courierlabs.mac")]),
+        removal: .trash,
+        attachments: [
+            data("Application Support/Courier", 312_000_000, .review),
+            data("Caches/com.courierlabs.mac", 84_000_000, .safe),
+            data("Preferences/com.courierlabs.mac.plist", 4_096, .review),
+        ],
+        proposal: SafetyProposal(.review, because: "У Кошик іде разом зі своїми даними.")
+    )
+
+    static var appPlan: CleanupPlan {
+        let main = item(app)
+
+        let attached = app.attachments.map { attachment in
+            CleanupItem(
+                finding: app,
+                attachment: attachment,
+                target: .file(attachment.url, identity),
+                size: attachment.size,
+                requires: main.id
+            )
+        }
+
+        return CleanupPlan(items: [main] + attached, refusals: [])
+    }
+
+    private static let identity = FileIdentity(number: 1, created: .distantPast, kind: "NSFileTypeDirectory")
+
+    private static func data(_ path: String, _ size: Int64, _ safety: Safety) -> AttachedItem {
+        AttachedItem(
+            url: url("Library/\(path)"),
+            place: String(path.split(separator: "/")[0]),
+            size: size,
+            safety: safety,
+            reason: safety == .safe ? "" : "Налаштування й дані: входи, листування, файли."
+        )
+    }
+
     static let packages = [
         package("mediakit", 54_400_000) { .brewFormula($0, prefix: brew, isMultiVersion: false) },
         package("OpenDesk", 845_800_000) { .brewCask($0, prefix: brew) },
@@ -80,11 +127,8 @@ enum CleanupSample {
         CleanupItem(
             finding: finding,
             target: finding.command.map(CleanupTarget.command)
-                ?? .file(
-                    finding.paths[0],
-                    FileIdentity(number: 1, created: .distantPast, kind: "NSFileTypeDirectory")
-                ),
-            size: finding.removableBytes
+                ?? .file(finding.paths[0], identity),
+            size: finding.attachments.isEmpty ? finding.removableBytes : finding.size ?? 0
         )
     }
 

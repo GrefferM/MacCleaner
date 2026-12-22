@@ -8,12 +8,33 @@ public struct CleanupItem: Identifiable, Hashable, Sendable {
     public let target: CleanupTarget
     public let size: Int64
     public let safety: Safety
+    public let reason: String
+    public let requires: String?
 
     public init(finding: Finding, target: CleanupTarget, size: Int64) {
         findingID = finding.id
         scanner = finding.scanner
         title = finding.title
         safety = finding.safety
+        reason = finding.safetyReason
+        requires = nil
+        self.target = target
+        self.size = size
+    }
+
+    public init(
+        finding: Finding,
+        attachment: AttachedItem,
+        target: CleanupTarget,
+        size: Int64,
+        requires: String?
+    ) {
+        findingID = finding.id
+        scanner = finding.scanner
+        title = "\(finding.title) · \(attachment.place)"
+        safety = attachment.safety
+        reason = attachment.reason
+        self.requires = requires
         self.target = target
         self.size = size
     }

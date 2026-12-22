@@ -101,6 +101,47 @@ struct CleanupSnapshots {
         try await record("cleanup-confirm-packages", session(packages, cleaner))
     }
 
+    @Test func confirmApp() async throws {
+        let app = CleanupSample.app
+        let plan = CleanupSample.appPlan
+
+        try await record("cleanup-confirm-app", session([app], StubCleaning(sample: plan)))
+    }
+
+    @Test func dataIsUnmarkedWithItsApp() async throws {
+        let app = CleanupSample.app
+        let plan = CleanupSample.appPlan
+        let session = session([app], StubCleaning(sample: plan))
+
+        await session.prepare()
+
+        #expect(session.chosen.count == 4)
+
+        session.toggle(plan.items[1].id)
+        #expect(session.chosen.count == 3)
+
+        session.toggle(plan.items[0].id)
+        #expect(session.chosen.isEmpty)
+    }
+
+    @Test func runningAppIsLocked() async throws {
+        let app = CleanupSample.app
+        let plan = CleanupSample.appPlan
+
+        let session = CleanupSession(
+            findings: [app],
+            running: [app.id: [app.title]],
+            cleaner: StubCleaning(sample: plan)
+        )
+
+        await session.prepare()
+
+        plan.items.map(\.id).forEach(session.toggle)
+
+        #expect(!plan.items.isEmpty)
+        #expect(session.chosen.isEmpty)
+    }
+
     @Test func confirmWithDocker() async throws {
         let findings = CleanupSample.docker + CleanupSample.findings.prefix(3)
 

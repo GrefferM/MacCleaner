@@ -59,4 +59,19 @@ struct PathGuardTests {
         #expect(obstacle("Projects/alias/file", in: home.url) == .behindLink)
         #expect(obstacle("Projects/away", in: home.url) == nil)
     }
+
+    @Test func allowsOnlyWholeAppsInApplications() throws {
+        let home = try TemporaryDirectory()
+        let paths = PathGuard(files: ReadOnlyFS(), home: home.url)
+
+        #expect(paths.obstacle(at: URL(filePath: "/Applications/Some.app")) == nil)
+
+        for path in [
+            "/Applications", "/Applications/Utilities", "/Applications/Some.app/Contents", "/System/Applications/A.app",
+            "/Applications/Some.app/Inner.app", "/Library/A.app", "/Applications/a/b/C.app",
+            "/Applications/../usr/A.app",
+        ] {
+            #expect(paths.obstacle(at: URL(filePath: path)) == .outsideHome, "\(path)")
+        }
+    }
 }

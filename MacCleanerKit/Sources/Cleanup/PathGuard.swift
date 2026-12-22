@@ -13,11 +13,24 @@ struct PathGuard: Sendable {
     let home: URL
 
     func obstacle(at url: URL) -> CleanupObstacle? {
+        if isApplication(url) { return nil }
+
         guard url.isInside(home) else { return .outsideHome }
 
         guard !isShared(relative(url, to: home), isFolder: isFolder(url)) else { return .sharedFolder }
 
         return isBehindLink(url) ? .behindLink : nil
+    }
+
+    private func isApplication(_ url: URL) -> Bool {
+        let parent = url.standardizedFileURL.deletingLastPathComponent()
+        let folder = Array(parent.components.dropFirst())
+
+        return url.pathExtension == "app"
+            && folder.first == "Applications"
+            && folder.count <= 2
+            && !folder.contains { $0.hasSuffix(".app") }
+            && files.resolved(parent).components == parent.components
     }
 
     private func isShared(_ path: [String], isFolder: Bool) -> Bool {

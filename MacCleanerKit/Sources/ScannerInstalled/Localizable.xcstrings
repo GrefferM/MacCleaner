@@ -12,13 +12,57 @@
         }
       }
     },
+    "installed.app.data.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Налаштування й дані: входи, листування, файли програми."
+          }
+        }
+      }
+    },
+    "installed.app.finder": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програма належить системі, і без пароля адміністратора її не прибрати. Перетягни її в Кошик у Finder, а дані потім з'являться в Залишках"
+          }
+        }
+      }
+    },
+    "installed.app.link": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "посилання на програму"
+          }
+        }
+      }
+    },
     "installed.app.manual.safety": {
       "extractionState": "manual",
       "localizations": {
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Програму перетягнули в Програми з образу диска чи архіву. Разом з нею варто прибирати її дані в ~/Library."
+            "value": "Твоя програма. У Кошик іде разом зі своїми даними."
+          }
+        }
+      }
+    },
+    "installed.app.self": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Це сам Mac Cleaner"
           }
         }
       }
@@ -29,7 +73,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Встановлена з App Store: видаляється через Launchpad чи Finder, а повернути її можна там само."
+            "value": "Встановлена з App Store, повернути її можна там само."
           }
         }
       }
@@ -287,6 +331,28 @@
         }
       }
     },
+    "installed.fact.data.places": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лежать у"
+          }
+        }
+      }
+    },
+    "installed.fact.data.size": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Займають"
+          }
+        }
+      }
+    },
     "installed.fact.how": {
       "extractionState": "manual",
       "localizations": {
@@ -426,6 +492,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скільки"
+          }
+        }
+      }
+    },
+    "installed.facts.data": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дані програми"
           }
         }
       }

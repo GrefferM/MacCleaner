@@ -33,6 +33,7 @@ public actor CleanupRunner: Cleaning {
 
     public func run(_ plan: ConfirmedPlan, onChange: @Sendable (CleanupEntry) async -> Void) async throws {
         let operation = UUID()
+        var failed: Set<CleanupItem.ID> = []
 
         for item in plan.items {
             guard !Task.isCancelled else { break }
@@ -43,7 +44,12 @@ public actor CleanupRunner: Cleaning {
 
             await onChange(entry)
 
-            let finished = await clean(item, entry)
+            let isOrphan = item.requires.map(failed.contains) == true
+            let finished = isOrphan ? entry.failed(.appRemains) : await clean(item, entry)
+
+            if case .failed = finished.state {
+                failed.insert(item.id)
+            }
 
             try journal.save(finished)
 

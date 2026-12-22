@@ -10,4 +10,8 @@ extension ReadOnlyFS {
 
         return FileIdentity(number: number, created: created, kind: kind)
     }
+
+    public func isWritable(_ url: URL) -> Bool {
+        FileManager.default.isWritableFile(atPath: url.path(percentEncoded: false))
+    }
 }

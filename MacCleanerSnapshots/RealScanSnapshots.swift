@@ -178,6 +178,20 @@ struct RealScanSnapshots {
     }
 
     @Test(.enabled(if: isOn))
+    func apps() async throws {
+        let files = ReadOnlyFS()
+        let found = try await collect(InstalledScanner(files: files, runner: ProcessRunner(files: files)))
+
+        let rows = found.filter { $0.category == .apps }.flatMap { app in
+            ["## \(app.title)\t\(app.removal)"] + app.attachments.map {
+                "\($0.safety)\t\($0.size)\t\($0.url.displayPath)"
+            }
+        }
+
+        try Snapshot.record(rows.joined(separator: "\n"), name: "real-apps")
+    }
+
+    @Test(.enabled(if: isOn))
     func journal() async throws {
         let files = ReadOnlyFS()
         let file = URL.applicationSupportDirectory.appending(path: "Mac Cleaner/cleanup.json")
