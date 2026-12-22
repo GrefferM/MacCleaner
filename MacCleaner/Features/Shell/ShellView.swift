@@ -38,7 +38,12 @@ struct ShellView: View {
     }
 
     private var marks: FindingMarks {
-        FindingMarks(marked: cleanup.marked, runningApps: cleanup.runningApps, toggle: cleanup.toggle)
+        FindingMarks(
+            marked: cleanup.marked,
+            runningApps: cleanup.runningApps,
+            toggle: cleanup.toggle,
+            toggleAll: cleanup.toggleAll
+        )
     }
 
     private var serviceActions: ServiceActions {

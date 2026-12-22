@@ -166,6 +166,48 @@ struct CleanupSnapshots {
         #expect(fixture.cleanup.marked.count == 3)
     }
 
+    @Test func bulkMarkSkipsRiskyAndProtected() async throws {
+        let levels: [Safety] = [.safe, .review, .risky, .protected]
+
+        let findings = levels.map { level in
+            Finding(
+                id: "\(level)",
+                scanner: .disk,
+                group: "a",
+                title: "\(level)",
+                summary: "a",
+                paths: [URL(filePath: "/a/\(level)")],
+                removal: .trash,
+                proposal: SafetyProposal(level, because: "a")
+            )
+        }
+
+        let fixture = await CleanupFixture(findings)
+
+        fixture.mark("safe")
+        fixture.cleanup.toggleAll(findings)
+
+        #expect(fixture.cleanup.marked == ["safe", "review"])
+
+        fixture.cleanup.toggleAll(findings)
+
+        #expect(fixture.cleanup.marked.isEmpty)
+
+        fixture.cleanup.toggleAll(Array(findings.suffix(2)))
+
+        #expect(fixture.cleanup.marked == ["risky"])
+    }
+
+    @Test func groupsMarked() async throws {
+        let fixture = await CleanupFixture(SampleFindings.docker + SampleFindings.developer)
+        let xcode = fixture.store.findings.filter { $0.category == .xcode }
+
+        fixture.cleanup.toggleAll(xcode)
+        fixture.mark("disk..cache/projector")
+
+        try await Snapshot.record("shell-disk-groups", settle: .seconds(2), content: fixture.shell(.disk, search: "i"))
+    }
+
     @Test func removedByCommandLeavesTable() async throws {
         let docker = CleanupSample.docker
         let cleaner = StubCleaning(sample: CleanupSample.plan(docker), failing: ["Образи": .remoteTool])

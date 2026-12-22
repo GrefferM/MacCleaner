@@ -2342,6 +2342,50 @@
         }
       }
     },
+    "mark.all": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позначити все"
+          }
+        }
+      }
+    },
+    "mark.all.help": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позначити або зняти все: %1$(count)lld. «Ризиковано» позначається окремо"
+          }
+        }
+      }
+    },
+    "mark.mixed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "частково"
+          }
+        }
+      }
+    },
+    "mark.nothing": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тут немає нічого, що можна прибрати"
+          }
+        }
+      }
+    },
     "menu.clean": {
       "extractionState": "manual",
       "localizations": {

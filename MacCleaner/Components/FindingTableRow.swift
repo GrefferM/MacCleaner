@@ -16,6 +16,13 @@ struct FindingTableRow: Identifiable {
     let childCount: Int
     let isExpanded: Bool
 
+    var title: String {
+        switch content {
+        case let .group(group): group.title
+        case let .finding(finding), let .context(finding, _): finding.title
+        }
+    }
+
     var isExpandable: Bool { childCount > 0 }
 
     var finding: Finding? {

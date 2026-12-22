@@ -22,6 +22,7 @@ struct FindingTable: View {
     @Environment(\.searchQuery) private var query
     @Environment(\.findingMarks) private var marks
 
+    private static let headerMark = CGSize(width: 48, height: 28)
     private static let waveLimit = 12
     nonisolated private static let narrowWidth: CGFloat = 605
 
@@ -41,6 +42,10 @@ struct FindingTable: View {
 
     private var searchedGroups: [FindingGroup] { groups.compactMap { $0.searched(query) } }
 
+    private var markable: [Finding] {
+        searchedGroups.flatMap { group in group.findings.flatMap { group.contexts[$0.id] ?? [$0] } }
+    }
+
     private var rows: [FindingTableRow] {
         FindingRows(
             groups: sortsGroups ? searchedGroups.byReclaimable : searchedGroups,
@@ -56,6 +61,12 @@ struct FindingTable: View {
                     proxy.size.width < Self.narrowWidth
                 } action: { isNarrow in
                     self.isNarrow = isNarrow
+                }
+                .overlay(alignment: .topLeading) {
+                    if !searchedGroups.isEmpty {
+                        MarkAllBox(title: String(localized: .markAll), findings: markable)
+                            .frame(width: Self.headerMark.width, height: Self.headerMark.height)
+                    }
                 }
                 .onKeyPress(.space) { toggleMark() }
                 .overlay {
@@ -87,7 +98,7 @@ struct FindingTable: View {
 
     private var markColumn: some TableColumnContent<FindingTableRow, Never> {
         TableColumn(Text(verbatim: "")) { row in
-            MarkCell(finding: row.finding)
+            MarkCell(row: row)
         }
         .width(16)
     }

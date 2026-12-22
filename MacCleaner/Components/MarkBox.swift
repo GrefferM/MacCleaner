@@ -3,6 +3,7 @@ import SwiftUI
 struct MarkBox: View {
     let title: String
     let isOn: Bool
+    var isMixed = false
     var obstacle: LocalizedStringResource?
     let action: () -> Void
 
@@ -34,16 +35,17 @@ struct MarkBox: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(Text(verbatim: title))
+            .accessibilityValue(isMixed ? Text(.markMixed) : Text(verbatim: ""))
             .accessibilityAddTraits(isOn ? [.isToggle, .isSelected] : .isToggle)
         }
     }
 
     private var box: some View {
         ZStack {
-            if isOn {
+            if isOn || isMixed {
                 shape.fill(isProminent ? Color.white : .accentColor)
 
-                Image(systemName: "checkmark")
+                Image(systemName: isMixed ? "minus" : "checkmark")
                     .font(Self.symbolFont)
                     .foregroundStyle(isProminent ? Color.accentColor : .white)
             } else {
@@ -69,6 +71,7 @@ private struct MarkBoxGallery: View {
     var body: some View {
         HStack(spacing: Spacing.medium) {
             MarkBox(title: "", isOn: true, action: {})
+            MarkBox(title: "", isOn: false, isMixed: true, action: {})
             MarkBox(title: "", isOn: false, action: {})
             MarkBox(title: "", isOn: false, obstacle: .cleanupObstacleProtected, action: {})
         }

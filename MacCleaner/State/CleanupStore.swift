@@ -49,6 +49,10 @@ final class CleanupStore {
         marked.formUnion(safe.map(\.id))
     }
 
+    func setMarked(_ ids: Set<Finding.ID>) {
+        marked = ids
+    }
+
     func clear() {
         marked = []
     }
