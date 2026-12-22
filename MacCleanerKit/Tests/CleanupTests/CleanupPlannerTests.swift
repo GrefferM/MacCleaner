@@ -1,0 +1,53 @@
+import Cleanup
+import Core
+import Foundation
+import Testing
+
+struct CleanupPlannerTests {
+    private func plan(_ findings: [Finding], home: URL) async throws -> CleanupPlan {
+        try await CleanupPlanner(files: ReadOnlyFS(), home: home).plan(findings)
+    }
+
+    @Test func measuresEveryPath() async throws {
+        let home = try TemporaryDirectory()
+        let first = try home.file("Library/Caches/one/a", bytes: 10_000).deletingLastPathComponent()
+        let second = try home.file("Library/Caches/two/a", bytes: 10_000).deletingLastPathComponent()
+        let plan = try await plan([.sample([first, second])], home: home.url)
+
+        #expect(plan.items.map(\.url.lastPathComponent) == ["one", "two"])
+        #expect(plan.size >= 20_000)
+        #expect(plan.refusals.isEmpty)
+    }
+
+    @Test func refusesWhatIsNotAllowed() async throws {
+        let home = try TemporaryDirectory()
+        let file = try home.file("Library/Caches/one", bytes: 1)
+
+        let findings: [Finding] = [
+            .sample([file], .protected),
+            .sample([file], removal: .unsupported),
+            .sample([]),
+            .sample([home.url.appending(path: "Library/Caches/gone")]),
+        ]
+
+        let plan = try await plan(findings, home: home.url)
+
+        #expect(plan.items.isEmpty)
+        #expect(plan.refusals.map(\.obstacle) == [.protected, .unsupported, .noPath, .missing])
+    }
+
+    @Test func findingIsNotRemovableByDefault() {
+        let finding = Finding(id: "a", scanner: .disk, group: "a", title: "a", summary: "a")
+
+        #expect(finding.removal == .unsupported)
+    }
+
+    @Test func keepsOnlyOutermostPaths() async throws {
+        let home = try TemporaryDirectory()
+        let inner = try home.file("Library/Caches/one/inner", bytes: 1)
+        let outer = inner.deletingLastPathComponent()
+        let plan = try await plan([.sample([inner]), .sample([outer]), .sample([outer])], home: home.url)
+
+        #expect(plan.items.map(\.url.lastPathComponent) == ["one"])
+    }
+}

@@ -47,9 +47,16 @@ identifier_name:
 custom_rules:
   kit_no_disk_writes:
     included: ".*/MacCleanerKit/Sources/.*\\.swift"
+    excluded: ".*/MacCleanerKit/Sources/Cleanup/(SystemTrash|CleanupJournal)\\.swift"
     name: "Kit read-only"
     regex: "\\b(removeItem|moveItem|trashItem|copyItem|replaceItem|createFile|createDirectory|createSymbolicLink|linkItem|setAttributes)\\b|write\\(to:|FileHandle\\(forWritingTo|FileHandle\\(forUpdating"
-    message: "Етап 1 лише читає: запис на диск у MacCleanerKit заборонено"
+    message: "Запис на диск дозволено лише SystemTrash і CleanupJournal у модулі Cleanup"
+    severity: error
+  no_permanent_delete:
+    included: ".*/(MacCleaner|MacCleanerKit/Sources)/.*\\.swift"
+    name: "No permanent delete"
+    regex: "\\b(removeItem|replaceItem|replaceItemAt|unlink|rmdir)\\b"
+    message: "Видаляти назавжди заборонено: лише Кошик через SystemTrash"
     severity: error
   kit_process_only_in_runner:
     included: ".*/MacCleanerKit/Sources/.*\\.swift"

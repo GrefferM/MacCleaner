@@ -1,0 +1,54 @@
+@testable import Cleanup
+import Core
+import Foundation
+import Testing
+
+struct PathGuardTests {
+    private func obstacle(_ path: String, in home: URL) -> CleanupObstacle? {
+        PathGuard(files: ReadOnlyFS(), home: home).obstacle(at: home.appending(path: path))
+    }
+
+    @Test func allowsItemsInsideKnownFolders() throws {
+        let home = try TemporaryDirectory()
+
+        for path in ["Library/Caches/tool", ".cache/tool", ".tool", ".local/share/tool", "Projects/app/node_modules"] {
+            #expect(obstacle(path, in: home.url) == nil, "\(path)")
+        }
+    }
+
+    @Test func refusesSharedFolders() throws {
+        let home = try TemporaryDirectory()
+
+        let shared = [
+            "Library", "library/caches", "Library/Caches", "Documents", ".config", ".cache", ".local/share", ".ssh",
+            ".ssh/id_ed25519", ".Trash/file", "Library/Keychains/login.keychain-db", "Library/Mobile Documents/a/b",
+        ]
+
+        for path in shared {
+            #expect(obstacle(path, in: home.url) == .sharedFolder, "\(path)")
+        }
+    }
+
+    @Test func refusesEverythingOutsideHome() throws {
+        let home = try TemporaryDirectory()
+
+        #expect(obstacle("", in: home.url) == .outsideHome)
+        #expect(obstacle("../other/folder", in: home.url) == .outsideHome)
+        #expect(obstacle("Projects/../../other", in: home.url) == .outsideHome)
+        #expect(obstacle("Library/Caches/../../Documents", in: home.url) == .sharedFolder)
+    }
+
+    @Test func refusesPathsBehindLinks() throws {
+        let home = try TemporaryDirectory()
+        let outside = try TemporaryDirectory()
+
+        try outside.file("data/file", bytes: 1)
+        try home.file("Projects/real/file", bytes: 1)
+        try home.link("Projects/away", to: outside.url)
+        try home.link("Projects/alias", to: home.url.appending(path: "Projects/real"))
+
+        #expect(obstacle("Projects/away/data", in: home.url) == .behindLink)
+        #expect(obstacle("Projects/alias/file", in: home.url) == .behindLink)
+        #expect(obstacle("Projects/away", in: home.url) == nil)
+    }
+}

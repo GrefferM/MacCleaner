@@ -23,6 +23,7 @@ public struct Finding: Identifiable, Sendable {
     public let flags: Set<Flag>
     public let owner: Owner?
     public let children: [Finding]?
+    public let removal: Removal
     public let safety: Safety
     public let safetyReason: String
 
@@ -49,6 +50,7 @@ public struct Finding: Identifiable, Sendable {
         flags: Set<Flag> = [],
         owner: Owner? = nil,
         children: [Finding]? = nil,
+        removal: Removal = .unsupported,
         proposal: SafetyProposal? = nil
     ) {
         let verdict = SafetyPolicy.assess(proposal, scanner: scanner, hasEvidence: !evidence.isEmpty)
@@ -75,6 +77,7 @@ public struct Finding: Identifiable, Sendable {
         self.flags = flags
         self.owner = owner
         self.children = children
+        self.removal = removal
         safety = verdict.level
         safetyReason = verdict.reason
     }
