@@ -23,7 +23,7 @@ struct CleanupPlanner: Sendable {
             }
 
             if case let .command(command) = finding.removal {
-                items.append(CleanupItem(finding: finding, target: .command(command), size: finding.reclaimable ?? 0))
+                items.append(CleanupItem(finding: finding, target: .command(command), size: finding.removableBytes))
 
                 continue
             }

@@ -101,11 +101,17 @@ struct RealScanSnapshots {
         )
         let found = try await collect(DiskScanner(files: files, runner: runner))
             + collect(LeftoversScanner(files: files, runner: runner, apps: LaunchServicesLookup()))
+            + collect(InstalledScanner(files: files, runner: runner))
         let markable = found.leaves.filter { $0.markObstacle == nil }
         let plan = try await cleaner.plan(markable)
 
         let items = plan.items.map { ["\($0.safety)", "\($0.size)", $0.title, $0.place] }
         let refusals = plan.refusals.map { ["\($0.obstacle)", "", $0.title, $0.url?.displayPath ?? ""] }
+        let blocked = found.leaves.compactMap { finding -> [String]? in
+            guard case let .blocked(reason) = finding.removal else { return nil }
+
+            return ["blocked", "", finding.title, reason]
+        }
         let running = markable.compactMap { finding -> [String]? in
             let names = WorkspaceApps().names(of: finding.owner)
 
@@ -113,7 +119,7 @@ struct RealScanSnapshots {
         }
 
         try Snapshot.record(
-            (items + refusals + running).map { $0.joined(separator: "\t") }.joined(separator: "\n"),
+            (items + refusals + blocked + running).map { $0.joined(separator: "\t") }.joined(separator: "\n"),
             name: "real-cleanup-plan"
         )
     }

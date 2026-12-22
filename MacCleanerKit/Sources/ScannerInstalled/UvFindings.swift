@@ -19,10 +19,15 @@ struct UvFindings: Sendable {
             group: .installedUvGroup,
             source: .uvInstall,
             summary: .installedUvPythonSummary,
-            proposal: SafetyProposal(.review, because: .installedUvPythonSafety)
+            proposal: SafetyProposal(.review, because: .installedUvPythonSafety),
+            removal: removal(python.url, CleanupCommand.uvPython)
         )
 
         return row.finding(python.url, size: size)
+    }
+
+    private func removal(_ url: URL, _ command: (ToolPackage) -> CleanupCommand) -> Removal {
+        .command(ToolPackage(name: url.lastPathComponent, folder: url).map(command), installedIn: files)
     }
 
     private func tool(_ url: URL, size: Int64?) -> Finding {
@@ -31,7 +36,8 @@ struct UvFindings: Sendable {
             group: .installedUvGroup,
             source: .uvInstall,
             summary: .installedUvToolSummary,
-            proposal: SafetyProposal(.review, because: .installedUvToolSafety)
+            proposal: SafetyProposal(.review, because: .installedUvToolSafety),
+            removal: removal(url, CleanupCommand.uvTool)
         )
 
         return row.finding(url, size: size)

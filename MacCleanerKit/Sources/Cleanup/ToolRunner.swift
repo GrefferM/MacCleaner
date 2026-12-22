@@ -9,7 +9,7 @@ public struct ToolRunner: ToolRunning {
     private let meter: @Sendable (CleanupCommand) -> SpaceMeter?
 
     public init(runner: ProcessRunner, files: any FileReading, home: URL = .homeDirectory) {
-        self.init(checker: ToolChecker(reader: runner), launcher: runner) { command in
+        self.init(checker: ToolChecker(reader: runner, files: files), launcher: runner) { command in
             command.measured(home: home).map { SpaceMeter(files: files, url: $0) }
         }
     }

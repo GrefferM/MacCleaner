@@ -14,12 +14,5 @@ extension Finding {
         }
     }
 
-    var command: CleanupCommand? {
-        guard case let .command(command) = removal else { return nil }
-
-        return command
-    }
-
-    var removableBytes: Int64 { (command == nil ? size : reclaimable) ?? 0 }
     var isSafeToMark: Bool { safety == .safe && command == nil && markObstacle == nil }
 }

@@ -2,8 +2,6 @@ import Core
 import Foundation
 
 struct SimulatorFindings: Sendable {
-    private static let group = "Xcode"
-    private static let owner = Owner.apps([Owner.App(name: "Xcode", bundleID: "com.apple.dt.Xcode")])
     private static let emptyLimit: Int64 = 50_000_000
 
     let files: any FileReading
@@ -67,7 +65,7 @@ struct SimulatorFindings: Sendable {
         return Finding(
             id: "disk.xcode.\(root.lastPathComponent)",
             scanner: .disk,
-            group: Self.group,
+            group: XcodeFindings.group,
             title: String(localized: .xcodeSimulatorsTitle),
             summary: String(localized: .xcodeSimulatorsSummary),
             category: .xcode,
@@ -78,7 +76,7 @@ struct SimulatorFindings: Sendable {
                 FactSection(.factsOrigin, [Fact(.factSource, "Xcode")]),
                 FactSection.amount(size: size, reclaimable: reclaimable),
             ],
-            owner: Self.owner,
+            owner: .xcode,
             children: children.isEmpty ? nil : children,
             removal: children.isEmpty ? .blocked(String(localized: .xcodeSimulatorsUnlisted)) : .parts,
             proposal: SafetyProposal(.review, because: .xcodeSimulatorsSafety)
@@ -93,7 +91,7 @@ struct SimulatorFindings: Sendable {
         return Finding(
             id: "disk.xcode.simulator.\(device.url.lastPathComponent)",
             scanner: .disk,
-            group: Self.group,
+            group: XcodeFindings.group,
             title: device.name,
             summary: String(localized: .xcodeSimulatorSummary),
             subtitle: device.system,
@@ -108,7 +106,7 @@ struct SimulatorFindings: Sendable {
                 ),
                 FactSection.amount(size: size, reclaimable: reclaimable),
             ],
-            owner: Self.owner,
+            owner: .xcode,
             removal: isEmpty
                 ? .blocked(String(localized: .xcodeSimulatorEmpty))
                 : command.map(Removal.command) ?? .unsupported,
@@ -125,7 +123,7 @@ struct SimulatorFindings: Sendable {
         return Finding(
             id: "disk.xcode.runtime.\(runtime.runtimeIdentifier)",
             scanner: .disk,
-            group: Self.group,
+            group: XcodeFindings.group,
             title: String(localized: .xcodeRuntimeTitle(system: system)),
             summary: String(localized: .xcodeRuntimeSummary),
             subtitle: String(localized: .xcodeRuntimeSubtitle(count: count)),
@@ -142,7 +140,7 @@ struct SimulatorFindings: Sendable {
                 ),
                 FactSection.amount(size: runtime.sizeBytes, reclaimable: runtime.sizeBytes),
             ],
-            owner: Self.owner,
+            owner: .xcode,
             removal: runtime.isDeletable
                 ? .command(.simulatorRuntime(runtime.records))
                 : .blocked(String(localized: .xcodeRuntimeLocked)),

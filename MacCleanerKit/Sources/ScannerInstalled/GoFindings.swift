@@ -23,7 +23,8 @@ struct GoFindings: Sendable {
             group: .installedGoGroup,
             source: .goInstall,
             summary: .installedGoSummary,
-            proposal: SafetyProposal(.review, because: .installedGoSafety)
+            proposal: SafetyProposal(.review, because: .installedGoSafety),
+            removal: .trash
         )
 
         return row.finding(url, size: size, isStale: isStale, usage: [usage].compactMap(\.self))

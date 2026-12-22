@@ -1,6 +1,17 @@
 {
   "sourceLanguage": "uk",
   "strings": {
+    "removal.tool.missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не знайдено інструмента, який це видаляє"
+          }
+        }
+      }
+    },
     "safety.leftover.without.evidence": {
       "extractionState": "manual",
       "localizations": {

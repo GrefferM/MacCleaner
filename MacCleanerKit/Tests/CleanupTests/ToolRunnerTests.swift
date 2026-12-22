@@ -12,7 +12,7 @@ struct ToolRunnerTests {
             attempts: 4
         )
 
-        let checker = ToolChecker(reader: process)
+        let checker = ToolChecker(reader: process, files: ReadOnlyFS())
 
         return try await ToolRunner(checker: checker, launcher: process) { _ in meter }.run(.dockerBuildCache)
     }
@@ -53,7 +53,12 @@ struct ToolRunnerTests {
     }
 
     private func delete(_ ids: [UUID], with process: RuntimeProcess) async throws -> Int64? {
-        let checker = ToolChecker(reader: process, interval: .milliseconds(1), attempts: 3)
+        let checker = ToolChecker(
+            reader: process,
+            files: ReadOnlyFS(),
+            interval: .milliseconds(1),
+            attempts: 3
+        )
 
         return try await ToolRunner(checker: checker, launcher: process) { _ in nil }.run(.simulatorRuntime(ids))
     }
@@ -68,5 +73,22 @@ struct ToolRunnerTests {
         }
 
         await #expect(throws: CleanupObstacle.changed) { try await delete([ids[0]], with: RuntimeProcess(ids)) }
+    }
+
+    @Test func packageMustReallyDisappear() async throws {
+        let home = try TemporaryDirectory()
+        let folder = try home.file("Cellar/tool/1.0/bin/tool", bytes: 1)
+        let package = try #require(ToolPackage(name: "tool", folder: folder))
+        let command = CleanupCommand.brewFormula(package, prefix: home.url, isMultiVersion: false)
+
+        func run(_ process: PackageProcess) async throws -> Int64? {
+            let checker = ToolChecker(reader: process, files: ReadOnlyFS())
+
+            return try await ToolRunner(checker: checker, launcher: process) { _ in nil }.run(command)
+        }
+
+        await #expect(throws: CleanupObstacle.packageRemains) { try await run(PackageProcess()) }
+        #expect(try await run(PackageProcess(removed: folder)) == nil)
+        await #expect(throws: CleanupObstacle.missing) { try await run(PackageProcess()) }
     }
 }

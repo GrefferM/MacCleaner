@@ -2,8 +2,7 @@ import Core
 import Foundation
 
 struct DockerFindings: Sendable {
-    private static let group = "Docker"
-    private static let owner = Owner.apps([Owner.App(name: "Docker", bundleID: "com.docker.docker")])
+    static let group = "Docker"
 
     let files: any FileReading
     let runner: any ProcessRunning
@@ -19,7 +18,7 @@ struct DockerFindings: Sendable {
             let output = try await runner.run(.dockerSystemDF)
 
             let usage = try DockerUsageParser.parse(output.stdout)
-            let volumes = try await volumes(usage)
+            let volumes = try await DockerVolumeFindings(runner: runner).collect(usage)
 
             contents = usage.filter { $0.kind != .volumes || volumes.isEmpty }.map(finding) + volumes
             reason = nil
@@ -39,55 +38,6 @@ struct DockerFindings: Sendable {
         let image = try diskImageFinding(contents: contents, unavailableBecause: reason)
 
         return SectionResult(image.map { [$0] } ?? [], skipped: reason)
-    }
-
-    private func volumes(_ usage: [DockerUsage]) async throws -> [Finding] {
-        guard usage.contains(where: { $0.kind == .volumes && $0.total > 0 }) else { return [] }
-
-        do {
-            return try DockerVolume.parse(await runner.run(.dockerVolumes).stdout).map(finding)
-        } catch let error as CancellationError {
-            throw error
-        } catch {
-            return []
-        }
-    }
-
-    private func finding(_ volume: DockerVolume) -> Finding {
-        let name = volume.name.wholeMatch(of: #/[0-9a-f]{64}/#) == nil ? volume.name : "\(volume.name.prefix(12))…"
-        let reclaimable = volume.isAttached ? 0 : volume.size
-
-        return Finding(
-            id: "disk.docker.volume.\(volume.name)",
-            scanner: .disk,
-            group: Self.group,
-            title: String(localized: .dockerVolumeTitle(name: name)),
-            summary: String(localized: .dockerVolumesSummary),
-            subtitle: String(localized: volume.isAttached ? .dockerVolumeAttached : .dockerVolumeDetached),
-            category: .docker,
-            size: volume.size,
-            reclaimable: reclaimable,
-            facts: [
-                FactSection(
-                    .factsOrigin,
-                    [
-                        Fact(.factSource, "Docker"),
-                        Fact(.factName, volume.name),
-                        Fact(.factFoundBy, AllowedCommand.dockerVolumes.commandLine),
-                    ]
-                ),
-                .amount(size: volume.size ?? 0, reclaimable: reclaimable),
-            ],
-            owner: Self.owner,
-            removal: removal(volume),
-            proposal: proposal(.volumes)
-        )
-    }
-
-    private func removal(_ volume: DockerVolume) -> Removal {
-        guard !volume.isAttached else { return .blocked(String(localized: .dockerVolumeBlocked)) }
-
-        return DockerVolumeName(volume.name).map { .command(.dockerVolume($0)) } ?? .unsupported
     }
 
     private func removal(_ usage: DockerUsage) -> Removal {
@@ -124,7 +74,7 @@ struct DockerFindings: Sendable {
                     ]
                 ),
             ],
-            owner: Self.owner,
+            owner: .docker,
             removal: removal(usage),
             proposal: proposal(usage.kind)
         )
@@ -150,7 +100,7 @@ struct DockerFindings: Sendable {
             size: size,
             reclaimable: reclaimable,
             facts: facts(size: size, reclaimable: reclaimable, unavailableBecause: reason),
-            owner: Self.owner,
+            owner: .docker,
             children: contents.isEmpty ? nil : contents,
             removal: contents.isEmpty ? .blocked(String(localized: .dockerStartFirst)) : .parts,
             proposal: SafetyProposal(.risky, because: .dockerDiskImageSafety)

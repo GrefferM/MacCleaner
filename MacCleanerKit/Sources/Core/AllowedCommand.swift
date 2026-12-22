@@ -28,7 +28,7 @@ public enum AllowedCommand: Hashable, Sendable {
         case .goCaches:
             ["/usr/local/go/bin/go"] + ToolPaths.inBinRoots("go")
         case .uvCache:
-            ToolPaths.inBinRoots("uv") + [".local/bin/uv", ".cargo/bin/uv"].map(Self.inHome)
+            ToolPaths.uvTool
         case .pipCache:
             ToolPaths.inBinRoots("pip3") + ["/Library/Frameworks/Python.framework/Versions/Current/bin/pip3"]
         case .launchctlList, .launchctlDisabled:
@@ -87,8 +87,4 @@ public enum AllowedCommand: Hashable, Sendable {
     public var commandLine: String { ([name] + arguments).joined(separator: " ") }
 
     private var name: String { self == .pipCache ? "pip3" : tool }
-
-    private static func inHome(_ path: String) -> String {
-        URL.homeDirectory.appending(path: path).path(percentEncoded: false)
-    }
 }

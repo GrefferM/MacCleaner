@@ -68,6 +68,12 @@ struct HomebrewFindings: Sendable {
             ],
             flags: isStale ? [.unused] : [],
             owner: .tool(formula.name),
+            removal: .command(
+                ToolPackage(name: formula.name, folder: formula.url).map {
+                    .brewFormula($0, prefix: Self.prefix(formula.url), isMultiVersion: formula.versions.count > 1)
+                },
+                installedIn: files
+            ),
             proposal: Self.proposal(role)
         )
 
@@ -104,8 +110,23 @@ struct HomebrewFindings: Sendable {
             flags: isStale ? [.unused] : [],
             owner: app.map { .apps([Owner.App(name: AppBundles.name(of: $0), bundleID: bundleID ?? "")]) }
                 ?? .tool(cask.token),
+            removal: removal(cask),
             proposal: SafetyProposal(.review, because: .installedBrewCaskSafety)
         )
+    }
+
+    private func removal(_ cask: BrewCask) -> Removal {
+        guard !cask.needsAdministrator else {
+            return .blocked(String(localized: .installedBrewCaskAdministrator(token: cask.token)))
+        }
+
+        let package = ToolPackage(name: cask.token, folder: cask.url)
+
+        return .command(package.map { .brewCask($0, prefix: Self.prefix(cask.url)) }, installedIn: files)
+    }
+
+    private static func prefix(_ url: URL) -> URL {
+        url.deletingLastPathComponent().deletingLastPathComponent()
     }
 
     private static func summary(_ role: PackageRole) -> LocalizedStringResource {

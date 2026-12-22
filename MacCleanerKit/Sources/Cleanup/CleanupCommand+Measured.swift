@@ -7,7 +7,7 @@ extension CleanupCommand {
         case .dockerBuildCache, .dockerImages, .dockerContainers, .dockerVolume: DockerDisk.url(home: home)
         case let .simulatorContents(id), let .simulatorDevice(id):
             SimulatorFolder.devices(home: home).appending(path: id.uuidString)
-        case .simulatorRuntime: nil
+        case .simulatorRuntime, .brewFormula, .brewCask, .npmPackage, .pipPackage, .uvTool, .uvPython: nil
         }
     }
 }

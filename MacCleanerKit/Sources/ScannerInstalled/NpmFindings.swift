@@ -52,6 +52,17 @@ struct NpmFindings: Sendable {
         )
     }
 
+    private func removal(_ package: Package) -> Removal {
+        let scope = package.url.deletingLastPathComponent().lastPathComponent
+        let folder = package.url.lastPathComponent
+        let name = scope.hasPrefix("@") ? "\(scope)/\(folder)" : folder
+
+        return .command(
+            ToolPackage(name: name, folder: package.url).map { .npmPackage($0, prefix: package.prefix) },
+            installedIn: files
+        )
+    }
+
     private func finding(_ package: Package, size: Int64?) -> Finding {
         Finding(
             id: "installed.npm.\(package.url.path(percentEncoded: false))",
@@ -74,6 +85,7 @@ struct NpmFindings: Sendable {
                 FactSection.amount(size: size, reclaimable: nil),
             ],
             owner: .tool(package.name),
+            removal: removal(package),
             proposal: SafetyProposal(.review, because: .installedNpmSafety)
         )
     }

@@ -30,7 +30,7 @@ final class CleanupStore {
     }
 
     func runningApps(of finding: Finding) -> [String] {
-        finding.command == nil ? apps.names(of: finding.owner) : []
+        finding.command == nil || finding.command?.package != nil ? apps.names(of: finding.owner) : []
     }
 
     func toggle(_ finding: Finding) {

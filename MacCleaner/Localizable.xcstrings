@@ -767,6 +767,17 @@
         }
       }
     },
+    "cleanup.obstacle.package": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команда виконалась, але пакет лишився на місці"
+          }
+        }
+      }
+    },
     "cleanup.obstacle.parts": {
       "extractionState": "manual",
       "localizations": {
@@ -906,6 +917,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Видаляє команда інструмента, повз Кошик, і повернути нічого не можна."
+          }
+        }
+      }
+    },
+    "cleanup.permanent.detail.packages": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видаляє менеджер пакетів, повз Кошик. Повернути з Історії не можна, лише встановити знову. Залежності, які стануть непотрібні, лишаться до наступного сканування."
           }
         }
       }

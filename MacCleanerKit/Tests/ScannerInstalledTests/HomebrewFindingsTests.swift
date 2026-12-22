@@ -48,6 +48,8 @@ struct HomebrewFindingsTests {
         )
         sizes[Self.caskroom.appending(path: "projector/4.220.0")] = 50_000
 
+        files[URL(filePath: "/opt/homebrew/bin/brew")] = Data()
+
         var stub = StubFiles(sizes: sizes, files: files)
         stub.used = [Self.office: Self.now.addingTimeInterval(-86_400)]
         stub.opened = [
@@ -67,6 +69,22 @@ struct HomebrewFindingsTests {
 
     private func finding(_ title: String) async throws -> Finding {
         try #require(try await findings().first { $0.title == title })
+    }
+
+    @Test func removalsNameExactPackage() async throws {
+        let removals = try await [finding("pagekit"), finding("swiftlint"), finding("OpenDesk")].map(\.command)
+
+        #expect(removals.map { $0?.commandLine } == [
+            "brew uninstall --formula pagekit",
+            "brew uninstall --formula --force swiftlint",
+            "brew uninstall --cask opendesk",
+        ])
+
+        guard case .blocked = try await finding("projector").removal else {
+            Issue.record("cask without receipt must be blocked")
+
+            return
+        }
     }
 
     @Test func requestedFormulasComeFirstThenCasksThenDependencies() async throws {

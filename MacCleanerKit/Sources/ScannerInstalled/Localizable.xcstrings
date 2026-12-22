@@ -89,6 +89,17 @@
         }
       }
     },
+    "installed.brew.cask.administrator": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для видалення потрібен пароль адміністратора, а застосунок його не питає. Виконай у терміналі: brew uninstall --cask %1$(token)@"
+          }
+        }
+      }
+    },
     "installed.brew.cask.safety": {
       "extractionState": "manual",
       "localizations": {
@@ -161,7 +172,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ти встановив її сам. Якщо вже не користуєшся, видаляй через Homebrew: він прибере й непотрібні залежності."
+            "value": "Ти встановив її сам. Залежності, які після неї стануть непотрібні, з'являться тут окремо після нового сканування."
           }
         }
       }

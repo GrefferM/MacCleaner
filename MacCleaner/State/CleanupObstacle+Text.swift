@@ -16,6 +16,7 @@ extension CleanupObstacle {
         case .remoteTool: .cleanupObstacleRemote
         case .simulatorRunning: .cleanupObstacleSimulator
         case .runtimeRemains: .cleanupObstacleRuntime
+        case .packageRemains: .cleanupObstaclePackage
         case .toolMissing: .cleanupObstacleToolMissing
         case .toolTimedOut: .cleanupObstacleToolTimeout
         case let .tool(reason): .cleanupObstacleTool(reason: reason)

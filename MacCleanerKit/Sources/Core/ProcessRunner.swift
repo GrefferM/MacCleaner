@@ -59,7 +59,7 @@ public struct ProcessRunner: ProcessRunning, CommandLaunching {
 
         process.executableURL = executable
         process.arguments = arguments
-        process.environment = environment
+        process.environment = environment(for: executable)
         process.standardInput = FileHandle.nullDevice
         process.standardOutput = stdout
         process.standardError = stderr
@@ -92,11 +92,17 @@ public struct ProcessRunner: ProcessRunning, CommandLaunching {
         (try? pipe.fileHandleForReading.readToEnd()) ?? Data()
     }
 
-    private static var environment: [String: String] {
-        [
-            "PATH": "/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin",
+    private static func environment(for executable: URL) -> [String: String] {
+        let folder = executable.deletingLastPathComponent().path(percentEncoded: false)
+
+        return [
+            "PATH": "\(folder):/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin",
             "HOME": URL.homeDirectory.path(percentEncoded: false),
             "HOMEBREW_NO_AUTO_UPDATE": "1",
+            "HOMEBREW_NO_AUTOREMOVE": "1",
+            "HOMEBREW_NO_ENV_HINTS": "1",
+            "PIP_BREAK_SYSTEM_PACKAGES": "1",
+            "PIP_DISABLE_PIP_VERSION_CHECK": "1",
             "LANG": "en_US.UTF-8",
         ]
     }

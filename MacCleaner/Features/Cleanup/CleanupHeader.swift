@@ -6,6 +6,16 @@ struct CleanupHeader: View {
     private static let titleFont = Font.system(size: 15, weight: .semibold)
     private static let gap: CGFloat = 2
 
+    private var permanentDetail: LocalizedStringResource {
+        if session.hasOnlyPackages {
+            .cleanupPermanentDetailPackages
+        } else if session.hasEstimate {
+            .cleanupPermanentDetail
+        } else {
+            .cleanupPermanentDetailExact
+        }
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.medium) {
             VStack(alignment: .leading, spacing: Self.gap) {
@@ -24,7 +34,7 @@ struct CleanupHeader: View {
                 if session.scope != .trash {
                     NoticeBanner(
                         title: session.scope == .permanent ? .cleanupPermanentTitleAll : .cleanupPermanentTitle,
-                        detail: session.hasEstimate ? .cleanupPermanentDetail : .cleanupPermanentDetailExact,
+                        detail: permanentDetail,
                         tint: .safetyRisky,
                         fill: .safetyRiskyFill
                     )

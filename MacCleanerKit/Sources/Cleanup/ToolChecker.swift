@@ -3,6 +3,7 @@ import Foundation
 
 struct ToolChecker: Sendable {
     let reader: any ProcessRunning
+    let files: any FileReading
     var interval = Duration.seconds(2)
     var attempts = 30
 
@@ -24,10 +25,14 @@ struct ToolChecker: Sendable {
             let devices = try await devices()[runtime.runtimeIdentifier] ?? []
 
             guard devices.allSatisfy(\.isShutdown) else { throw CleanupObstacle.simulatorRunning }
+        case .brewFormula, .brewCask, .npmPackage, .pipPackage, .uvTool, .uvPython:
+            guard command.package.map({ files.exists($0.folder) }) == true else { throw CleanupObstacle.missing }
         }
     }
 
     func confirm(_ command: CleanupCommand) async throws {
+        if let package = command.package, files.exists(package.folder) { throw CleanupObstacle.packageRemains }
+
         guard case let .simulatorRuntime(ids) = command else { return }
 
         for _ in 0..<attempts {

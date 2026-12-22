@@ -7,6 +7,7 @@ struct ToolRow {
     let source: Source
     let summary: LocalizedStringResource
     let proposal: SafetyProposal
+    let removal: Removal
 
     func finding(_ url: URL, size: Int64?, isStale: Bool = false, usage: [Fact] = []) -> Finding {
         let reclaimable = isStale ? size : nil
@@ -27,6 +28,7 @@ struct ToolRow {
             ],
             flags: isStale ? [.unused] : [],
             owner: .tool(title),
+            removal: removal,
             proposal: proposal
         )
     }

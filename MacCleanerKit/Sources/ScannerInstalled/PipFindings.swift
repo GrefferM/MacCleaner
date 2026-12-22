@@ -7,6 +7,8 @@ struct PipFindings: Sendable {
         let sitePackages: URL
         let version: String
         let place: LocalizedStringResource
+        let pythons: [URL]
+        var isUser = false
     }
 
     let files: any FileReading
@@ -21,7 +23,9 @@ struct PipFindings: Sendable {
             Environment(
                 sitePackages: $0.appending(path: "lib/python/site-packages"),
                 version: $0.lastPathComponent,
-                place: .installedPipPlaceUser
+                place: .installedPipPlaceUser,
+                pythons: Self.pythons($0.lastPathComponent),
+                isUser: true
             )
         }
 
@@ -36,7 +40,8 @@ struct PipFindings: Sendable {
                     Environment(
                         sitePackages: $0.appending(path: "site-packages"),
                         version: String($0.lastPathComponent.dropFirst("python".count)),
-                        place: .installedPipPlaceHomebrew
+                        place: .installedPipPlaceHomebrew,
+                        pythons: [prefix.appending(path: "bin/\($0.lastPathComponent)")]
                     )
                 }
         }
@@ -51,7 +56,25 @@ struct PipFindings: Sendable {
     private func sites(in root: URL, version: String, place: LocalizedStringResource) -> [Environment] {
         files.children(of: root.appending(path: "lib"))
             .filter { $0.lastPathComponent.hasPrefix("python") }
-            .map { Environment(sitePackages: $0.appending(path: "site-packages"), version: version, place: place) }
+            .map {
+                Environment(
+                    sitePackages: $0.appending(path: "site-packages"),
+                    version: version,
+                    place: place,
+                    pythons: [root.appending(path: "bin/\($0.lastPathComponent)")]
+                )
+            }
+    }
+
+    private static func pythons(_ version: String) -> [URL] {
+        [
+            "/Library/Frameworks/Python.framework/Versions/\(version)/bin",
+            "/opt/homebrew/bin",
+            "/usr/local/bin",
+            "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/\(version)/bin",
+            "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/\(version)/bin",
+        ]
+        .map { URL(filePath: $0).appending(path: "python\(version)") }
     }
 
     private func findings(_ environment: Environment) -> [Finding] {
@@ -73,7 +96,9 @@ struct PipFindings: Sendable {
         }
 
         return packages.map { package in
-            finding(package, role: .of(isRequested: package.isRequested, users: users[package.key] ?? []), group: group)
+            let role = PackageRole.of(isRequested: package.isRequested, users: users[package.key] ?? [])
+
+            return finding(package, role: role, group: group, in: environment)
         }
     }
 
@@ -90,7 +115,12 @@ struct PipFindings: Sendable {
         return seen
     }
 
-    private func finding(_ package: PipPackage, role: PackageRole, group: String) -> Finding {
+    private func finding(
+        _ package: PipPackage,
+        role: PackageRole,
+        group: String,
+        in environment: Environment
+    ) -> Finding {
         let size = package.size > 0 ? package.size : nil
         let reclaimable = role.isOrphan ? size : nil
         let usage = role.isRequested ? [] : [Fact(.installedFactRequiredBy, role.users)]
@@ -122,6 +152,12 @@ struct PipFindings: Sendable {
                 FactSection.amount(size: size, reclaimable: reclaimable),
             ],
             owner: .tool(package.name),
+            removal: .command(
+                ToolPackage(name: package.name, folder: package.url).map {
+                    .pipPackage($0, pythons: environment.pythons, isUser: environment.isUser)
+                },
+                installedIn: files
+            ),
             proposal: proposal(role)
         )
     }

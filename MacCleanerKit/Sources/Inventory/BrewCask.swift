@@ -7,6 +7,12 @@ public struct BrewCask: Sendable {
     public let apps: [String]
     public let dependencies: [String]
     public let installed: Date?
+    public let needsAdministrator: Bool
+
+    private static let userArtifacts: Set<String> = [
+        "app", "artifact", "bash_completion", "binary", "command_wrapper", "fish_completion", "font",
+        "manpage", "suite", "zap", "zsh_completion",
+    ]
 
     public var token: String { url.lastPathComponent }
     public var version: String { versions.last?.lastPathComponent ?? "" }
@@ -25,7 +31,8 @@ public struct BrewCask: Sendable {
             versions: versions,
             apps: artifacts.flatMap { $0["app"] as? [String] ?? [] },
             dependencies: dependencies,
-            installed: Homebrew.date(receipt)
+            installed: Homebrew.date(receipt),
+            needsAdministrator: artifacts.isEmpty || !Set(artifacts.flatMap(\.keys)).isSubset(of: userArtifacts)
         )
     }
 }

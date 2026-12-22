@@ -15,7 +15,9 @@ struct ToolCheckerTests {
             """
 
         do {
-            try await ToolChecker(reader: StubProcess(devices: devices, runtimes: runtimes)).check(command)
+            let process = StubProcess(devices: devices, runtimes: runtimes)
+
+            try await ToolChecker(reader: process, files: ReadOnlyFS()).check(command)
 
             return nil
         } catch {

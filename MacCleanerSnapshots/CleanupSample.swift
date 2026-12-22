@@ -25,6 +25,13 @@ enum CleanupSample {
         command("iOS 26.4 для симуляторів", 8_490_000_000, .review, .simulatorRuntime([UUID(), UUID()])),
     ]
 
+    static let packages = [
+        package("mediakit", 54_400_000) { .brewFormula($0, prefix: brew, isMultiVersion: false) },
+        package("OpenDesk", 845_800_000) { .brewCask($0, prefix: brew) },
+    ]
+
+    private static let brew = URL(filePath: "/opt/homebrew")
+
     static let refusals = [
         CleanupRefusal(
             findingID: "uv",
@@ -78,6 +85,23 @@ enum CleanupSample {
                     FileIdentity(number: 1, created: .distantPast, kind: "NSFileTypeDirectory")
                 ),
             size: finding.removableBytes
+        )
+    }
+
+    private static func package(
+        _ name: String,
+        _ size: Int64,
+        _ make: (ToolPackage) -> CleanupCommand
+    ) -> Finding {
+        Finding(
+            id: name,
+            scanner: .installed,
+            group: "Homebrew",
+            title: name,
+            summary: name,
+            size: size,
+            removal: ToolPackage(name: name.lowercased(), folder: brew).map { .command(make($0)) } ?? .unsupported,
+            proposal: SafetyProposal(.review, because: "Ти встановив її сам.")
         )
     }
 

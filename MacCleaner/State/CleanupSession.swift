@@ -44,6 +44,7 @@ final class CleanupSession: Identifiable {
     }
 
     var hasEstimate: Bool { chosenItems.contains { $0.command?.isEstimate == true } }
+    var hasOnlyPackages: Bool { chosenItems.compactMap(\.command).allSatisfy { $0.package != nil } }
     var chosenSize: Int64 { chosenItems.reduce(0) { $0 + $1.size } }
     var hasRisky: Bool { chosenItems.contains { $0.safety == .risky } }
     var runningNames: [String] { Set(running.values.flatMap(\.self)).sorted() }
