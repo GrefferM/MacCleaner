@@ -70,7 +70,7 @@ struct ShellView: View {
                     }
 
                     detail
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity)
 
                     if screen != .history {
                         CleanupBar()

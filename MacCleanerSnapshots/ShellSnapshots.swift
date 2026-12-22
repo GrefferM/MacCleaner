@@ -113,6 +113,31 @@ struct ShellSnapshots {
         try await Snapshot.record("shell-installed-findings", content: shell)
     }
 
+    @Test(arguments: [CGSize(width: 1_250, height: 780), CGSize(width: 960, height: 620)])
+    func installedFromEverySource(size: CGSize) async throws {
+        let sources: [Source] = [.appBundle, .homebrew, .npm, .pip, .goInstall, .manualCopy]
+
+        let findings = sources.flatMap { source in
+            (1...20).map { index in
+                Finding(
+                    id: "\(source).\(index)",
+                    scanner: .installed,
+                    group: "\(source)",
+                    title: "\(source) \(index)",
+                    summary: "a",
+                    category: source == .appBundle ? .apps : nil,
+                    size: 1_000_000_000,
+                    source: source,
+                    proposal: SafetyProposal(.review, because: "a")
+                )
+            }
+        }
+
+        let shell = ShellFixture.shell(.installed, scanners: [StubScanner(id: .installed, findings: findings)])
+
+        try await Snapshot.record("shell-installed-sources", size: size, settle: .seconds(6), content: shell)
+    }
+
     @Test func installed() async throws {
         try await Snapshot.record("shell-installed", content: ShellFixture.shell(.installed))
     }

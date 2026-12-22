@@ -28,17 +28,17 @@ struct InstalledView: View {
                     )
                 }
 
-                Picker(String(localized: current.title), selection: Binding(get: { current }, set: { segment = $0 })) {
-                    ForEach(segments, id: \.self) { segment in
+                SegmentPicker(
+                    items: segments.map { segment in
                         let count = findings.filter(segment.matches).count
 
-                        Text(.installedSegmentCount(title: String(localized: segment.title), count: count))
-                            .tag(segment)
-                    }
-                }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .fixedSize()
+                        return .init(
+                            value: segment,
+                            title: .installedSegmentCount(title: String(localized: segment.title), count: count)
+                        )
+                    },
+                    selection: Binding { current } set: { segment = $0 }
+                )
 
                 if current == .outside {
                     InfoBanner(text: .installedOutsideBanner)
