@@ -4,6 +4,7 @@ struct SelectionBar: View {
     let count: Int
     let size: Int64
     let parts: String
+    let title: LocalizedStringResource
     let isEnabled: Bool
     let onClear: () -> Void
     let onMove: () -> Void
@@ -32,7 +33,7 @@ struct SelectionBar: View {
                 .tint(.accentColor)
 
             Button(action: onMove) {
-                Label(String(localized: .cleanupMoveMarked), systemImage: "trash")
+                Label(String(localized: title), systemImage: "trash")
             }
             .buttonStyle(.borderedProminent)
             .buttonBorderShape(.capsule)

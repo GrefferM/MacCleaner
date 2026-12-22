@@ -5,19 +5,35 @@ struct CleanupFooter: View {
     let onClose: () -> Void
     let onRestoreAll: () -> Void
 
+    private var confirmTitle: LocalizedStringResource {
+        switch session.scope {
+        case .trash: .cleanupMove
+        case .permanent: .cleanupRemove
+        case .mixed: .cleanupClean
+        }
+    }
+
+    private var confirmNote: LocalizedStringResource {
+        switch session.scope {
+        case .trash: .cleanupConfirmNote
+        case .permanent: .cleanupConfirmNotePermanent
+        case .mixed: .cleanupConfirmNoteMixed
+        }
+    }
+
     var body: some View {
         HStack(spacing: Spacing.small) {
             switch session.phase {
             case .planning, .confirming:
-                note(.cleanupConfirmNote, symbol: "clock.arrow.circlepath")
+                note(confirmNote, symbol: session.scope == .permanent ? "info.circle" : "clock.arrow.circlepath")
 
                 Spacer()
 
                 Button(String(localized: .actionCancel), action: onClose)
                     .keyboardShortcut(.cancelAction)
 
-                Button(String(localized: .cleanupMove), action: session.start)
-                    .keyboardShortcut(session.hasRisky ? nil : .defaultAction)
+                Button(String(localized: confirmTitle), action: session.start)
+                    .keyboardShortcut(session.hasRisky || session.scope != .trash ? nil : .defaultAction)
                     .disabled(session.phase == .planning || session.chosen.isEmpty)
             case .running:
                 note(.cleanupStopNote, symbol: "info.circle")
@@ -27,12 +43,16 @@ struct CleanupFooter: View {
                 Button(String(localized: .actionStop), action: session.stop)
                     .disabled(session.isStopping)
             case .finished:
-                Button(String(localized: .historyRestoreAll), action: onRestoreAll)
-                    .disabled(session.trashedEntries.isEmpty)
+                if session.scope != .permanent {
+                    Button(String(localized: .historyRestoreAll), action: onRestoreAll)
+                        .disabled(session.trashedEntries.isEmpty)
+                }
 
                 Spacer()
 
-                Button(String(localized: .actionOpenTrash), action: FileActions.openTrash)
+                if session.scope != .permanent {
+                    Button(String(localized: .actionOpenTrash), action: FileActions.openTrash)
+                }
 
                 Button(String(localized: .actionDone), action: onClose)
                     .keyboardShortcut(.defaultAction)

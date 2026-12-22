@@ -568,7 +568,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Невикористані образи завантажаться знову при наступному pull чи збірці."
+            "value": "Образи з реєстру завантажаться знову. Зібрані локально доведеться збирати наново."
           }
         }
       }
@@ -606,6 +606,28 @@
         }
       }
     },
+    "docker.nothing.unused": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Немає чого прибирати"
+          }
+        }
+      }
+    },
+    "docker.start.first": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спершу запусти Docker і проскануй Диск знову"
+          }
+        }
+      }
+    },
     "docker.usage.subtitle": {
       "extractionState": "manual",
       "localizations": {
@@ -613,6 +635,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$(total)lld шт., використовується %2$(active)lld"
+          }
+        }
+      }
+    },
+    "docker.volume.attached": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "підключено до контейнера"
+          }
+        }
+      }
+    },
+    "docker.volume.blocked": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Том використовує контейнер. Спершу треба прибрати контейнер"
+          }
+        }
+      }
+    },
+    "docker.volume.detached": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "не підключено до жодного контейнера"
+          }
+        }
+      }
+    },
+    "docker.volume.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Том %1$(name)@"
           }
         }
       }
@@ -657,6 +723,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Томи"
+          }
+        }
+      }
+    },
+    "docker.volumes.unlisted": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker не віддав список томів, а прибирати всі разом небезпечно"
           }
         }
       }
@@ -745,6 +822,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Змінено"
+          }
+        }
+      }
+    },
+    "fact.name": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Назва"
           }
         }
       }

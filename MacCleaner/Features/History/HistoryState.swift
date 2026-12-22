@@ -4,6 +4,7 @@ import SwiftUI
 enum HistoryState {
     case trashed
     case gone
+    case removed
     case restored(Date?)
     case failed(String)
 
@@ -11,6 +12,7 @@ enum HistoryState {
         self = switch entry.state {
         case .started: .failed(String(localized: .historyReasonStarted))
         case .trashed: isPresent ? .trashed : .gone
+        case .removed: .removed
         case let .restored(date): .restored(date)
         case let .failed(obstacle): .failed(String(localized: obstacle.text))
         }
@@ -20,6 +22,7 @@ enum HistoryState {
         switch self {
         case .trashed: .historyStateTrashed
         case .gone: .historyStateGone
+        case .removed: .historyStateRemoved
         case .restored: .historyStateRestored
         case .failed: .historyStateFailed
         }
@@ -28,6 +31,7 @@ enum HistoryState {
     var help: String {
         switch self {
         case .trashed: ""
+        case .removed: String(localized: .historyRemovedHelp)
         case .gone: String(localized: .cleanupObstacleGone)
         case .restored(nil): String(localized: .historyRestoredOutside)
         case let .restored(date?):
@@ -50,7 +54,7 @@ enum HistoryState {
 
     var tint: Color {
         switch self {
-        case .trashed: .textSecondary
+        case .trashed, .removed: .textSecondary
         case .gone: .textTertiary
         case .restored: .safetySafe
         case .failed: .safetyRisky
@@ -59,7 +63,7 @@ enum HistoryState {
 
     var fill: Color {
         switch self {
-        case .trashed: .bgSunken
+        case .trashed, .removed: .bgSunken
         case .gone: .clear
         case .restored: .safetySafeFill
         case .failed: .safetyRiskyFill

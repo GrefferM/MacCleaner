@@ -13,6 +13,10 @@ extension CleanupObstacle {
         case .changed: .cleanupObstacleChangedRun
         case .occupied: .cleanupObstacleOccupied
         case .notInTrash: .cleanupObstacleGone
+        case .remoteTool: .cleanupObstacleRemote
+        case .toolMissing: .cleanupObstacleToolMissing
+        case .toolTimedOut: .cleanupObstacleToolTimeout
+        case let .tool(reason): .cleanupObstacleTool(reason: reason)
         case let .system(reason): .cleanupObstacleSystem(reason: reason)
         }
     }

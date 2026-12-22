@@ -2,6 +2,8 @@ import Foundation
 
 public enum AllowedCommand: Hashable, Sendable {
     case dockerSystemDF
+    case dockerVolumes
+    case dockerEndpoint
     case npmCache
     case goCaches
     case pipCache
@@ -17,18 +19,16 @@ public enum AllowedCommand: Hashable, Sendable {
 
     public static let packageCaches: [AllowedCommand] = [.npmCache, .goCaches, .pipCache, .brewCache, .uvCache]
 
-    private static let binRoots = ["/opt/homebrew/bin", "/usr/local/bin"]
-
     var executables: [String] {
         switch self {
-        case .dockerSystemDF:
-            Self.binRoots.map { "\($0)/docker" } + ["/Applications/Docker.app/Contents/Resources/bin/docker"]
+        case .dockerSystemDF, .dockerVolumes, .dockerEndpoint:
+            ToolPaths.docker
         case .goCaches:
-            ["/usr/local/go/bin/go"] + Self.binRoots.map { "\($0)/go" }
+            ["/usr/local/go/bin/go"] + ToolPaths.inBinRoots("go")
         case .uvCache:
-            Self.binRoots.map { "\($0)/uv" } + [".local/bin/uv", ".cargo/bin/uv"].map(Self.inHome)
+            ToolPaths.inBinRoots("uv") + [".local/bin/uv", ".cargo/bin/uv"].map(Self.inHome)
         case .pipCache:
-            Self.binRoots.map { "\($0)/pip3" } + ["/Library/Frameworks/Python.framework/Versions/Current/bin/pip3"]
+            ToolPaths.inBinRoots("pip3") + ["/Library/Frameworks/Python.framework/Versions/Current/bin/pip3"]
         case .launchctlList, .launchctlDisabled:
             ["/bin/launchctl"]
         case .processes:
@@ -38,13 +38,15 @@ public enum AllowedCommand: Hashable, Sendable {
         case .spotlightStatus:
             ["/usr/bin/mdutil"]
         case .npmCache, .brewCache:
-            Self.binRoots.map { "\($0)/\(tool)" }
+            ToolPaths.inBinRoots(tool)
         }
     }
 
     var arguments: [String] {
         switch self {
         case .dockerSystemDF: ["system", "df", "--format", "{{json .}}"]
+        case .dockerVolumes: ["system", "df", "--verbose", "--format", "{{json .Volumes}}"]
+        case .dockerEndpoint: ["context", "inspect", "--format", "{{.Endpoints.docker.Host}}"]
         case .npmCache: ["config", "get", "cache"]
         case .goCaches: ["env", "GOMODCACHE", "GOCACHE"]
         case .pipCache: ["cache", "dir"]
@@ -62,7 +64,7 @@ public enum AllowedCommand: Hashable, Sendable {
 
     public var tool: String {
         switch self {
-        case .dockerSystemDF: "docker"
+        case .dockerSystemDF, .dockerVolumes, .dockerEndpoint: "docker"
         case .npmCache: "npm"
         case .goCaches: "go"
         case .pipCache: "pip"

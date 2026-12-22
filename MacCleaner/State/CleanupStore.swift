@@ -30,7 +30,7 @@ final class CleanupStore {
     }
 
     func runningApps(of finding: Finding) -> [String] {
-        apps.names(of: finding.owner)
+        finding.command == nil ? apps.names(of: finding.owner) : []
     }
 
     func toggle(_ finding: Finding) {
@@ -75,8 +75,15 @@ final class CleanupStore {
         guard let session else { return }
 
         let done = session.trashedEntries
-        let paths = Set(done.map(\.original.components))
-        let gone = session.findings.filter { $0.paths.allSatisfy { paths.contains($0.components) } }.map(\.id)
+        let paths = Set(done.compactMap(\.original?.components))
+        let removed = Set(session.removedEntries.map(\.findingID))
+
+        let gone = session.findings.filter { finding in
+            guard finding.command == nil else { return removed.contains(finding.id) }
+
+            return finding.paths.allSatisfy { paths.contains($0.components) }
+        }
+        .map(\.id)
 
         for entry in done {
             moved[entry.id] = entry
@@ -84,6 +91,7 @@ final class CleanupStore {
 
         marked.subtract(gone)
         scans.hide(Set(gone))
+        scans.refreshVolume()
         self.session = nil
     }
 

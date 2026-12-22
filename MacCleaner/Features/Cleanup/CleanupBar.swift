@@ -11,8 +11,9 @@ struct CleanupBar: View {
         if !findings.isEmpty {
             SelectionBar(
                 count: findings.count,
-                size: findings.reduce(0) { $0 + ($1.size ?? 0) },
+                size: findings.reduce(0) { $0 + $1.removableBytes },
                 parts: parts(findings),
+                title: findings.contains { $0.command != nil } ? .cleanupCleanMarked : .cleanupMoveMarked,
                 isEnabled: !scans.isScanning,
                 onClear: cleanup.clear,
                 onMove: cleanup.open

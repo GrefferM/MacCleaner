@@ -6,8 +6,8 @@ extension CleanupSession {
     var sections: [CleanupSection] {
         switch phase {
         case .planning: []
-        case .confirming: levels(plan.items) + refused
-        case .running: levels(chosenItems)
+        case .confirming: permanent(plan.items) + levels(plan.items) + refused
+        case .running: permanent(chosenItems) + levels(chosenItems)
         case .finished: outcomes(chosenItems)
         }
     }
@@ -17,7 +17,7 @@ extension CleanupSession {
 
         let rows = plan.refusals.enumerated().map { index, refusal in
             CleanupRow(
-                id: URL(filePath: "/refused/\(index)"),
+                id: "refused.\(index)",
                 title: refusal.title,
                 path: refusal.url?.displayPath ?? "",
                 tag: nil,
@@ -30,22 +30,32 @@ extension CleanupSession {
         return [CleanupSection(kind: .refused, rows: rows)]
     }
 
+    private func permanent(_ items: [CleanupItem]) -> [CleanupSection] {
+        section(.permanent, items.filter { $0.command != nil })
+    }
+
     private func levels(_ items: [CleanupItem]) -> [CleanupSection] {
-        Safety.allCases.compactMap { level in
-            let members = items.filter { $0.safety == level }
-            let picked = members.filter { chosen.contains($0.id) }
+        Safety.allCases.flatMap { level in
+            section(.level(level), items.filter { $0.command == nil && $0.safety == level })
+        }
+    }
 
-            guard !members.isEmpty else { return nil }
+    private func section(_ kind: CleanupSection.Kind, _ members: [CleanupItem]) -> [CleanupSection] {
+        guard !members.isEmpty else { return [] }
 
-            return CleanupSection(
-                kind: .level(level),
+        let picked = members.filter { chosen.contains($0.id) }
+        let isPartial = picked.count < members.count
+
+        return [
+            CleanupSection(
+                kind: kind,
                 rows: rows(members),
-                count: picked.count == members.count
-                    ? nil
-                    : String(localized: .cleanupCountPart(done: picked.count, total: members.count)),
+                count: isPartial
+                    ? String(localized: .cleanupCountPart(done: picked.count, total: members.count))
+                    : nil,
                 size: picked.reduce(0) { $0 + $1.size }
             )
-        }
+        ]
     }
 
     private func outcomes(_ items: [CleanupItem]) -> [CleanupSection] {
@@ -54,6 +64,7 @@ extension CleanupSession {
         return [
             CleanupSection(kind: .failed, rows: all.filter { $0.status == .failed }),
             CleanupSection(kind: .trashed, rows: all.filter { $0.status == .done }, size: trashedSize),
+            CleanupSection(kind: .removed, rows: all.filter { $0.status == .removed }, size: removedSize),
             CleanupSection(kind: .restored, rows: all.filter { $0.status == .returned }),
             CleanupSection(kind: .untouched, rows: all.filter { $0.status == .waiting }),
         ].filter { !$0.rows.isEmpty }
@@ -71,10 +82,10 @@ extension CleanupSession {
         return CleanupRow(
             id: item.id,
             title: item.title,
-            path: item.url.displayPath,
+            path: item.place,
             tag: isBusy ? .cleanupTagRunning : finding?.tag,
             reason: reason,
-            size: item.size,
+            size: results[item.id]?.size ?? item.size,
             status: status
         )
     }
@@ -85,7 +96,7 @@ extension CleanupSession {
         isBusy: Bool
     ) -> (CleanupRow.Status, String) {
         guard phase != .confirming else {
-            let reason = item.safety == .safe ? "" : finding?.safetyReason ?? ""
+            let reason = item.safety == .safe && item.command == nil ? "" : finding?.safetyReason ?? ""
 
             return (
                 .choice(isOn: chosen.contains(item.id)),
@@ -98,6 +109,7 @@ extension CleanupSession {
         case .started where phase == .finished: (.failed, String(localized: .historyReasonStarted))
         case .started: (.running, "")
         case .trashed: (.done, "")
+        case .removed: (.removed, "")
         case .restored: (.returned, "")
         case let .failed(obstacle): (.failed, String(localized: obstacle.text))
         }

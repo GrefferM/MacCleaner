@@ -8,10 +8,19 @@ extension Finding {
         return switch removal {
         case .trash: paths.isEmpty ? .cleanupObstacleUnsupported : nil
         case .parts: .cleanupObstacleParts
-        case let .command(tool): .cleanupObstacleCommand(tool: tool)
+        case .command: nil
+        case let .tool(name): .cleanupObstacleCommand(tool: name)
+        case let .blocked(reason): "\(reason)"
         case .unsupported: .cleanupObstacleUnsupported
         }
     }
 
-    var isSafeToMark: Bool { safety == .safe && markObstacle == nil }
+    var command: CleanupCommand? {
+        guard case let .command(command) = removal else { return nil }
+
+        return command
+    }
+
+    var removableBytes: Int64 { (command == nil ? size : reclaimable) ?? 0 }
+    var isSafeToMark: Bool { safety == .safe && command == nil && markObstacle == nil }
 }

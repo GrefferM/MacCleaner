@@ -37,8 +37,8 @@ struct HistoryInspector: View {
                     ])
                 }
 
-                InspectorSection(title: String(localized: .historyOriginal)) {
-                    PathText(path: entry.original.displayPath)
+                InspectorSection(title: String(localized: entry.command == nil ? .historyOriginal : .historyCommand)) {
+                    PathText(path: entry.place)
                 }
 
                 if isPresent, let trashed = entry.trashed {

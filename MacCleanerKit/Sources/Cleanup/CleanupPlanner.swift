@@ -22,6 +22,12 @@ struct CleanupPlanner: Sendable {
                 continue
             }
 
+            if case let .command(command) = finding.removal {
+                items.append(CleanupItem(finding: finding, target: .command(command), size: finding.reclaimable ?? 0))
+
+                continue
+            }
+
             for url in finding.paths {
                 try Task.checkCancellation()
 
@@ -39,9 +45,11 @@ struct CleanupPlanner: Sendable {
     private func obstacle(for finding: Finding) -> CleanupObstacle? {
         guard finding.safety != .protected else { return .protected }
 
-        guard case .trash = finding.removal else { return .unsupported }
-
-        return finding.paths.isEmpty ? .noPath : nil
+        return switch finding.removal {
+        case .command: nil
+        case .trash: finding.paths.isEmpty ? .noPath : nil
+        case .unsupported, .tool, .blocked, .parts: .unsupported
+        }
     }
 
     private func item(_ finding: Finding, at url: URL) throws -> CleanupItem {
@@ -51,9 +59,8 @@ struct CleanupPlanner: Sendable {
 
         return CleanupItem(
             finding: finding,
-            url: url.standardizedFileURL,
-            size: try size(of: url),
-            identity: identity
+            target: .file(url.standardizedFileURL, identity),
+            size: try size(of: url)
         )
     }
 
@@ -68,10 +75,13 @@ struct CleanupPlanner: Sendable {
     }
 
     private func outermost(_ items: [CleanupItem]) -> [CleanupItem] {
-        var seen: Set<[String]> = []
+        let urls = items.compactMap(\.url)
+        var seen: Set<CleanupItem.ID> = []
 
         return items.filter { item in
-            !items.contains { item.url.isInside($0.url) } && seen.insert(item.url.components).inserted
+            let isNested = item.url.map { url in urls.contains(where: url.isInside) } ?? false
+
+            return !isNested && seen.insert(item.id).inserted
         }
     }
 

@@ -34,6 +34,10 @@ struct CleanupStatusIcon: View {
             Image(systemName: "checkmark.circle")
                 .foregroundStyle(.safetySafe)
                 .accessibilityLabel(Text(.historyStateTrashed))
+        case .removed:
+            Image(systemName: "checkmark.circle")
+                .foregroundStyle(.safetySafe)
+                .accessibilityLabel(Text(.historyStateRemoved))
         case .returned:
             Image(systemName: "arrow.uturn.backward")
                 .foregroundStyle(.safetySafe)

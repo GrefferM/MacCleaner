@@ -16,12 +16,14 @@ struct FindingTable: View {
 
     @State private var expanded: Set<String> = []
     @State private var visibleCounts: [String: Int] = [:]
+    @State private var isNarrow = false
     @State private var reveals: [String: Task<Void, Never>] = [:]
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.searchQuery) private var query
     @Environment(\.findingMarks) private var marks
 
     private static let waveLimit = 12
+    nonisolated private static let narrowWidth: CGFloat = 605
 
     init(
         groups: [FindingGroup],
@@ -50,6 +52,11 @@ struct FindingTable: View {
     var body: some View {
         ScrollViewReader { proxy in
             table
+                .onGeometryChange(for: Bool.self) { proxy in
+                    proxy.size.width < Self.narrowWidth
+                } action: { isNarrow in
+                    self.isNarrow = isNarrow
+                }
                 .onKeyPress(.space) { toggleMark() }
                 .overlay {
                     if !query.isEmpty, searchedGroups.isEmpty {
@@ -119,11 +126,13 @@ struct FindingTable: View {
 
             nameColumn(.columnLabel, min: 160, ideal: 220)
 
-            TableColumn(String(localized: .columnSigner)) { row in
-                DetailText(text: row.finding?.signer?.replacing(#/\s\([A-Z0-9]{10}\)$/#, with: ""))
-                    .rowToggle(row, action: toggle)
+            if !isNarrow {
+                TableColumn(String(localized: .columnSigner)) { row in
+                    DetailText(text: row.finding?.signer?.replacing(#/\s\([A-Z0-9]{10}\)$/#, with: ""))
+                        .rowToggle(row, action: toggle)
+                }
+                .width(100)
             }
-            .width(100)
 
             TableColumn(String(localized: .columnState)) { row in
                 StateText(finding: row.finding)
@@ -142,17 +151,19 @@ struct FindingTable: View {
 
             nameColumn(.columnName, min: 150, ideal: 208)
 
-            TableColumn(String(localized: .columnSource)) { row in
-                Group {
-                    if let source = row.finding?.source {
-                        SourceChip(source: source)
-                    } else {
-                        Color.clear
+            if !isNarrow {
+                TableColumn(String(localized: .columnSource)) { row in
+                    Group {
+                        if let source = row.finding?.source {
+                            SourceChip(source: source)
+                        } else {
+                            Color.clear
+                        }
                     }
+                    .rowToggle(row, action: toggle)
                 }
-                .rowToggle(row, action: toggle)
+                .width(118)
             }
-            .width(118)
 
             sizeColumn
 
@@ -167,11 +178,13 @@ struct FindingTable: View {
 
             nameColumn(.columnName, min: 150, ideal: 208)
 
-            TableColumn(String(localized: .columnApp)) { row in
-                DetailText(text: row.finding?.status)
-                    .rowToggle(row, action: toggle)
+            if !isNarrow {
+                TableColumn(String(localized: .columnApp)) { row in
+                    DetailText(text: row.finding?.status)
+                        .rowToggle(row, action: toggle)
+                }
+                .width(104)
             }
-            .width(104)
 
             sizeColumn
 
@@ -186,7 +199,9 @@ struct FindingTable: View {
 
             nameColumn(.columnName, min: 160, ideal: 220)
 
-            sizeColumn
+            if !isNarrow {
+                sizeColumn
+            }
 
             TableColumn(String(localized: .columnReclaimable)) { row in
                 SizeText(bytes: row.reclaimable, isMuted: row.isContext)

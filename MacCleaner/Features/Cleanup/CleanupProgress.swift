@@ -3,7 +3,7 @@ import SwiftUI
 struct CleanupProgress: View {
     let done: Int
     let total: Int
-    let size: Int64
+    let size: LocalizedStringResource
 
     var body: some View {
         VStack(spacing: Spacing.tight) {
@@ -13,7 +13,7 @@ struct CleanupProgress: View {
             HStack {
                 Text(.cleanupCountPart(done: done, total: total))
                 Spacer()
-                Text(.cleanupProgressSize(size: size.fileSize))
+                Text(size)
             }
             .font(.callout)
             .monospacedDigit()

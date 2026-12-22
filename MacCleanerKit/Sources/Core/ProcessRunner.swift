@@ -1,6 +1,6 @@
 import Foundation
 
-public struct ProcessRunner: ProcessRunning {
+public struct ProcessRunner: ProcessRunning, CommandLaunching {
     private let files: any FileReading
     private let timeout: Duration
 
@@ -11,16 +11,23 @@ public struct ProcessRunner: ProcessRunning {
 
     @concurrent
     public func run(_ command: AllowedCommand) async throws -> CommandOutput {
-        let candidates = command.executables.map { URL(filePath: $0) }
+        try await launch(command.executables, command.arguments, timeout: timeout)
+    }
+
+    @concurrent
+    package func launch(
+        _ executables: [String],
+        _ arguments: [String],
+        timeout: Duration
+    ) async throws -> CommandOutput {
+        let candidates = executables.map { URL(filePath: $0) }
 
         guard let executable = candidates.first(where: files.exists) else {
             throw CommandError.notInstalled
         }
 
-        let timeout = timeout
-
         let output = try await withThrowingTaskGroup(of: CommandOutput.self) { group in
-            group.addTask { try await Self.execute(executable, arguments: command.arguments) }
+            group.addTask { try await Self.execute(executable, arguments: arguments) }
 
             group.addTask {
                 try await Task.sleep(for: timeout)

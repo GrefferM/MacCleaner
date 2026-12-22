@@ -68,6 +68,6 @@ struct HistoryView: View {
     }
 
     private func matches(_ entry: CleanupEntry) -> Bool {
-        query.isEmpty || [entry.title, entry.original.displayPath].contains { $0.localizedStandardContains(query) }
+        query.isEmpty || [entry.title, entry.place].contains { $0.localizedStandardContains(query) }
     }
 }

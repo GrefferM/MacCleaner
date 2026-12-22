@@ -28,7 +28,7 @@ struct HistoryName: View {
                     .tone(state?.isGone == true ? .textTertiary : .textPrimary)
                     .lineLimit(1)
 
-                Text(verbatim: entry.original.displayPath)
+                Text(verbatim: entry.place)
                     .font(.path)
                     .tone(.textTertiary)
                     .truncationMode(.middle)

@@ -44,7 +44,10 @@ struct HistoryTable: View {
         if case let .operation(operation) = row.content {
             let count = restorable(in: operation).count
 
-            Text(count > 0 ? .historyOperationPresent(count: count) : .historyOperationGone)
+            let isPermanent = operation.entries.allSatisfy { $0.command != nil }
+            let absent: LocalizedStringResource = isPermanent ? .historyOperationPermanent : .historyOperationGone
+
+            Text(count > 0 ? .historyOperationPresent(count: count) : absent)
                 .font(.detail)
                 .tone(.textTertiary)
         } else if let state = state(of: row) {

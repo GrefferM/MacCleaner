@@ -10,10 +10,10 @@ struct CleanupRunnerTests {
         CleanupJournal(file: home.appending(path: "journal/cleanup.json"))
     }
 
-    private func runner(_ home: URL) -> CleanupRunner {
+    private func runner(_ home: URL, tools: StubTools = StubTools()) -> CleanupRunner {
         let trash = FolderTrash(folder: home.appending(path: "trash"))
 
-        return CleanupRunner(files: files, trash: trash, journal: journal(home), home: home)
+        return CleanupRunner(files: files, trash: trash, tools: tools, journal: journal(home), home: home)
     }
 
     private func plan(_ url: URL, home: URL) async throws -> ConfirmedPlan {
@@ -114,7 +114,7 @@ struct CleanupRunnerTests {
         let first = try home.file("Library/Caches/one", bytes: 1)
         let second = try home.file("Library/Caches/two", bytes: 1)
         let plan = try await CleanupPlanner(files: files, home: home.url).plan([.sample([first]), .sample([second])])
-        let chosen = plan.items.filter { $0.url.lastPathComponent == "one" }.map(\.id)
+        let chosen = plan.items.filter { $0.url?.lastPathComponent == "one" }.map(\.id)
 
         _ = try await run(plan.confirmed(Set(chosen)), with: runner(home.url))
 
@@ -144,5 +144,31 @@ struct CleanupRunnerTests {
 
         #expect(try await runner.present().isEmpty)
         await #expect(throws: CleanupObstacle.notInTrash) { try await runner.restore(entry.id) }
+    }
+
+    private func commandPlan(_ home: URL) async throws -> ConfirmedPlan {
+        let finding = Finding.sample([], removal: .command(.dockerBuildCache))
+        let plan = try await CleanupPlanner(files: files, home: home).plan([finding])
+
+        return plan.confirmed(Set(plan.items.map(\.id)))
+    }
+
+    @Test func commandCannotBeRestored() async throws {
+        let home = try TemporaryDirectory()
+        let runner = runner(home.url, tools: StubTools(result: .success(2_000)))
+        let entry = try #require(try await run(commandPlan(home.url), with: runner).first)
+
+        #expect(entry.state == .removed)
+        #expect(entry.size == 2_000)
+        #expect(entry.command == "docker builder prune --all --force")
+        #expect(try await runner.present().isEmpty)
+        await #expect(throws: CleanupObstacle.notInTrash) { try await runner.restore(entry.id) }
+    }
+
+    @Test func failedCommandIsReported() async throws {
+        let home = try TemporaryDirectory()
+        let runner = runner(home.url, tools: StubTools(result: .failure(.remoteTool)))
+
+        #expect(try await run(commandPlan(home.url), with: runner).map(\.state) == [.failed(.remoteTool)])
     }
 }

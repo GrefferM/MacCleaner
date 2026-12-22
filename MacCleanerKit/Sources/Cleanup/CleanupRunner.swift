@@ -4,6 +4,7 @@ import Foundation
 public actor CleanupRunner: Cleaning {
     private let files: any FileReading
     private let trash: any Trashing
+    private let tools: any ToolRunning
     private let journal: CleanupJournal
     private let paths: PathGuard
     private let planner: CleanupPlanner
@@ -11,11 +12,13 @@ public actor CleanupRunner: Cleaning {
     public init(
         files: any FileReading,
         trash: any Trashing,
+        tools: any ToolRunning,
         journal: CleanupJournal,
         home: URL = .homeDirectory
     ) {
         self.files = files
         self.trash = trash
+        self.tools = tools
         self.journal = journal
         paths = PathGuard(files: files, home: home)
         planner = CleanupPlanner(files: files, home: home)
@@ -37,7 +40,7 @@ public actor CleanupRunner: Cleaning {
 
             await onChange(entry)
 
-            let finished = clean(item, entry)
+            let finished = await clean(item, entry)
 
             try journal.save(finished)
 
@@ -48,17 +51,18 @@ public actor CleanupRunner: Cleaning {
     public func restore(_ id: CleanupEntry.ID) throws -> CleanupEntry {
         guard var entry = try journal.entries().first(where: { $0.id == id }),
             entry.state == .trashed,
-            let trashed = entry.trashed
+            let trashed = entry.trashed,
+            let original = entry.original
         else { throw CleanupObstacle.notInTrash }
 
-        if let obstacle = paths.obstacle(at: entry.original) { throw obstacle }
+        if let obstacle = paths.obstacle(at: original) { throw obstacle }
 
         guard isPresent(entry) else { throw CleanupObstacle.notInTrash }
 
-        guard files.identity(of: entry.original) == nil else { throw CleanupObstacle.occupied }
+        guard files.identity(of: original) == nil else { throw CleanupObstacle.occupied }
 
         do {
-            try trash.restore(trashed, to: entry.original)
+            try trash.restore(trashed, to: original)
         } catch {
             throw CleanupObstacle.system(error.localizedDescription)
         }
@@ -80,9 +84,11 @@ public actor CleanupRunner: Cleaning {
     }
 
     private func reconciled(_ entry: CleanupEntry) -> CleanupEntry {
-        guard entry.state == .trashed, !isPresent(entry), files.identity(of: entry.original) == entry.identity else {
-            return entry
-        }
+        guard entry.state == .trashed,
+            !isPresent(entry),
+            let original = entry.original,
+            files.identity(of: original) == entry.identity
+        else { return entry }
 
         var returned = entry
 
@@ -97,18 +103,21 @@ public actor CleanupRunner: Cleaning {
         return files.identity(of: trashed) == entry.identity
     }
 
-    private func clean(_ item: CleanupItem, _ started: CleanupEntry) -> CleanupEntry {
+    private func clean(_ item: CleanupItem, _ started: CleanupEntry) async -> CleanupEntry {
         var entry = started
 
-        if let obstacle = obstacle(for: item) {
-            entry.state = .failed(obstacle)
-
-            return entry
-        }
-
         do {
-            entry.trashed = try trash.trash(item.url)
-            entry.state = .trashed
+            switch item.target {
+            case let .file(url, identity):
+                try check(url, identity)
+                entry.trashed = try trash.trash(url)
+                entry.state = .trashed
+            case let .command(command):
+                entry.size = try await complete(command) ?? item.size
+                entry.state = .removed
+            }
+        } catch let obstacle as CleanupObstacle {
+            entry.state = .failed(obstacle)
         } catch {
             entry.state = .failed(.system(error.localizedDescription))
         }
@@ -116,11 +125,17 @@ public actor CleanupRunner: Cleaning {
         return entry
     }
 
-    private func obstacle(for item: CleanupItem) -> CleanupObstacle? {
-        if let obstacle = paths.obstacle(at: item.url) { return obstacle }
+    private func complete(_ command: CleanupCommand) async throws -> Int64? {
+        let tools = tools
 
-        guard let identity = files.identity(of: item.url) else { return .missing }
+        return try await Task { try await tools.run(command) }.value
+    }
 
-        return identity == item.identity ? nil : .changed
+    private func check(_ url: URL, _ identity: FileIdentity) throws {
+        if let obstacle = paths.obstacle(at: url) { throw obstacle }
+
+        guard let current = files.identity(of: url) else { throw CleanupObstacle.missing }
+
+        guard current == identity else { throw CleanupObstacle.changed }
     }
 }

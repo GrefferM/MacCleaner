@@ -13,7 +13,7 @@ struct XcodeFindings: Sendable {
 
     private static let group = "Xcode"
     private static let owner = Owner.apps([Owner.App(name: "Xcode", bundleID: "com.apple.dt.Xcode")])
-    private static let simctl = Removal.command("xcrun simctl")
+    private static let simctl = Removal.tool("xcrun simctl")
     private static let deviceSupportSuffix = "DeviceSupport"
 
     let files: any FileReading

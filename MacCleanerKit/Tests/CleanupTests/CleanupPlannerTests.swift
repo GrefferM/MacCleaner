@@ -14,7 +14,7 @@ struct CleanupPlannerTests {
         let second = try home.file("Library/Caches/two/a", bytes: 10_000).deletingLastPathComponent()
         let plan = try await plan([.sample([first, second])], home: home.url)
 
-        #expect(plan.items.map(\.url.lastPathComponent) == ["one", "two"])
+        #expect(plan.items.map(\.url?.lastPathComponent) == ["one", "two"])
         #expect(plan.items.reduce(0) { $0 + $1.size } >= 20_000)
         #expect(plan.refusals.isEmpty)
     }
@@ -48,6 +48,15 @@ struct CleanupPlannerTests {
         let outer = inner.deletingLastPathComponent()
         let plan = try await plan([.sample([inner]), .sample([outer]), .sample([outer])], home: home.url)
 
-        #expect(plan.items.map(\.url.lastPathComponent) == ["one"])
+        #expect(plan.items.map(\.url?.lastPathComponent) == ["one"])
+    }
+
+    @Test func plansCommandOnce() async throws {
+        let home = try TemporaryDirectory()
+        let command = Finding.sample([], .review, removal: .command(.dockerImages))
+        let plan = try await plan([command, command], home: home.url)
+
+        #expect(plan.items.map(\.id) == ["docker image prune --all --force"])
+        #expect(plan.refusals.isEmpty)
     }
 }

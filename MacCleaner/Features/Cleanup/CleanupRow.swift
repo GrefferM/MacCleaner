@@ -7,11 +7,12 @@ struct CleanupRow: Identifiable {
         case waiting
         case running
         case done
+        case removed
         case returned
         case failed
     }
 
-    let id: URL
+    let id: String
     let title: String
     let path: String
     let tag: LocalizedStringResource?

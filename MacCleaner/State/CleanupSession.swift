@@ -36,13 +36,22 @@ final class CleanupSession: Identifiable {
     }
 
     var chosenItems: [CleanupItem] { plan.items.filter { chosen.contains($0.id) } }
+    var scope: CleanupScope {
+        let items = chosen.isEmpty ? plan.items : chosenItems
+        let commands = items.count { $0.command != nil }
+
+        return commands == 0 ? .trash : commands == items.count ? .permanent : .mixed
+    }
+
     var chosenSize: Int64 { chosenItems.reduce(0) { $0 + $1.size } }
     var hasRisky: Bool { chosenItems.contains { $0.safety == .risky } }
     var runningNames: [String] { Set(running.values.flatMap(\.self)).sorted() }
     var trashedEntries: [CleanupEntry] { results.values.filter { $0.state == .trashed } }
     var trashedSize: Int64 { trashedEntries.reduce(0) { $0 + $1.size } }
+    var removedEntries: [CleanupEntry] { results.values.filter { $0.state == .removed } }
+    var removedSize: Int64 { removedEntries.reduce(0) { $0 + $1.size } }
     var restoredCount: Int { results.values.count { $0.isRestored } }
-    var isRestored: Bool { trashedEntries.isEmpty && restoredCount > 0 }
+    var isRestored: Bool { trashedEntries.isEmpty && removedEntries.isEmpty && restoredCount > 0 }
     var finishedCount: Int { results.values.count { $0.state != .started } }
     var wasStopped: Bool { phase == .finished && finishedCount < chosen.count }
 
@@ -82,7 +91,7 @@ final class CleanupSession: Identifiable {
     func restoreAll() async {
         for entry in trashedEntries {
             do {
-                results[entry.original] = try await cleaner.restore(entry.id)
+                results[entry.itemID] = try await cleaner.restore(entry.id)
             } catch let obstacle as CleanupObstacle {
                 failure = String(localized: obstacle.restoreText(entry.title))
             } catch {
@@ -108,6 +117,6 @@ final class CleanupSession: Identifiable {
     }
 
     private func record(_ entry: CleanupEntry) {
-        results[entry.original] = entry
+        results[entry.itemID] = entry
     }
 }

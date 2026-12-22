@@ -24,7 +24,7 @@ struct StubCleaning: Cleaning {
                 try await Task.sleep(for: .seconds(60))
             }
 
-            entry.state = failing[item.title].map { .failed($0) } ?? .trashed
+            entry.state = failing[item.title].map { .failed($0) } ?? (item.command == nil ? .trashed : .removed)
 
             await onChange(entry)
         }

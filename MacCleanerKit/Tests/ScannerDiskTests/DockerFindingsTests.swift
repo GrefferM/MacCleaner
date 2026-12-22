@@ -12,9 +12,11 @@ struct DockerFindingsTests {
 
     private func section(
         _ result: Result<Data, CommandError>,
-        sizes: [URL: Int64] = [:]
+        sizes: [URL: Int64] = [:],
+        volumes: String = "null"
     ) async throws -> SectionResult {
-        let docker = DockerFindings(files: StubFiles(sizes: sizes), runner: StubRunner(result: result), home: home)
+        let runner = StubRunner(result: result, outputs: [.dockerVolumes: volumes])
+        let docker = DockerFindings(files: StubFiles(sizes: sizes), runner: runner, home: home)
 
         return try await docker.collect()
     }
@@ -93,5 +95,31 @@ struct DockerFindingsTests {
 
     @Test func failedCommandWithoutDiskImageGivesNothing() async throws {
         #expect(try await findings(.failure(.timedOut)).isEmpty)
+    }
+
+    @Test func everyKindHasItsOwnCommand() async throws {
+        let image = try #require(try await findings(try usage()).first)
+        let removals = try #require(image.children).map(\.removal)
+
+        #expect(image.removal == .parts)
+        #expect(removals[0] == .command(.dockerImages))
+        #expect(removals[1] == .command(.dockerContainers))
+        #expect(removals[3] == .command(.dockerBuildCache))
+
+        guard case .blocked = removals[2] else { throw CommandError.notInstalled }
+    }
+
+    @Test func volumesAreListedOneByOne() async throws {
+        let volumes = #"[{"Name":"db","Size":"48.2MB","Links":"0"},{"Name":"used","Size":"1GB","Links":"2"}]"#
+        let image = try #require(try await section(try usage(), volumes: volumes).findings.first)
+        let listed = try #require(image.children).suffix(2)
+
+        #expect(image.children?.count == 5)
+        #expect(listed.map(\.title) == ["Том db", "Том used"])
+        #expect(listed.map(\.reclaimable) == [48_200_000, 0])
+        #expect(listed.allSatisfy { $0.safety == .risky })
+        #expect(listed.first?.removal == DockerVolumeName("db").map { .command(.dockerVolume($0)) })
+
+        guard case .blocked = listed.last?.removal else { throw CommandError.notInstalled }
     }
 }

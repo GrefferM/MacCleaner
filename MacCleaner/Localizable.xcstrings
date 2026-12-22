@@ -409,6 +409,28 @@
         }
       }
     },
+    "cleanup.clean": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прибрати"
+          }
+        }
+      }
+    },
+    "cleanup.clean.marked": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прибрати…"
+          }
+        }
+      }
+    },
     "cleanup.clear": {
       "extractionState": "manual",
       "localizations": {
@@ -431,6 +453,28 @@
         }
       }
     },
+    "cleanup.confirm.detail.mixed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У Кошик: %1$(trash)@. Назавжди: приблизно %2$(permanent)@."
+          }
+        }
+      }
+    },
+    "cleanup.confirm.detail.permanent": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приблизно %1$(size)@. Повернути буде не можна."
+          }
+        }
+      }
+    },
     "cleanup.confirm.note": {
       "extractionState": "manual",
       "localizations": {
@@ -438,6 +482,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Повернути можна з Історії, поки Кошик не очищено"
+          }
+        }
+      }
+    },
+    "cleanup.confirm.note.mixed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повернути можна лише те, що піде в Кошик"
+          }
+        }
+      }
+    },
+    "cleanup.confirm.note.permanent": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дію буде записано в Історію"
           }
         }
       }
@@ -470,6 +536,76 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Перемістити %1$(count)lld об'єкта у Кошик?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cleanup.confirm.title.mixed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Прибрати %1$(count)lld об'єкти?"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Прибрати %1$(count)lld об'єктів?"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Прибрати %1$(count)lld об'єкт?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Прибрати %1$(count)lld об'єкта?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cleanup.confirm.title.permanent": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Видалити назавжди %1$(count)lld об'єкти?"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Видалити назавжди %1$(count)lld об'єктів?"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Видалити назавжди %1$(count)lld об'єкт?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Видалити назавжди %1$(count)lld об'єкта?"
                 }
               }
             }
@@ -664,6 +800,17 @@
         }
       }
     },
+    "cleanup.obstacle.remote": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker підключений не до цього Mac, а до іншого сервера. Нічого не чіпали"
+          }
+        }
+      }
+    },
     "cleanup.obstacle.shared": {
       "extractionState": "manual",
       "localizations": {
@@ -686,6 +833,39 @@
         }
       }
     },
+    "cleanup.obstacle.tool": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команда не виконалась: %1$(reason)@"
+          }
+        }
+      }
+    },
+    "cleanup.obstacle.tool.missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команду інструмента не знайдено"
+          }
+        }
+      }
+    },
+    "cleanup.obstacle.tool.timeout": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команда не завершилась за 15 хвилин. Можливо, вона ще працює: проскануй Диск пізніше"
+          }
+        }
+      }
+    },
     "cleanup.obstacle.unsupported": {
       "extractionState": "manual",
       "localizations": {
@@ -693,6 +873,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Через Кошик ще не прибирається. З'явиться пізніше"
+          }
+        }
+      }
+    },
+    "cleanup.permanent.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Це видаляє сам Docker, повз Кошик, і повернути нічого не можна. Команда прибирає все, що не використовується в момент запуску, тому звільнитися може помітно більше або менше."
+          }
+        }
+      }
+    },
+    "cleanup.permanent.inspector": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видаляє сам Docker, повз Кошик. Повернути не можна."
+          }
+        }
+      }
+    },
+    "cleanup.permanent.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Частина буде видалена назавжди"
+          }
+        }
+      }
+    },
+    "cleanup.permanent.title.all": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Усе це буде видалено назавжди"
           }
         }
       }
@@ -719,6 +943,17 @@
         }
       }
     },
+    "cleanup.progress.size.mixed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(size)@ прибрано"
+          }
+        }
+      }
+    },
     "cleanup.reason.running": {
       "extractionState": "manual",
       "localizations": {
@@ -726,6 +961,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Програма запущена"
+          }
+        }
+      }
+    },
+    "cleanup.remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видалити назавжди"
           }
         }
       }
@@ -763,6 +1009,28 @@
         }
       }
     },
+    "cleanup.result.detail.mixed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$(permanent)@ видалено назавжди. Ще %1$(trash)@ звільниться після очищення Кошика у Finder."
+          }
+        }
+      }
+    },
+    "cleanup.result.detail.permanent": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(size)@ видалено назавжди."
+          }
+        }
+      }
+    },
     "cleanup.result.title": {
       "extractionState": "manual",
       "localizations": {
@@ -770,6 +1038,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "У Кошику %1$(done)lld з %2$(total)lld"
+          }
+        }
+      }
+    },
+    "cleanup.result.title.mixed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прибрано %1$(done)lld з %2$(total)lld"
           }
         }
       }
@@ -807,6 +1086,17 @@
         }
       }
     },
+    "cleanup.running.detail.mixed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уже виконане лишається виконаним, навіть якщо зупинити."
+          }
+        }
+      }
+    },
     "cleanup.running.inspector": {
       "extractionState": "manual",
       "localizations": {
@@ -818,6 +1108,17 @@
         }
       }
     },
+    "cleanup.running.mixed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прибираю…"
+          }
+        }
+      }
+    },
     "cleanup.running.title": {
       "extractionState": "manual",
       "localizations": {
@@ -825,6 +1126,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Зараз запущено: %1$(apps)@"
+          }
+        }
+      }
+    },
+    "cleanup.section.permanent": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Буде видалено назавжди"
           }
         }
       }
@@ -880,6 +1192,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Зупинено: у Кошику %1$(done)lld з %2$(total)lld. Решту не чіпали"
+          }
+        }
+      }
+    },
+    "cleanup.stopped.title.mixed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зупинено: прибрано %1$(done)lld з %2$(total)lld. Решту не чіпали"
           }
         }
       }
@@ -1337,6 +1660,17 @@
         }
       }
     },
+    "history.command": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команда"
+          }
+        }
+      }
+    },
     "history.conflict.occupied": {
       "extractionState": "manual",
       "localizations": {
@@ -1365,7 +1699,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Застосунок ще нічого не переносив у Кошик"
+            "value": "Застосунок ще нічого не прибирав"
           }
         }
       }
@@ -1436,6 +1770,17 @@
         }
       }
     },
+    "history.operation.permanent": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "назавжди"
+          }
+        }
+      }
+    },
     "history.operation.present": {
       "extractionState": "manual",
       "localizations": {
@@ -1464,7 +1809,18 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Дію перервано, результат не записано. Перевір Кошик"
+            "value": "Дію перервано, результат не записано. Проскануй розділ знову й перевір Кошик"
+          }
+        }
+      }
+    },
+    "history.removed.help": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видалено командою інструмента повз Кошик. Повернути не можна"
           }
         }
       }
@@ -1542,6 +1898,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Немає в Кошику"
+          }
+        }
+      }
+    },
+    "history.state.removed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видалено назавжди"
           }
         }
       }
@@ -2357,7 +2724,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Що застосунок переносив у Кошик"
+            "value": "Що застосунок прибрав"
           }
         }
       }

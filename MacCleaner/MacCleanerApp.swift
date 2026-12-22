@@ -18,7 +18,12 @@ struct MacCleanerApp: App {
     init() {
         let files = ReadOnlyFS()
         let runner = ProcessRunner(files: files)
-        let cleaner = CleanupRunner(files: files, trash: SystemTrash(), journal: CleanupJournal(file: Self.journal))
+        let cleaner = CleanupRunner(
+            files: files,
+            trash: SystemTrash(),
+            tools: ToolRunner(runner: runner, files: files),
+            journal: CleanupJournal(file: Self.journal)
+        )
 
         let store = ScanStore(
             scanners: [

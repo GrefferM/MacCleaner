@@ -65,6 +65,13 @@ custom_rules:
     regex: "\\bProcess\\(|\\bNSTask\\b"
     message: "Зовнішні команди запускаються лише через ProcessRunner"
     severity: error
+  destructive_commands_only_in_cleanup_command:
+    included: ".*/(MacCleaner|MacCleanerKit/Sources)/.*\\.swift"
+    excluded: ".*/MacCleanerKit/Sources/Core/CleanupCommand\\.swift"
+    name: "Destructive commands only in CleanupCommand"
+    regex: "\"(prune|rm|uninstall|erase)\""
+    message: "Команди, що видаляють, описані лише в CleanupCommand"
+    severity: error
   app_no_direct_io:
     included: ".*/MacCleaner/.*\\.swift"
     name: "App without direct IO"

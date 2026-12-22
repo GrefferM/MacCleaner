@@ -9,5 +9,9 @@ public enum CleanupObstacle: Error, Hashable, Codable, Sendable {
     case changed
     case occupied
     case notInTrash
+    case remoteTool
+    case toolMissing
+    case toolTimedOut
+    case tool(String)
     case system(String)
 }

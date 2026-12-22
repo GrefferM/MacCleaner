@@ -93,13 +93,18 @@ struct RealScanSnapshots {
         let files = ReadOnlyFS()
         let runner = ProcessRunner(files: files)
         let journal = CleanupJournal(file: URL(filePath: "/nonexistent/cleanup.json"))
-        let cleaner = CleanupRunner(files: files, trash: SystemTrash(), journal: journal)
+        let cleaner = CleanupRunner(
+            files: files,
+            trash: SystemTrash(),
+            tools: ToolRunner(runner: runner, files: files),
+            journal: journal
+        )
         let found = try await collect(DiskScanner(files: files, runner: runner))
             + collect(LeftoversScanner(files: files, runner: runner, apps: LaunchServicesLookup()))
         let markable = found.leaves.filter { $0.markObstacle == nil }
         let plan = try await cleaner.plan(markable)
 
-        let items = plan.items.map { ["\($0.safety)", "\($0.size)", $0.title, $0.url.displayPath] }
+        let items = plan.items.map { ["\($0.safety)", "\($0.size)", $0.title, $0.place] }
         let refusals = plan.refusals.map { ["\($0.obstacle)", "", $0.title, $0.url?.displayPath ?? ""] }
         let running = markable.compactMap { finding -> [String]? in
             let names = WorkspaceApps().names(of: finding.owner)
@@ -114,18 +119,45 @@ struct RealScanSnapshots {
     }
 
     @Test(.enabled(if: isOn))
+    func docker() async throws {
+        let files = ReadOnlyFS()
+        let runner = ProcessRunner(files: files)
+        let endpoint = try await runner.run(.dockerEndpoint).stdout
+        let volumes = try await runner.run(.dockerVolumes).stdout
+        let found = try await collect(DiskScanner(files: files, runner: runner)).leaves
+
+        let rows = found.filter { $0.category == .docker }.map {
+            [$0.title, $0.subtitle ?? "", "\($0.reclaimable ?? -1)", "\($0.removal)"].joined(separator: "\t")
+        }
+
+        let usage = try await runner.run(.dockerSystemDF).stdout
+        let disk = DockerDisk.url(home: .homeDirectory)
+        let volume = try files.usage(of: .homeDirectory)
+
+        let raw = ["\(try files.allocatedSize(of: disk).bytes)", "\(volume)"]
+            + [usage, endpoint, volumes].map { String(bytes: $0, encoding: .utf8) ?? "" }
+
+        try Snapshot.record((raw + rows).joined(separator: "\n"), name: "real-docker")
+    }
+
+    @Test(.enabled(if: isOn))
     func journal() async throws {
         let files = ReadOnlyFS()
         let file = URL.applicationSupportDirectory.appending(path: "Mac Cleaner/cleanup.json")
-        let cleaner = CleanupRunner(files: files, trash: SystemTrash(), journal: CleanupJournal(file: file))
+        let cleaner = CleanupRunner(
+            files: files,
+            trash: SystemTrash(),
+            tools: ToolRunner(runner: ProcessRunner(files: files), files: files),
+            journal: CleanupJournal(file: file)
+        )
         let present = try await cleaner.present()
 
         let lines = try await cleaner.entries().map { entry in
             [
                 entry.date.formatted(.iso8601), entry.title, "\(entry.size)", "\(entry.state)",
                 "inTrash=\(present.contains(entry.id))",
-                "sameFileAtOriginal=\(files.identity(of: entry.original) == entry.identity)",
-                "sizeNow=\((try? files.allocatedSize(of: entry.original).bytes) ?? -1)",
+                "sameFileAtOriginal=\(entry.original.map { files.identity(of: $0) == entry.identity } ?? false)",
+                "sizeNow=\(entry.original.flatMap { try? files.allocatedSize(of: $0).bytes } ?? -1)",
             ].joined(separator: "\t")
         }
 

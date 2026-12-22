@@ -1,6 +1,7 @@
 import Cleanup
 import Core
 import Foundation
+@testable import MacCleaner
 
 enum CleanupSample {
     static let findings: [Finding] = [
@@ -13,6 +14,11 @@ enum CleanupSample {
     ]
 
     static let archives = finding("Архіви", "Library/Developer/Xcode/Archives", 1_220_000_000, .risky)
+
+    static let docker = [
+        docker("Кеш збірки", 2_100_000_000, .safe, .dockerBuildCache),
+        docker("Образи", 3_200_000_000, .review, .dockerImages),
+    ]
 
     static let refusals = [
         CleanupRefusal(
@@ -54,15 +60,40 @@ enum CleanupSample {
                 trashed: trashed,
                 state: .trashed
             ),
+            CleanupEntry(item(docker[0]), operation: UUID(), date: today.addingTimeInterval(-300_000), state: .removed),
         ]
     }
 
     private static func item(_ finding: Finding) -> CleanupItem {
         CleanupItem(
             finding: finding,
-            url: finding.paths[0],
-            size: finding.size ?? 0,
-            identity: FileIdentity(number: 1, created: .distantPast, kind: "NSFileTypeDirectory")
+            target: finding.command.map(CleanupTarget.command)
+                ?? .file(
+                    finding.paths[0],
+                    FileIdentity(number: 1, created: .distantPast, kind: "NSFileTypeDirectory")
+                ),
+            size: finding.removableBytes
+        )
+    }
+
+    private static func docker(
+        _ title: String,
+        _ size: Int64,
+        _ safety: Safety,
+        _ command: CleanupCommand
+    ) -> Finding {
+        Finding(
+            id: title,
+            scanner: .disk,
+            group: "Docker",
+            title: title,
+            summary: title,
+            category: .docker,
+            size: size * 2,
+            reclaimable: size,
+            owner: .apps([Owner.App(name: "Docker", bundleID: "com.docker.docker")]),
+            removal: .command(command),
+            proposal: SafetyProposal(safety, because: "Образи з реєстру завантажаться знову.")
         )
     }
 

@@ -1,3 +1,4 @@
+import Core
 import Foundation
 
 public enum DockerUsageParser {
@@ -6,10 +7,6 @@ public enum DockerUsageParser {
         case malformedLine(String)
         case malformedSize(String)
     }
-
-    private static let multipliers: [String: Double] = [
-        "B": 1, "kB": 1e3, "KB": 1e3, "MB": 1e6, "GB": 1e9, "TB": 1e12,
-    ]
 
     public static func parse(_ output: Data) throws -> [DockerUsage] {
         guard let text = String(bytes: output, encoding: .utf8) else { throw ParseError.notText }
@@ -36,13 +33,8 @@ public enum DockerUsageParser {
     }
 
     static func bytes(_ text: String) throws -> Int64 {
-        let value = text.split(separator: " ").first.map(String.init) ?? ""
+        guard let bytes = DockerSize.bytes(text) else { throw ParseError.malformedSize(text) }
 
-        guard let unitStart = value.firstIndex(where: \.isLetter),
-            let number = Double(value[..<unitStart]),
-            let multiplier = multipliers[String(value[unitStart...])]
-        else { throw ParseError.malformedSize(text) }
-
-        return Int64((number * multiplier).rounded())
+        return bytes
     }
 }

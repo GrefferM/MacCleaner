@@ -81,6 +81,49 @@ struct CleanupSnapshots {
         try await record("cleanup-restored", session)
     }
 
+    @Test func confirmPermanent() async throws {
+        let docker = CleanupSample.docker
+
+        try await record("cleanup-confirm-permanent", session(docker, StubCleaning(sample: CleanupSample.plan(docker))))
+    }
+
+    @Test func confirmWithDocker() async throws {
+        let findings = CleanupSample.docker + CleanupSample.findings.prefix(3)
+
+        let cleaner = StubCleaning(sample: CleanupSample.plan(findings))
+
+        try await record("cleanup-confirm-docker", session(findings, cleaner))
+    }
+
+    @Test func resultWithDocker() async throws {
+        let findings = CleanupSample.docker + CleanupSample.findings.prefix(2)
+        let cleaner = StubCleaning(sample: CleanupSample.plan(findings), failing: ["Образи": .remoteTool])
+
+        try await record("cleanup-result-docker", confirmed(findings, cleaner))
+    }
+
+    @Test func dockerIsNeverMarkedInBulk() async throws {
+        let fixture = await CleanupFixture(CleanupSample.docker + CleanupSample.findings)
+
+        fixture.cleanup.markSafe(fixture.store.findings.map(\.id))
+
+        #expect(fixture.cleanup.markedFindings.allSatisfy { $0.command == nil })
+        #expect(fixture.cleanup.marked.count == 3)
+    }
+
+    @Test func removedByCommandLeavesTable() async throws {
+        let docker = CleanupSample.docker
+        let cleaner = StubCleaning(sample: CleanupSample.plan(docker), failing: ["Образи": .remoteTool])
+        let fixture = await CleanupFixture(docker, cleaner: cleaner)
+
+        docker.map(\.id).forEach(fixture.mark)
+
+        try await fixture.clean()
+
+        #expect(fixture.store.findings.map(\.title) == ["Образи"])
+        #expect(fixture.cleanup.trashed.isEmpty)
+    }
+
     @Test func diskMarked() async throws {
         let fixture = await CleanupFixture(SampleFindings.docker + SampleFindings.developer)
 
@@ -89,6 +132,17 @@ struct CleanupSnapshots {
         }
 
         try await Snapshot.record("shell-disk-marked", settle: .seconds(1), content: fixture.shell(.disk, search: "i"))
+    }
+
+    @Test func diskNarrow() async throws {
+        let fixture = await CleanupFixture(SampleFindings.docker + SampleFindings.developer)
+
+        try await Snapshot.record(
+            "shell-disk-narrow",
+            size: CGSize(width: 1103, height: 700),
+            settle: .seconds(1),
+            content: fixture.shell(.disk, search: "i")
+        )
     }
 
     @Test func diskAfter() async throws {
