@@ -4,20 +4,22 @@ import Foundation
 public struct ToolRunner: ToolRunning {
     private static let timeout = Duration.seconds(900)
 
-    private let reader: any ProcessRunning
+    private let checker: ToolChecker
     private let launcher: any CommandLaunching
-    private let meter: SpaceMeter
+    private let meter: @Sendable (CleanupCommand) -> SpaceMeter?
 
     public init(runner: ProcessRunner, files: any FileReading, home: URL = .homeDirectory) {
-        self.init(
-            reader: runner,
-            launcher: runner,
-            meter: SpaceMeter(files: files, url: DockerDisk.url(home: home))
-        )
+        self.init(checker: ToolChecker(reader: runner), launcher: runner) { command in
+            command.measured(home: home).map { SpaceMeter(files: files, url: $0) }
+        }
     }
 
-    init(reader: any ProcessRunning, launcher: any CommandLaunching, meter: SpaceMeter) {
-        self.reader = reader
+    init(
+        checker: ToolChecker,
+        launcher: any CommandLaunching,
+        meter: @escaping @Sendable (CleanupCommand) -> SpaceMeter?
+    ) {
+        self.checker = checker
         self.launcher = launcher
         self.meter = meter
     }
@@ -25,15 +27,18 @@ public struct ToolRunner: ToolRunning {
     @concurrent
     public func run(_ command: CleanupCommand) async throws -> Int64? {
         do {
-            let endpoint = try await reader.run(.dockerEndpoint)
+            try await checker.check(command)
 
-            guard Self.text(endpoint.stdout).hasPrefix("unix://") else { throw CleanupObstacle.remoteTool }
+            let meter = meter(command)
+            let before = meter?.size()
 
-            let before = meter.size()
+            for step in command.steps {
+                _ = try await launcher.launch(command.executables, step, timeout: Self.timeout)
+            }
 
-            _ = try await launcher.launch(command.executables, command.arguments, timeout: Self.timeout)
+            try await checker.confirm(command)
 
-            guard let before else { return nil }
+            guard let meter, let before else { return nil }
 
             return await meter.freed(since: before)
         } catch CommandError.notInstalled {
@@ -43,9 +48,5 @@ public struct ToolRunner: ToolRunning {
         } catch let CommandError.failed(_, message) {
             throw CleanupObstacle.tool(message.trimmingCharacters(in: .whitespacesAndNewlines))
         }
-    }
-
-    private static func text(_ data: Data) -> String {
-        (String(bytes: data, encoding: .utf8) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
     }
 }

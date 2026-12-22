@@ -31,7 +31,7 @@ struct HistoryName: View {
                 Text(verbatim: entry.place)
                     .font(.path)
                     .tone(.textTertiary)
-                    .truncationMode(.middle)
+                    .truncationMode(entry.command == nil ? .middle : .tail)
                     .lineLimit(1)
 
                 if let conflict {

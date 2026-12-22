@@ -1332,6 +1332,105 @@
         }
       }
     },
+    "xcode.runtime.locked": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xcode не дозволяє видалити цей образ"
+          }
+        }
+      }
+    },
+    "xcode.runtime.newest": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Найновіша встановлена версія: без неї Xcode може не збирати й не запускати застосунки в симуляторах."
+          }
+        }
+      }
+    },
+    "xcode.runtime.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Симулятори цієї версії перестануть запускатися. Завантажити її знову можна в налаштуваннях Xcode."
+          }
+        }
+      }
+    },
+    "xcode.runtime.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "образ системи, симуляторів на ній: %1$(count)lld"
+          }
+        }
+      }
+    },
+    "xcode.runtime.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Система, на якій працюють симулятори цієї версії. Лежить у системній папці, тому прибирається лише командою Xcode."
+          }
+        }
+      }
+    },
+    "xcode.runtime.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(system)@ для симуляторів"
+          }
+        }
+      }
+    },
+    "xcode.simulator.empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Симулятор майже порожній: стирати нічого"
+          }
+        }
+      }
+    },
+    "xcode.simulator.orphan": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(system)@ уже видалено, тому симулятор не запускається. Зникне весь, разом із даними."
+          }
+        }
+      }
+    },
+    "xcode.simulator.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(system)@. Сам симулятор лишиться, зникнуть застосунки й дані в ньому."
+          }
+        }
+      }
+    },
     "xcode.simulator.summary": {
       "extractionState": "manual",
       "localizations": {
@@ -1372,6 +1471,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Симулятори"
+          }
+        }
+      }
+    },
+    "xcode.simulators.unlisted": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Список пристроїв не прочитано, тому стерти нічого не можна"
           }
         }
       }

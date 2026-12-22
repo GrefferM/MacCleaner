@@ -16,8 +16,13 @@ enum CleanupSample {
     static let archives = finding("Архіви", "Library/Developer/Xcode/Archives", 1_220_000_000, .risky)
 
     static let docker = [
-        docker("Кеш збірки", 2_100_000_000, .safe, .dockerBuildCache),
-        docker("Образи", 3_200_000_000, .review, .dockerImages),
+        command("Кеш збірки", 2_100_000_000, .safe, .dockerBuildCache),
+        command("Образи", 3_200_000_000, .review, .dockerImages),
+    ]
+
+    static let simulators = [
+        command("iPhone 17 Pro", 3_150_000_000, .review, .simulatorContents(UUID())),
+        command("iOS 26.4 для симуляторів", 8_490_000_000, .review, .simulatorRuntime([UUID(), UUID()])),
     ]
 
     static let refusals = [
@@ -76,7 +81,7 @@ enum CleanupSample {
         )
     }
 
-    private static func docker(
+    private static func command(
         _ title: String,
         _ size: Int64,
         _ safety: Safety,

@@ -19,4 +19,5 @@ struct CleanupRow: Identifiable {
     let reason: String
     let size: Int64?
     let status: Status
+    var isCommand = false
 }

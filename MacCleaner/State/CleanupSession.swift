@@ -43,6 +43,7 @@ final class CleanupSession: Identifiable {
         return commands == 0 ? .trash : commands == items.count ? .permanent : .mixed
     }
 
+    var hasEstimate: Bool { chosenItems.contains { $0.command?.isEstimate == true } }
     var chosenSize: Int64 { chosenItems.reduce(0) { $0 + $1.size } }
     var hasRisky: Bool { chosenItems.contains { $0.safety == .risky } }
     var runningNames: [String] { Set(running.values.flatMap(\.self)).sorted() }

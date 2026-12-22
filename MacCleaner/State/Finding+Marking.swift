@@ -9,7 +9,6 @@ extension Finding {
         case .trash: paths.isEmpty ? .cleanupObstacleUnsupported : nil
         case .parts: .cleanupObstacleParts
         case .command: nil
-        case let .tool(name): .cleanupObstacleCommand(tool: name)
         case let .blocked(reason): "\(reason)"
         case .unsupported: .cleanupObstacleUnsupported
         }

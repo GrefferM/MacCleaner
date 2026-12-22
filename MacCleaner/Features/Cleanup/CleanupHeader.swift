@@ -24,7 +24,7 @@ struct CleanupHeader: View {
                 if session.scope != .trash {
                     NoticeBanner(
                         title: session.scope == .permanent ? .cleanupPermanentTitleAll : .cleanupPermanentTitle,
-                        detail: .cleanupPermanentDetail,
+                        detail: session.hasEstimate ? .cleanupPermanentDetail : .cleanupPermanentDetailExact,
                         tint: .safetyRisky,
                         fill: .safetyRiskyFill
                     )

@@ -46,7 +46,7 @@ public struct DiskScanner: Scanning {
 
     public init(files: any FileReading, runner: any ProcessRunning, home: URL = .homeDirectory) {
         docker = DockerFindings(files: files, runner: runner, home: home)
-        xcode = XcodeFindings(files: files, home: home)
+        xcode = XcodeFindings(files: files, runner: runner, home: home)
         ide = IDEFindings(files: files, home: home)
         packages = PackageCaches(runner: runner, home: home)
         caches = CacheFindings(files: files, home: home)

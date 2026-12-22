@@ -86,7 +86,8 @@ extension CleanupSession {
             tag: isBusy ? .cleanupTagRunning : finding?.tag,
             reason: reason,
             size: results[item.id]?.size ?? item.size,
-            status: status
+            status: status,
+            isCommand: item.command != nil
         )
     }
 

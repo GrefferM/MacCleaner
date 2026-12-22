@@ -712,17 +712,6 @@
         }
       }
     },
-    "cleanup.obstacle.command": {
-      "extractionState": "manual",
-      "localizations": {
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прибирається командою %1$(tool)@, а не через Кошик. З'явиться пізніше"
-          }
-        }
-      }
-    },
     "cleanup.obstacle.gone": {
       "extractionState": "manual",
       "localizations": {
@@ -811,6 +800,17 @@
         }
       }
     },
+    "cleanup.obstacle.runtime": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команда виконалась, але образ і далі в списку Xcode, тож місце не звільнилося. Проскануй Диск пізніше"
+          }
+        }
+      }
+    },
     "cleanup.obstacle.shared": {
       "extractionState": "manual",
       "localizations": {
@@ -818,6 +818,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Спільна папка: прибрати можна лише її вміст"
+          }
+        }
+      }
+    },
+    "cleanup.obstacle.simulator": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Симулятор зараз запущений. Закрий його й спробуй знову"
           }
         }
       }
@@ -883,7 +894,18 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Це видаляє сам Docker, повз Кошик, і повернути нічого не можна. Команда прибирає все, що не використовується в момент запуску, тому звільнитися може помітно більше або менше."
+            "value": "Видаляє команда інструмента, повз Кошик, і повернути нічого не можна. Docker прибирає все, що не використовується в момент запуску, тому звільнитися може помітно більше або менше."
+          }
+        }
+      }
+    },
+    "cleanup.permanent.detail.exact": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видаляє команда інструмента, повз Кошик, і повернути нічого не можна."
           }
         }
       }
@@ -894,7 +916,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Видаляє сам Docker, повз Кошик. Повернути не можна."
+            "value": "Видаляє команда інструмента, повз Кошик. Повернути не можна."
           }
         }
       }

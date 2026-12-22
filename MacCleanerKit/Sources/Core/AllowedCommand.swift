@@ -4,6 +4,8 @@ public enum AllowedCommand: Hashable, Sendable {
     case dockerSystemDF
     case dockerVolumes
     case dockerEndpoint
+    case simulators
+    case simulatorRuntimes
     case npmCache
     case goCaches
     case pipCache
@@ -37,6 +39,8 @@ public enum AllowedCommand: Hashable, Sendable {
             ["/usr/sbin/pkgutil"]
         case .spotlightStatus:
             ["/usr/bin/mdutil"]
+        case .simulators, .simulatorRuntimes:
+            ToolPaths.xcrun
         case .npmCache, .brewCache:
             ToolPaths.inBinRoots(tool)
         }
@@ -47,6 +51,8 @@ public enum AllowedCommand: Hashable, Sendable {
         case .dockerSystemDF: ["system", "df", "--format", "{{json .}}"]
         case .dockerVolumes: ["system", "df", "--verbose", "--format", "{{json .Volumes}}"]
         case .dockerEndpoint: ["context", "inspect", "--format", "{{.Endpoints.docker.Host}}"]
+        case .simulators: ["simctl", "list", "devices", "--json"]
+        case .simulatorRuntimes: ["simctl", "runtime", "list", "--json"]
         case .npmCache: ["config", "get", "cache"]
         case .goCaches: ["env", "GOMODCACHE", "GOCACHE"]
         case .pipCache: ["cache", "dir"]
@@ -65,6 +71,7 @@ public enum AllowedCommand: Hashable, Sendable {
     public var tool: String {
         switch self {
         case .dockerSystemDF, .dockerVolumes, .dockerEndpoint: "docker"
+        case .simulators, .simulatorRuntimes: "xcrun"
         case .npmCache: "npm"
         case .goCaches: "go"
         case .pipCache: "pip"

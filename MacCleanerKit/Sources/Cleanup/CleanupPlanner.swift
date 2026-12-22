@@ -48,7 +48,7 @@ struct CleanupPlanner: Sendable {
         return switch finding.removal {
         case .command: nil
         case .trash: finding.paths.isEmpty ? .noPath : nil
-        case .unsupported, .tool, .blocked, .parts: .unsupported
+        case .unsupported, .blocked, .parts: .unsupported
         }
     }
 

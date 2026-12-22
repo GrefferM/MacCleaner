@@ -141,6 +141,17 @@ struct RealScanSnapshots {
     }
 
     @Test(.enabled(if: isOn))
+    func simulators() async throws {
+        let files = ReadOnlyFS()
+        let runner = ProcessRunner(files: files)
+        let devices = try await runner.run(.simulators).stdout
+        let runtimes = try await runner.run(.simulatorRuntimes).stdout
+        let raw = [devices, runtimes].map { String(bytes: $0, encoding: .utf8) ?? "" }
+
+        try Snapshot.record(raw.joined(separator: "\n=====\n"), name: "real-simulators")
+    }
+
+    @Test(.enabled(if: isOn))
     func journal() async throws {
         let files = ReadOnlyFS()
         let file = URL.applicationSupportDirectory.appending(path: "Mac Cleaner/cleanup.json")

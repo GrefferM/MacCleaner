@@ -8,32 +8,25 @@ struct XcodeFindings: Sendable {
         let summary: LocalizedStringResource
         let proposal: SafetyProposal
         var isReclaimable = true
-        var removal = Removal.trash
     }
 
     private static let group = "Xcode"
     private static let owner = Owner.apps([Owner.App(name: "Xcode", bundleID: "com.apple.dt.Xcode")])
-    private static let simctl = Removal.tool("xcrun simctl")
     private static let deviceSupportSuffix = "DeviceSupport"
 
     let files: any FileReading
+    let runner: any ProcessRunning
     let home: URL
 
     private var xcode: URL { home.appending(path: "Library/Developer/Xcode") }
-    private var simulatorsRoot: URL { home.appending(path: "Library/Developer/CoreSimulator/Devices") }
 
     func collect() async throws -> [Finding] {
-        let devices = SimulatorDevices.read(in: simulatorsRoot, files: files)
-        let specs = [derivedData, archives] + deviceSupport + [simulators]
-        let sizes = try await files.sizes(of: specs.map(\.url) + devices.map(\.url))
+        let specs = [derivedData, archives] + deviceSupport
+        let sizes = try await files.sizes(of: specs.map(\.url))
+        let simulators = SimulatorFindings(files: files, runner: runner, home: home)
 
-        let children = devices
-            .compactMap { device in sizes[device.url].map { deviceFinding(device, size: $0) } }
-            .sorted { ($0.size ?? 0, $1.title) > ($1.size ?? 0, $0.title) }
-
-        return specs.compactMap { spec in
-            sizes[spec.url].map { finding(spec, size: $0, children: spec.url == simulatorsRoot ? children : []) }
-        }
+        return try await specs.compactMap { spec in sizes[spec.url].map { finding(spec, size: $0) } }
+            + simulators.collect()
     }
 
     private var derivedData: Spec {
@@ -69,44 +62,8 @@ struct XcodeFindings: Sendable {
             }
     }
 
-    private var simulators: Spec {
-        Spec(
-            url: simulatorsRoot,
-            title: String(localized: .xcodeSimulatorsTitle),
-            summary: .xcodeSimulatorsSummary,
-            proposal: SafetyProposal(.review, because: .xcodeSimulatorsSafety),
-            removal: Self.simctl
-        )
-    }
-
-    private func deviceFinding(_ device: SimulatorDevice, size: Int64) -> Finding {
-        Finding(
-            id: "disk.xcode.simulator.\(device.url.lastPathComponent)",
-            scanner: .disk,
-            group: Self.group,
-            title: device.name,
-            summary: String(localized: .xcodeSimulatorSummary),
-            subtitle: device.system,
-            category: .xcode,
-            paths: [device.url],
-            size: size,
-            reclaimable: size,
-            facts: [
-                FactSection(
-                    .factsOrigin,
-                    [Fact(.factSource, "Xcode, CoreSimulator"), Fact(.factSystem, device.system)]
-                ),
-                FactSection.amount(size: size, reclaimable: size),
-            ],
-            owner: Self.owner,
-            removal: Self.simctl,
-            proposal: SafetyProposal(.review, because: .xcodeSimulatorsSafety)
-        )
-    }
-
-    private func finding(_ spec: Spec, size: Int64, children: [Finding]) -> Finding {
-        let measured = spec.isReclaimable ? size : nil
-        let reclaimable = children.isEmpty ? measured : children.reduce(0) { $0 + ($1.reclaimable ?? 0) }
+    private func finding(_ spec: Spec, size: Int64) -> Finding {
+        let reclaimable = spec.isReclaimable ? size : nil
 
         return Finding(
             id: "disk.xcode.\(spec.url.lastPathComponent)",
@@ -123,8 +80,7 @@ struct XcodeFindings: Sendable {
                 FactSection.amount(size: size, reclaimable: reclaimable),
             ],
             owner: Self.owner,
-            children: children.isEmpty ? nil : children,
-            removal: spec.removal,
+            removal: .trash,
             proposal: spec.proposal
         )
     }

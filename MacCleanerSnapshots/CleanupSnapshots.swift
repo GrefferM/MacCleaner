@@ -87,6 +87,13 @@ struct CleanupSnapshots {
         try await record("cleanup-confirm-permanent", session(docker, StubCleaning(sample: CleanupSample.plan(docker))))
     }
 
+    @Test func confirmSimulators() async throws {
+        let simulators = CleanupSample.simulators
+        let cleaner = StubCleaning(sample: CleanupSample.plan(simulators))
+
+        try await record("cleanup-confirm-simulators", session(simulators, cleaner))
+    }
+
     @Test func confirmWithDocker() async throws {
         let findings = CleanupSample.docker + CleanupSample.findings.prefix(3)
 

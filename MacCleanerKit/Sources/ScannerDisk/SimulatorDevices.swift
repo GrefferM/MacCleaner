@@ -10,7 +10,7 @@ enum SimulatorDevices {
                 info["isDeleted"] as? Bool != true
             else { return nil }
 
-            return SimulatorDevice(url: url, name: name, system: system(info["runtime"] as? String ?? ""))
+            return SimulatorDevice(url: url, name: name, runtime: info["runtime"] as? String ?? "")
         }
     }
 
@@ -21,5 +21,11 @@ enum SimulatorDevices {
         guard let platform = parts.first, parts.count > 1 else { return id }
 
         return "\(platform) \(parts.dropFirst().joined(separator: "."))"
+    }
+
+    static func newest(_ runtimes: [String]) -> Set<String> {
+        let platforms = Dictionary(grouping: runtimes) { system($0).split(separator: " ").first }
+
+        return Set(platforms.values.compactMap { $0.max { $0.compare($1, options: .numeric) == .orderedAscending } })
     }
 }

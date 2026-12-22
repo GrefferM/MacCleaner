@@ -31,7 +31,7 @@ struct CleanupRowView: View {
                 Text(verbatim: row.path)
                     .font(.path)
                     .foregroundStyle(.textTertiary)
-                    .truncationMode(.middle)
+                    .truncationMode(row.isCommand ? .tail : .middle)
                     .help(Text(verbatim: row.path))
             }
             .lineLimit(1)

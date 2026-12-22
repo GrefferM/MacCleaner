@@ -12,7 +12,9 @@ struct ToolRunnerTests {
             attempts: 4
         )
 
-        return try await ToolRunner(reader: process, launcher: process, meter: meter).run(.dockerBuildCache)
+        let checker = ToolChecker(reader: process)
+
+        return try await ToolRunner(checker: checker, launcher: process) { _ in meter }.run(.dockerBuildCache)
     }
 
     @Test func measuresDiskInsteadOfTrustingDocker() async throws {
@@ -48,5 +50,23 @@ struct ToolRunnerTests {
         #expect(DockerVolumeName("") == nil)
         #expect(DockerVolumeName("app_postgres-data.1").map { CleanupCommand.dockerVolume($0).commandLine }
             == "docker volume rm app_postgres-data.1")
+    }
+
+    private func delete(_ ids: [UUID], with process: RuntimeProcess) async throws -> Int64? {
+        let checker = ToolChecker(reader: process, interval: .milliseconds(1), attempts: 3)
+
+        return try await ToolRunner(checker: checker, launcher: process) { _ in nil }.run(.simulatorRuntime(ids))
+    }
+
+    @Test func deletesEveryRecordOfRuntime() async throws {
+        let ids = [UUID(), UUID()].sorted { $0.uuidString < $1.uuidString }
+
+        #expect(try await delete(ids, with: RuntimeProcess(ids)) == nil)
+
+        await #expect(throws: CleanupObstacle.runtimeRemains) {
+            try await delete(ids, with: RuntimeProcess(ids, stuck: [ids[1]]))
+        }
+
+        await #expect(throws: CleanupObstacle.changed) { try await delete([ids[0]], with: RuntimeProcess(ids)) }
     }
 }

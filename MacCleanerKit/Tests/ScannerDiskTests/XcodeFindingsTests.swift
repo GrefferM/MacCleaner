@@ -15,7 +15,9 @@ struct XcodeFindingsTests {
     }
 
     private func findings() async throws -> [Finding] {
-        try await XcodeFindings(files: StubFiles(home: home, sizes: sampleMac), home: home).collect()
+        let files = StubFiles(home: home, sizes: sampleMac)
+
+        return try await XcodeFindings(files: files, runner: StubRunner(), home: home).collect()
     }
 
     @Test func showsDerivedDataAndSimulators() async throws {
@@ -54,7 +56,7 @@ struct XcodeFindingsTests {
     }
 
     @Test func simulatorsAreSplitByDevice() async throws {
-        let result = try await XcodeFindings(files: try simulatorFiles(), home: home).collect()
+        let result = try await XcodeFindings(files: try simulatorFiles(), runner: StubRunner(), home: home).collect()
         let simulators = try #require(result.first { $0.title == "Симулятори" })
         let devices = try #require(simulators.children)
         let top = try #require(devices.first)
@@ -65,9 +67,70 @@ struct XcodeFindingsTests {
         #expect(top.size == Int64(2_100_000) * 1_024)
         #expect(devices[1].title == "iPhone 17")
         #expect(devices[1].subtitle == "iOS 27.3")
-        #expect(devices.allSatisfy { $0.safety == .review && $0.reclaimable == $0.size })
+        #expect(devices.allSatisfy { $0.safety == .review })
         #expect(simulators.reclaimable == devices.reduce(0) { $0 + ($1.reclaimable ?? 0) })
         #expect(top.facts.first?.facts.map(\.value) == ["Xcode, CoreSimulator", "iOS 26.4"])
+    }
+
+    @Test func onlyUsedSimulatorsCanBeErased() async throws {
+        let result = try await XcodeFindings(files: try simulatorFiles(), runner: StubRunner(), home: home).collect()
+        let simulators = try #require(result.first { $0.title == "Симулятори" })
+        let devices = try #require(simulators.children)
+
+        #expect(simulators.removal == .parts)
+
+        for device in devices {
+            let isUsed = (device.size ?? 0) > 50_000_000
+
+            #expect(device.reclaimable == (isUsed ? device.size : 0))
+
+            switch device.removal {
+            case .command(.simulatorContents): #expect(isUsed)
+            case .blocked: #expect(!isUsed)
+            default: Issue.record("\(device.removal)")
+            }
+        }
+    }
+
+    @Test func runtimeIsListedOnceWithAllRecords() async throws {
+        let ids = [UUID(), UUID()].sorted { $0.uuidString < $1.uuidString }
+        let runtime = "com.apple.CoreSimulator.SimRuntime.iOS-26-4"
+
+        let output = ids.map { id in
+            """
+            "\(id)":{"identifier":"\(id)","runtimeIdentifier":"\(runtime)","path":"/a","sizeBytes":8485747282,\
+            "deletable":true}
+            """
+        }
+
+        let runner = StubRunner(outputs: [.simulatorRuntimes: "{\(output.joined(separator: ","))}"])
+        let result = try await XcodeFindings(files: try simulatorFiles(), runner: runner, home: home).collect()
+        let runtimes = result.filter { $0.id.hasPrefix("disk.xcode.runtime") }
+
+        #expect(runtimes.map(\.title) == ["iOS 26.4 для симуляторів"])
+        #expect(runtimes.map(\.size) == [8_485_747_282])
+        #expect(runtimes.map(\.removal) == [.command(.simulatorRuntime(ids))])
+        #expect(runtimes.map(\.safety) == [.risky])
+    }
+
+    @Test func simulatorWithoutRuntimeIsDeletedWhole() async throws {
+        let files = try simulatorFiles()
+        let devices = SimulatorDevices.read(in: SimulatorFolder.devices(home: home), files: files)
+        let id = try #require(devices.first.flatMap { UUID(uuidString: $0.url.lastPathComponent) })
+        let list = #"{"devices":{"iOS":[{"udid":"\#(id)","state":"Shutdown","isAvailable":false}]}}"#
+        let runner = StubRunner(outputs: [.simulators: list])
+        let result = try await XcodeFindings(files: files, runner: runner, home: home).collect()
+        let children = result.flatMap { $0.children ?? [] }
+
+        #expect(children.filter { $0.removal == .command(.simulatorDevice(id)) }.count == 1)
+        #expect(children.first { $0.id.hasSuffix(id.uuidString) }.map { $0.reclaimable == $0.size } == true)
+    }
+
+    @Test func newestRuntimeIsChosenPerPlatform() {
+        let prefix = "com.apple.CoreSimulator.SimRuntime."
+        let runtimes = ["iOS-9-3", "iOS-26-4", "watchOS-12-0"].map { prefix + $0 }
+
+        #expect(SimulatorDevices.newest(runtimes) == [prefix + "iOS-26-4", prefix + "watchOS-12-0"])
     }
 
     @Test func runtimeBecomesReadableSystem() {
@@ -76,7 +139,7 @@ struct XcodeFindingsTests {
     }
 
     @Test func missingFoldersGiveNothing() async throws {
-        let xcode = XcodeFindings(files: StubFiles(), home: home)
+        let xcode = XcodeFindings(files: StubFiles(), runner: StubRunner(), home: home)
 
         #expect(try await xcode.collect().isEmpty)
     }
