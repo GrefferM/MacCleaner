@@ -61,6 +61,19 @@ struct RealScanSnapshots {
     }
 
     @Test(.enabled(if: isOn))
+    func agents() async throws {
+        let files = ReadOnlyFS()
+        let findings = try await collect(DiskScanner(files: files, runner: ProcessRunner(files: files)))
+        let agents = findings.filter { $0.category == .agents }
+
+        try write(agents.flatMap { [$0] + ($0.children ?? []) }, name: "real-agents")
+
+        let shell = ShellFixture.shell(.disk, scanners: [StubScanner(id: .disk, findings: agents)], search: "~")
+
+        try await Snapshot.record("real-agents", size: Self.size, settle: .seconds(5), content: shell)
+    }
+
+    @Test(.enabled(if: isOn))
     func report() async throws {
         let files = ReadOnlyFS()
         let runner = ProcessRunner(files: files)

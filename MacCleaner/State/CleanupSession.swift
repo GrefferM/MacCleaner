@@ -84,8 +84,9 @@ final class CleanupSession: Identifiable {
 
     func isLocked(_ item: CleanupItem) -> Bool {
         let isApp = item.requires != nil || item.url?.pathExtension == "app"
+        let needsQuit = findings.contains { $0.id == item.findingID && $0.flags.contains(.needsQuit) }
 
-        return isApp && !running[item.findingID, default: []].isEmpty
+        return (isApp || needsQuit) && !running[item.findingID, default: []].isEmpty
     }
 
     private func isLocked(_ id: CleanupItem.ID) -> Bool {

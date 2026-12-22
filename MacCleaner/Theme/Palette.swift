@@ -26,6 +26,7 @@ extension ShapeStyle where Self == Color {
     static var catNode: Color { .dynamic(light: 0x6F8F3F, dark: 0x6F8F3F) }
     static var catIDE: Color { .dynamic(light: 0xA87A3E, dark: 0xA87A3E) }
     static var catModels: Color { .dynamic(light: 0x8A6AA3, dark: 0x8A6AA3) }
+    static var catAgents: Color { .dynamic(light: 0x6870B0, dark: 0x6870B0) }
     static var catXcode: Color { .dynamic(light: 0xB0606A, dark: 0xB0606A) }
     static var catOther: Color { .dynamic(light: 0x8C8577, dark: 0x8C8577) }
 }

@@ -18,6 +18,6 @@ struct DiskScannerTests {
         #expect(coverage[.models] == nil)
         let checked = DiskCategory.allCases.filter { coverage[$0] == .checked }
 
-        #expect(checked == [.apps, .caches, .node, .ide, .xcode, .other])
+        #expect(checked == [.apps, .caches, .node, .ide, .agents, .xcode, .other])
     }
 }

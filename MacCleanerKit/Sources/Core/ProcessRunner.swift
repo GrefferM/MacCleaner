@@ -54,6 +54,7 @@ public struct ProcessRunner: ProcessRunning, CommandLaunching {
     @concurrent
     private static func execute(_ executable: URL, arguments: [String]) async throws -> CommandOutput {
         let process = Process()
+        let gate = LaunchGate()
         let stdout = Pipe()
         let stderr = Pipe()
 
@@ -72,7 +73,7 @@ public struct ProcessRunner: ProcessRunning, CommandLaunching {
                 process.terminationHandler = { continuation.resume(returning: $0.terminationStatus) }
 
                 do {
-                    try process.run()
+                    try gate.launch(process)
                 } catch {
                     process.terminationHandler = nil
                     try? stdout.fileHandleForWriting.close()
@@ -83,7 +84,7 @@ public struct ProcessRunner: ProcessRunning, CommandLaunching {
 
             return await CommandOutput(status: status, stdout: out, stderr: err)
         } onCancel: {
-            process.terminate()
+            gate.cancel(process)
         }
     }
 

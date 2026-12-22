@@ -22,7 +22,7 @@ struct IDEFindings: Sendable {
         case removed
     }
 
-    private static let group = "JetBrains"
+    static let group = "JetBrains"
 
     let files: any FileReading
     let home: URL

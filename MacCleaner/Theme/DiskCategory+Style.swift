@@ -10,6 +10,7 @@ extension DiskCategory {
         case .node: .categoryNode
         case .ide: .categoryIde
         case .models: .categoryModels
+        case .agents: .categoryAgents
         case .xcode: .categoryXcode
         case .other: .categoryOther
         }
@@ -23,6 +24,7 @@ extension DiskCategory {
         case .node: .catNode
         case .ide: .catIDE
         case .models: .catModels
+        case .agents: .catAgents
         case .xcode: .catXcode
         case .other: .catOther
         }

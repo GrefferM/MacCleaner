@@ -1,6 +1,259 @@
 {
   "sourceLanguage": "uk",
   "strings": {
+    "agent.builds.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xcode збере їх знову; наступна збірка через агента буде довшою."
+          }
+        }
+      }
+    },
+    "agent.builds.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проміжні файли Xcode, збірки й звіти тестів, які залишив агент."
+          }
+        }
+      }
+    },
+    "agent.builds.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Збірки Xcode"
+          }
+        }
+      }
+    },
+    "agent.history.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Старі розмови не можна буде продовжити чи переглянути. Самі вони не відновляться."
+          }
+        }
+      }
+    },
+    "agent.history.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записи розмов, сесій і версій змінених файлів. Пам'ять проєктів сюди не входить."
+          }
+        }
+      }
+    },
+    "agent.history.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Розмови й сесії"
+          }
+        }
+      }
+    },
+    "agent.machines.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програма завантажить образ знову, це кілька гігабайтів. Незбережене всередині зникне. Спершу закрий програму."
+          }
+        }
+      }
+    },
+    "agent.machines.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Образи ізольованого середовища, у якому агент виконує завдання."
+          }
+        }
+      }
+    },
+    "agent.machines.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Віртуальні машини"
+          }
+        }
+      }
+    },
+    "agent.nested.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Схоже на кеші й логи, але лежать глибше серед даних агента. Переглянь шляхи."
+          }
+        }
+      }
+    },
+    "agent.nested.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кеші й логи у вкладених теках"
+          }
+        }
+      }
+    },
+    "agent.rest.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без цього агент втратить налаштування або попросить увійти знову."
+          }
+        }
+      }
+    },
+    "agent.rest.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Налаштування, вхід в акаунт, пам'ять, навички, розширення й усе, що не розпізнано."
+          }
+        }
+      }
+    },
+    "agent.rest.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Налаштування, ключі й решта"
+          }
+        }
+      }
+    },
+    "agent.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Частини різні: кеші відновляться самі, а розмови ні. Позначай їх окремо."
+          }
+        }
+      }
+    },
+    "agent.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(name)@: дані ШІ-агента в домашній папці. Прибираються лише окремі частини."
+          }
+        }
+      }
+    },
+    "agent.temporary.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Агент створить їх знову."
+          }
+        }
+      }
+    },
+    "agent.temporary.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кеші, журнали й тимчасові файли, які агент створює під час роботи."
+          }
+        }
+      }
+    },
+    "agent.temporary.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кеші, логи й тимчасове"
+          }
+        }
+      }
+    },
+    "agent.versions.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Агент працює з новішої версії."
+          }
+        }
+      }
+    },
+    "agent.versions.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Попередні версії самого агента. Поточна й найновіша лишаються."
+          }
+        }
+      }
+    },
+    "agent.versions.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Старі версії"
+          }
+        }
+      }
+    },
+    "agents.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ШІ-агенти"
+          }
+        }
+      }
+    },
     "apps.group": {
       "extractionState": "manual",
       "localizations": {

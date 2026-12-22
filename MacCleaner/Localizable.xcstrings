@@ -310,6 +310,17 @@
         }
       }
     },
+    "category.agents": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ШІ-агенти"
+          }
+        }
+      }
+    },
     "category.apps": {
       "extractionState": "manual",
       "localizations": {

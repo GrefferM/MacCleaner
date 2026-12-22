@@ -8,6 +8,7 @@ public struct DiskScanner: Scanning {
         case caches
         case node
         case apps
+        case agents
         case other
 
         var label: String {
@@ -17,6 +18,7 @@ public struct DiskScanner: Scanning {
             case .caches: "~/Library/Caches"
             case .node: "node_modules"
             case .apps: "/Applications"
+            case .agents: String(localized: .agentsGroup)
             case .other: String(localized: .otherGroup)
             }
         }
@@ -28,6 +30,7 @@ public struct DiskScanner: Scanning {
             case .caches: [.caches, .ide]
             case .node: [.node]
             case .apps: [.apps]
+            case .agents: [.agents]
             case .other: [.other]
             }
         }
@@ -42,6 +45,7 @@ public struct DiskScanner: Scanning {
     private let caches: CacheFindings
     private let node: NodeModulesFindings
     private let apps: AppFindings
+    private let agents: AgentFindings
     private let other: OtherFindings
 
     public init(files: any FileReading, runner: any ProcessRunning, home: URL = .homeDirectory) {
@@ -52,6 +56,7 @@ public struct DiskScanner: Scanning {
         caches = CacheFindings(files: files, home: home)
         node = NodeModulesFindings(files: files, home: home)
         apps = AppFindings(files: files, home: home)
+        agents = AgentFindings(files: files, runner: runner, home: home)
         other = OtherFindings(files: files, home: home)
     }
 
@@ -117,6 +122,8 @@ public struct DiskScanner: Scanning {
             return SectionResult(try await node.collect())
         case .apps:
             return SectionResult(try await apps.collect())
+        case .agents:
+            return SectionResult(try await agents.collect())
         case .other:
             return SectionResult(try await other.collect())
         case .caches:
