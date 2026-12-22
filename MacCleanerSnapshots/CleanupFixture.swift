@@ -6,6 +6,7 @@ struct CleanupFixture {
     let store: ScanStore
     let cleanup: CleanupStore
     let history: HistoryStore
+    let services: ServiceStore
 
     private static let step = Duration.milliseconds(50)
 
@@ -17,6 +18,7 @@ struct CleanupFixture {
         )
         cleanup = CleanupStore(scans: store, cleaner: cleaner, apps: StubApps())
         history = HistoryStore(cleaner: cleaner)
+        services = ServiceStore(scans: store, cleaner: cleaner)
 
         store.scan([.disk])
 
@@ -50,5 +52,6 @@ struct CleanupFixture {
             .environment(store)
             .environment(cleanup)
             .environment(history)
+            .environment(services)
     }
 }

@@ -5,6 +5,7 @@ public actor CleanupRunner: Cleaning {
     private let files: any FileReading
     private let trash: any Trashing
     private let tools: any ToolRunning
+    private let services: any ServiceSwitching
     private let journal: CleanupJournal
     private let paths: PathGuard
     private let planner: CleanupPlanner
@@ -13,12 +14,14 @@ public actor CleanupRunner: Cleaning {
         files: any FileReading,
         trash: any Trashing,
         tools: any ToolRunning,
+        services: any ServiceSwitching,
         journal: CleanupJournal,
         home: URL = .homeDirectory
     ) {
         self.files = files
         self.trash = trash
         self.tools = tools
+        self.services = services
         self.journal = journal
         paths = PathGuard(files: files, home: home)
         planner = CleanupPlanner(files: files, home: home)
@@ -48,7 +51,58 @@ public actor CleanupRunner: Cleaning {
         }
     }
 
-    public func restore(_ id: CleanupEntry.ID) throws -> CleanupEntry {
+    public func disable(_ finding: Finding) async throws -> CleanupEntry {
+        guard case let .agent(service) = finding.service else { throw CleanupObstacle.unsupported }
+
+        var entry = CleanupEntry(finding, service: service)
+        let services = services
+
+        try journal.save(entry)
+
+        do {
+            try await Task { try await services.disable(service) }.value
+            entry.state = .disabled
+        } catch {
+            entry.state = .failed(error as? CleanupObstacle ?? .system(error.localizedDescription))
+        }
+
+        try journal.save(entry)
+
+        return entry
+    }
+
+    public func enable(_ service: LaunchService) async throws {
+        let services = services
+
+        try await Task { try await services.enable(service) }.value
+
+        for var entry in try journal.entries() where entry.service == service.label && entry.state == .disabled {
+            entry.state = .restored(.now)
+
+            try journal.save(entry)
+        }
+    }
+
+    public func restore(_ id: CleanupEntry.ID) async throws -> CleanupEntry {
+        if let entry = try journal.entries().first(where: { $0.id == id }), entry.state == .disabled {
+            return try await enable(entry)
+        }
+
+        return try restoreFile(id)
+    }
+
+    private func enable(_ entry: CleanupEntry) async throws -> CleanupEntry {
+        guard let label = entry.service,
+            let plist = entry.original,
+            let service = LaunchService(label: label, plist: plist, domain: .user)
+        else { throw CleanupObstacle.unsupported }
+
+        try await enable(service)
+
+        return try journal.entries().first { $0.id == entry.id } ?? entry
+    }
+
+    private func restoreFile(_ id: CleanupEntry.ID) throws -> CleanupEntry {
         guard var entry = try journal.entries().first(where: { $0.id == id }),
             entry.state == .trashed,
             let trashed = entry.trashed,
@@ -57,7 +111,7 @@ public actor CleanupRunner: Cleaning {
 
         if let obstacle = paths.obstacle(at: original) { throw obstacle }
 
-        guard isPresent(entry) else { throw CleanupObstacle.notInTrash }
+        guard CleanupPresence(files: files).isPresent(entry) else { throw CleanupObstacle.notInTrash }
 
         guard files.identity(of: original) == nil else { throw CleanupObstacle.occupied }
 
@@ -75,32 +129,22 @@ public actor CleanupRunner: Cleaning {
         return entry
     }
 
-    public func entries() throws -> [CleanupEntry] {
-        try journal.entries().map(reconciled)
+    public func entries() async throws -> [CleanupEntry] {
+        let entries = try journal.entries()
+
+        return entries.map(try await presence(of: entries).reconciled)
     }
 
-    public func present() throws -> Set<CleanupEntry.ID> {
-        Set(try journal.entries().filter(isPresent).map(\.id))
+    public func present() async throws -> Set<CleanupEntry.ID> {
+        let entries = try journal.entries()
+
+        return Set(entries.filter(try await presence(of: entries).isPresent).map(\.id))
     }
 
-    private func reconciled(_ entry: CleanupEntry) -> CleanupEntry {
-        guard entry.state == .trashed,
-            !isPresent(entry),
-            let original = entry.original,
-            files.identity(of: original) == entry.identity
-        else { return entry }
+    private func presence(of entries: [CleanupEntry]) async throws -> CleanupPresence {
+        let hasDisabled = entries.contains { $0.state == .disabled }
 
-        var returned = entry
-
-        returned.state = .restored(nil)
-
-        return returned
-    }
-
-    private func isPresent(_ entry: CleanupEntry) -> Bool {
-        guard entry.state == .trashed, let trashed = entry.trashed else { return false }
-
-        return files.identity(of: trashed) == entry.identity
+        return CleanupPresence(files: files, disabled: hasDisabled ? try await services.disabledLabels() : [])
     }
 
     private func clean(_ item: CleanupItem, _ started: CleanupEntry) async -> CleanupEntry {

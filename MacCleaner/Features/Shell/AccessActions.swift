@@ -1,4 +1,5 @@
 import AppKit
+import ServiceManagement
 
 enum AccessActions {
     private static let privacySettings = URL(
@@ -9,6 +10,10 @@ enum AccessActions {
         guard let url = privacySettings else { return }
 
         NSWorkspace.shared.open(url)
+    }
+
+    static func openLoginItems() {
+        SMAppService.openSystemSettingsLoginItems()
     }
 
     static func relaunch() async {

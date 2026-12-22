@@ -13,13 +13,13 @@ struct BackgroundFindings: Sendable {
     let files: any FileReading
     let home: URL
 
-    func collect(status: LaunchStatus) -> [Finding] {
+    func collect(status: LaunchStatus, system: LaunchStatus) -> [Finding] {
         let apps = installedApps()
         let byID = Dictionary(apps.map { ($0.bundleID, $0) }) { first, _ in first }
 
         let plists = plists()
             .filter { !$0.name.hasPrefix(Self.applePrefix) }
-            .map { plistFinding($0, status: status, apps: byID) }
+            .map { plistFinding($0, status: $0.scope == .daemon ? system : status, apps: byID) }
 
         return loginItems(of: apps, status: status) + plists
     }
@@ -88,6 +88,8 @@ struct BackgroundFindings: Sendable {
             ],
             flags: isMissing ? [.ownerMissing] : [],
             owner: isMissing ? .missingApp(owner?.name ?? plist.name) : owner.map(Self.owner),
+            removal: removal(plist, isMissing: isMissing),
+            service: service(plist),
             proposal: proposal(plist, isMissing: isMissing, owner: owner)
         )
     }
@@ -132,6 +134,8 @@ struct BackgroundFindings: Sendable {
                 ),
             ],
             owner: Self.owner(parent),
+            removal: .blocked(String(localized: .backgroundLoginRemoval)),
+            service: .loginItem,
             proposal: SafetyProposal(.review, because: .backgroundLoginSafety)
         )
     }
@@ -158,6 +162,23 @@ struct BackgroundFindings: Sendable {
 
     private static func owner(_ app: App) -> Owner {
         .apps([Owner.App(name: app.name, bundleID: app.bundleID)])
+    }
+
+    private func service(_ plist: LaunchPlist) -> ServiceControl? {
+        guard let label = plist.label else { return nil }
+
+        return switch plist.scope {
+        case .userAgent, .globalAgent:
+            LaunchService(label: label, plist: plist.url, domain: .user).map(ServiceControl.agent)
+        case .daemon:
+            LaunchService(label: label, plist: plist.url, domain: .system).map(ServiceControl.daemon)
+        }
+    }
+
+    private func removal(_ plist: LaunchPlist, isMissing: Bool) -> Removal {
+        guard isMissing else { return .blocked(String(localized: .backgroundSwitchInstead)) }
+
+        return plist.scope == .userAgent ? .trash : .blocked(String(localized: .backgroundSharedFolder))
     }
 
     private func proposal(_ plist: LaunchPlist, isMissing: Bool, owner: App?) -> SafetyProposal {

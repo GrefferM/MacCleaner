@@ -44,12 +44,18 @@ struct HistoryTable: View {
         if case let .operation(operation) = row.content {
             let count = restorable(in: operation).count
 
+            let isService = operation.entries.allSatisfy { $0.service != nil }
+            let present: LocalizedStringResource = isService
+                ? .historyOperationDisabled
+                : .historyOperationPresent(count: count)
             let isPermanent = operation.entries.allSatisfy { $0.command != nil }
             let absent: LocalizedStringResource = isPermanent ? .historyOperationPermanent : .historyOperationGone
 
-            Text(count > 0 ? .historyOperationPresent(count: count) : absent)
-                .font(.detail)
-                .tone(.textTertiary)
+            if count > 0 || !isService {
+                Text(count > 0 ? present : absent)
+                    .font(.detail)
+                    .tone(.textTertiary)
+            }
         } else if let state = state(of: row) {
             HistoryStateCell(state: state)
         }
@@ -59,11 +65,11 @@ struct HistoryTable: View {
         if case let .operation(operation) = row.content {
             let entries = restorable(in: operation)
 
-            if !entries.isEmpty {
+            if entries.contains(where: { $0.service == nil }) {
                 RowButton(title: .historyRestoreAll) { onRestore(entries) }
             }
         } else if let entry = row.entry, present.contains(entry.id) {
-            RowButton(title: .historyRestore) { onRestore([entry]) }
+            RowButton(title: entry.service == nil ? .historyRestore : .serviceEnable) { onRestore([entry]) }
         }
     }
 

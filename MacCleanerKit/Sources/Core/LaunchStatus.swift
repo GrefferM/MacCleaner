@@ -1,14 +1,13 @@
-import Core
 import Foundation
 
-struct LaunchStatus: Sendable {
-    let running: [String: Int]
-    let loaded: Set<String>
-    let disabled: Set<String>
-    let enabled: Set<String>
-    var processes: [String: RunningProcess] = [:]
+public struct LaunchStatus: Sendable {
+    public let running: [String: Int]
+    public let loaded: Set<String>
+    public let disabled: Set<String>
+    public let enabled: Set<String>
+    public private(set) var processes: [String: RunningProcess] = [:]
 
-    func state(of label: String, program: String? = nil) -> RunState {
+    public func state(of label: String, program: String? = nil) -> RunState {
         if let pid = running[label] ?? program.flatMap({ processes[$0]?.pid }) {
             return .running(pid: pid)
         }
@@ -24,7 +23,7 @@ struct LaunchStatus: Sendable {
         return enabled.contains(label) ? .enabled : .notLoaded
     }
 
-    func load(of state: RunState, program: String?) -> Load? {
+    public func load(of state: RunState, program: String?) -> Load? {
         guard case let .running(pid) = state else { return nil }
 
         let process = program.flatMap { processes[$0] } ?? processes.values.first { $0.pid == pid }
@@ -32,11 +31,11 @@ struct LaunchStatus: Sendable {
         return process.map { Load(cpuPercent: $0.cpu, memoryBytes: $0.memory) }
     }
 
-    func isRegistered(_ label: String) -> Bool {
+    public func isRegistered(_ label: String) -> Bool {
         loaded.contains(label) || disabled.contains(label) || enabled.contains(label)
     }
 
-    static func parse(list: String, disabled: String, processes: String = "") -> LaunchStatus {
+    public static func parse(list: String, disabled: String, processes: String = "") -> LaunchStatus {
         var running: [String: Int] = [:]
         var loaded: Set<String> = []
 

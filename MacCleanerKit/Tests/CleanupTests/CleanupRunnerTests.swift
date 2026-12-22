@@ -10,10 +10,21 @@ struct CleanupRunnerTests {
         CleanupJournal(file: home.appending(path: "journal/cleanup.json"))
     }
 
-    private func runner(_ home: URL, tools: StubTools = StubTools()) -> CleanupRunner {
+    private func runner(
+        _ home: URL,
+        tools: StubTools = StubTools(),
+        services: StubServices = StubServices()
+    ) -> CleanupRunner {
         let trash = FolderTrash(folder: home.appending(path: "trash"))
 
-        return CleanupRunner(files: files, trash: trash, tools: tools, journal: journal(home), home: home)
+        return CleanupRunner(
+            files: files,
+            trash: trash,
+            tools: tools,
+            services: services,
+            journal: journal(home),
+            home: home
+        )
     }
 
     private func plan(_ url: URL, home: URL) async throws -> ConfirmedPlan {
@@ -170,5 +181,56 @@ struct CleanupRunnerTests {
         let runner = runner(home.url, tools: StubTools(result: .failure(.remoteTool)))
 
         #expect(try await run(commandPlan(home.url), with: runner).map(\.state) == [.failed(.remoteTool)])
+    }
+
+    private func agent() throws -> (finding: Finding, service: LaunchService) {
+        let plist = URL(filePath: "/Library/LaunchAgents/a.plist")
+        let service = try #require(LaunchService(label: "com.vendor.agent", plist: plist, domain: .user))
+
+        let finding = Finding(
+            id: "agent",
+            scanner: .background,
+            group: "a",
+            title: "a",
+            summary: "a",
+            service: .agent(service)
+        )
+
+        return (finding, service)
+    }
+
+    @Test func disabledAgentCanBeEnabledFromHistory() async throws {
+        let home = try TemporaryDirectory()
+        let services = StubServices()
+        let runner = runner(home.url, services: services)
+        let entry = try await runner.disable(agent().finding)
+
+        #expect(entry.state == .disabled)
+        #expect(try await runner.present() == [entry.id])
+
+        guard case .restored = try await runner.restore(entry.id).state else { throw CleanupObstacle.notInTrash }
+
+        #expect(try await services.disabledLabels().isEmpty)
+        #expect(try await runner.present().isEmpty)
+    }
+
+    @Test func noticesAgentEnabledOutsideApp() async throws {
+        let home = try TemporaryDirectory()
+        let services = StubServices()
+        let runner = runner(home.url, services: services)
+        let agent = try agent()
+
+        _ = try await runner.disable(agent.finding)
+        try await services.enable(agent.service)
+
+        #expect(try await runner.entries().map(\.state) == [.restored(nil)])
+    }
+
+    @Test func failedSwitchIsRecorded() async throws {
+        let home = try TemporaryDirectory()
+        let runner = runner(home.url, services: StubServices(failure: .serviceRemains))
+
+        #expect(try await runner.disable(agent().finding).state == .failed(.serviceRemains))
+        #expect(try await runner.entries().count == 1)
     }
 }

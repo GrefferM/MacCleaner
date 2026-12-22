@@ -12,6 +12,12 @@ struct HistoryInspector: View {
 
     private var state: HistoryState { HistoryState(entry, isPresent: isPresent) }
 
+    private var placeTitle: LocalizedStringResource {
+        if entry.service != nil { return .historyWhatService }
+
+        return entry.command == nil ? .historyOriginal : .historyCommand
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.regular) {
@@ -37,8 +43,13 @@ struct HistoryInspector: View {
                     ])
                 }
 
-                InspectorSection(title: String(localized: entry.command == nil ? .historyOriginal : .historyCommand)) {
+                InspectorSection(title: String(localized: placeTitle)) {
                     PathText(path: entry.place)
+                }
+
+                if isPresent, entry.service != nil {
+                    Button(String(localized: .serviceEnable), action: onRestore)
+                        .buttonStyle(.borderedProminent)
                 }
 
                 if isPresent, let trashed = entry.trashed {

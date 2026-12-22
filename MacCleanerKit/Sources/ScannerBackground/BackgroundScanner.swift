@@ -34,11 +34,14 @@ public struct BackgroundScanner: Scanning {
     private func collect() async -> [Finding] {
         async let list = text(.launchctlList)
         async let disabled = text(.launchctlDisabled)
+        async let systemDisabled = text(.launchctlSystemDisabled)
         async let processes = text(.processes)
 
         let status = LaunchStatus.parse(list: await list, disabled: await disabled, processes: await processes)
 
-        return findings.collect(status: status)
+        let system = LaunchStatus.parse(list: "", disabled: await systemDisabled, processes: await processes)
+
+        return findings.collect(status: status, system: system)
     }
 
     private func text(_ command: AllowedCommand) async -> String {

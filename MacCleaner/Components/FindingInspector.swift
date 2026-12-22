@@ -50,7 +50,13 @@ struct FindingInspector: View {
                     }
                 }
 
-                MarkSection(finding: finding)
+                if let control = finding.service {
+                    ServiceSection(finding: finding, control: control)
+                }
+
+                if finding.service == nil || finding.markObstacle == nil {
+                    MarkSection(finding: finding)
+                }
 
                 if let path = finding.paths.first?.displayPath {
                     InspectorSection(title: String(localized: .inspectorPath)) {

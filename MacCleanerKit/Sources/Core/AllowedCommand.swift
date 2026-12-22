@@ -13,6 +13,7 @@ public enum AllowedCommand: Hashable, Sendable {
     case uvCache
     case launchctlList
     case launchctlDisabled
+    case launchctlSystemDisabled
     case processes
     case packages
     case packageInfo(PackageID)
@@ -31,7 +32,7 @@ public enum AllowedCommand: Hashable, Sendable {
             ToolPaths.uvTool
         case .pipCache:
             ToolPaths.inBinRoots("pip3") + ["/Library/Frameworks/Python.framework/Versions/Current/bin/pip3"]
-        case .launchctlList, .launchctlDisabled:
+        case .launchctlList, .launchctlDisabled, .launchctlSystemDisabled:
             ["/bin/launchctl"]
         case .processes:
             ["/bin/ps"]
@@ -60,6 +61,7 @@ public enum AllowedCommand: Hashable, Sendable {
         case .uvCache: ["cache", "dir"]
         case .launchctlList: ["list"]
         case .launchctlDisabled: ["print-disabled", "gui/\(getuid())"]
+        case .launchctlSystemDisabled: ["print-disabled", "system"]
         case .processes: ["-axo", "pid=,%cpu=,rss=,comm="]
         case .packages: ["--pkgs"]
         case let .packageInfo(id): ["--pkg-info-plist", id.value]
@@ -77,7 +79,7 @@ public enum AllowedCommand: Hashable, Sendable {
         case .pipCache: "pip"
         case .brewCache: "brew"
         case .uvCache: "uv"
-        case .launchctlList, .launchctlDisabled: "launchctl"
+        case .launchctlList, .launchctlDisabled, .launchctlSystemDisabled: "launchctl"
         case .processes: "ps"
         case .packages, .packageInfo, .packageFiles: "pkgutil"
         case .spotlightStatus: "mdutil"

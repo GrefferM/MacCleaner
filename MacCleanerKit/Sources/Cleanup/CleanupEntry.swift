@@ -6,6 +6,7 @@ public struct CleanupEntry: Identifiable, Hashable, Codable, Sendable {
         case started
         case trashed
         case removed
+        case disabled
         case restored(Date?)
         case failed(CleanupObstacle)
     }
@@ -19,6 +20,7 @@ public struct CleanupEntry: Identifiable, Hashable, Codable, Sendable {
     public let original: URL?
     public let identity: FileIdentity?
     public let command: String?
+    public let service: String?
     public internal(set) var size: Int64
     public internal(set) var trashed: URL?
     public var state: State
@@ -33,8 +35,24 @@ public struct CleanupEntry: Identifiable, Hashable, Codable, Sendable {
         original = item.url
         identity = item.identity
         command = item.command?.commandLine
+        service = nil
         size = item.size
         self.trashed = trashed
+        self.state = state
+    }
+
+    public init(_ finding: Finding, service: LaunchService, date: Date = .now, state: State = .started) {
+        id = UUID()
+        operation = UUID()
+        self.date = date
+        findingID = finding.id
+        scanner = finding.scanner
+        title = finding.title
+        original = service.plist
+        identity = nil
+        command = ServiceCommand.disable(service).commandLine
+        self.service = service.label
+        size = 0
         self.state = state
     }
 

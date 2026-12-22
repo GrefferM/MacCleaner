@@ -110,7 +110,7 @@ extension CleanupSession {
         case .started where phase == .finished: (.failed, String(localized: .historyReasonStarted))
         case .started: (.running, "")
         case .trashed: (.done, "")
-        case .removed: (.removed, "")
+        case .removed, .disabled: (.removed, "")
         case .restored: (.returned, "")
         case let .failed(obstacle): (.failed, String(localized: obstacle.text))
         }

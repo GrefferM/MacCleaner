@@ -98,6 +98,28 @@ final class ScanStore {
         }
     }
 
+    func refresh(_ id: ScannerID) async {
+        guard let scanner = scanners[id], !isScanning else { return }
+
+        var fresh: [Finding] = []
+
+        do {
+            for try await event in scanner.scan() {
+                if case let .finding(finding) = event {
+                    fresh.append(finding)
+                }
+            }
+        } catch {
+            return
+        }
+
+        guard !isScanning else { return }
+
+        scanned.removeAll { $0.scanner == id }
+        scanned += fresh
+        refilter()
+    }
+
     func refreshVolume() {
         volume = try? volumes.usage(of: .homeDirectory)
     }

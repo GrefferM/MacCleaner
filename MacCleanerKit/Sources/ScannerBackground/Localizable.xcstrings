@@ -166,13 +166,24 @@
         }
       }
     },
+    "background.login.removal": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прибирається разом із програмою. Вимкнути можна в Системних налаштуваннях"
+          }
+        }
+      }
+    },
     "background.login.safety": {
       "extractionState": "manual",
       "localizations": {
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Об'єкт входу сторонньої програми. Вимкни, якщо він тобі не потрібен."
+            "value": "Об'єкт входу сторонньої програми. Якщо не потрібен, його можна вимкнути в Системних налаштуваннях."
           }
         }
       }
@@ -184,6 +195,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Програми, яку він запускає, немає або вона в Кошику; схоже на залишок."
+          }
+        }
+      }
+    },
+    "background.shared.folder": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл лежить у спільній папці /Library, для цього потрібен пароль адміністратора"
           }
         }
       }
@@ -294,6 +316,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "не запущено"
+          }
+        }
+      }
+    },
+    "background.switch.instead": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програма ще встановлена, тому файл не прибирають, а вимикають: кнопка в інспекторі"
           }
         }
       }

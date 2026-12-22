@@ -97,6 +97,7 @@ struct RealScanSnapshots {
             files: files,
             trash: SystemTrash(),
             tools: ToolRunner(runner: runner, files: files),
+            services: ServiceRunner(runner: runner, files: files),
             journal: journal
         )
         let found = try await collect(DiskScanner(files: files, runner: runner))
@@ -158,6 +159,25 @@ struct RealScanSnapshots {
     }
 
     @Test(.enabled(if: isOn))
+    func background() async throws {
+        let files = ReadOnlyFS()
+        let found = try await collect(BackgroundScanner(files: files, runner: ProcessRunner(files: files)))
+
+        let rows = found.map { finding in
+            let command = switch finding.service {
+            case let .agent(service), let .daemon(service): ServiceCommand.disable(service).commandLine
+            case .loginItem: "login item"
+            case nil: "-"
+            }
+
+            return [finding.group, finding.title, "\(finding.safety)", finding.state.map { "\($0)" } ?? "", command]
+                .joined(separator: "\t")
+        }
+
+        try Snapshot.record(rows.joined(separator: "\n"), name: "real-background")
+    }
+
+    @Test(.enabled(if: isOn))
     func journal() async throws {
         let files = ReadOnlyFS()
         let file = URL.applicationSupportDirectory.appending(path: "Mac Cleaner/cleanup.json")
@@ -165,6 +185,7 @@ struct RealScanSnapshots {
             files: files,
             trash: SystemTrash(),
             tools: ToolRunner(runner: ProcessRunner(files: files), files: files),
+            services: ServiceRunner(runner: ProcessRunner(files: files), files: files),
             journal: CleanupJournal(file: file)
         )
         let present = try await cleaner.present()

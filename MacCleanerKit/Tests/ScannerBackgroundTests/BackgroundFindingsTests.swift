@@ -68,7 +68,7 @@ struct BackgroundFindingsTests {
             processes: Self.processes
         )
 
-        return BackgroundFindings(files: try files(), home: Self.home).collect(status: status)
+        return BackgroundFindings(files: try files(), home: Self.home).collect(status: status, system: status)
     }
 
     private func finding(_ title: String) throws -> Finding {

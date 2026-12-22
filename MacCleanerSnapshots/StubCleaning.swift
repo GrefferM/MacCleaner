@@ -30,6 +30,10 @@ struct StubCleaning: Cleaning {
         }
     }
 
+    func disable(_ finding: Finding) async throws -> CleanupEntry { throw CleanupObstacle.serviceRemains }
+
+    func enable(_ service: LaunchService) async throws { throw CleanupObstacle.serviceRemains }
+
     func restore(_ id: CleanupEntry.ID) async throws -> CleanupEntry {
         guard let returned else { throw CleanupObstacle.occupied }
 

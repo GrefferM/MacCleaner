@@ -72,6 +72,13 @@ custom_rules:
     regex: "\"(prune|rm|uninstall|erase)\""
     message: "Команди, що видаляють, описані лише в CleanupCommand"
     severity: error
+  service_commands_only_in_service_command:
+    included: ".*/(MacCleaner|MacCleanerKit/Sources)/.*\\.swift"
+    excluded: ".*/MacCleanerKit/Sources/Core/ServiceCommand\\.swift"
+    name: "Service commands only in ServiceCommand"
+    regex: "\"(bootout|bootstrap|disable|enable|kickstart)\""
+    message: "Команди, що вмикають і вимикають агентів, описані лише в ServiceCommand"
+    severity: error
   app_no_direct_io:
     included: ".*/MacCleaner/.*\\.swift"
     name: "App without direct IO"

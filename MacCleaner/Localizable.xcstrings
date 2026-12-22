@@ -90,6 +90,17 @@
         }
       }
     },
+    "action.open.login.items": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрити об'єкти входу"
+          }
+        }
+      }
+    },
     "action.open.trash": {
       "extractionState": "manual",
       "localizations": {
@@ -818,6 +829,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Команда виконалась, але образ і далі в списку Xcode, тож місце не звільнилося. Проскануй Диск пізніше"
+          }
+        }
+      }
+    },
+    "cleanup.obstacle.service": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команда виконалась, але стан агента не змінився"
           }
         }
       }
@@ -1737,6 +1759,17 @@
         }
       }
     },
+    "history.disabled.help": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Агент вимкнено. Його файл лишився на місці"
+          }
+        }
+      }
+    },
     "history.empty": {
       "extractionState": "manual",
       "localizations": {
@@ -1787,7 +1820,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "можна повернути"
+            "value": "можна повернути чи ввімкнути"
           }
         }
       }
@@ -1799,6 +1832,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "у Кошику, звільниться після очищення"
+          }
+        }
+      }
+    },
+    "history.operation.disabled": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "вимкнено"
           }
         }
       }
@@ -1924,6 +1968,17 @@
         }
       }
     },
+    "history.state.disabled": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вимкнено"
+          }
+        }
+      }
+    },
     "history.state.failed": {
       "extractionState": "manual",
       "localizations": {
@@ -1997,6 +2052,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Що сталося"
+          }
+        }
+      }
+    },
+    "history.what.service": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл агента"
           }
         }
       }
@@ -2923,6 +2989,160 @@
           "stringUnit": {
             "state": "translated",
             "value": "Система"
+          }
+        }
+      }
+    },
+    "service.agent.disabled": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вимкнений: не запускається, поки його не ввімкнути. Програма може зробити це й сама, наприклад після оновлення."
+          }
+        }
+      }
+    },
+    "service.agent.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запускається сам. Якщо вимкнути, зупиниться зараз і не запуститься після входу в систему. Пароль не потрібен."
+          }
+        }
+      }
+    },
+    "service.daemon.disabled": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вимкнений. Щоб увімкнути знову, виконай команду в терміналі, вона попросить пароль адміністратора:"
+          }
+        }
+      }
+    },
+    "service.daemon.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Працює від імені системи, тож застосунок його не чіпає. Щоб вимкнути, виконай команду в терміналі, вона попросить пароль адміністратора:"
+          }
+        }
+      }
+    },
+    "service.disable": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вимкнути"
+          }
+        }
+      }
+    },
+    "service.disable.ask": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вимкнути…"
+          }
+        }
+      }
+    },
+    "service.disable.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Агент зупиниться й більше не запускатиметься сам. Функції програми, які на ньому тримаються, наприклад автооновлення, можуть перестати працювати. Увімкнути можна тут або з Історії.\n\n%1$(command)@"
+          }
+        }
+      }
+    },
+    "service.disable.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вимкнути «%1$(name)@»?"
+          }
+        }
+      }
+    },
+    "service.enable": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увімкнути"
+          }
+        }
+      }
+    },
+    "service.enable.ask": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увімкнути…"
+          }
+        }
+      }
+    },
+    "service.enable.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Агент запуститься й далі стартуватиме сам.\n\n%1$(command)@"
+          }
+        }
+      }
+    },
+    "service.enable.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увімкнути «%1$(name)@»?"
+          }
+        }
+      }
+    },
+    "service.login.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Об'єктами входу керує macOS. Вимкнути можна в Системних налаштуваннях."
+          }
+        }
+      }
+    },
+    "service.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Керування"
           }
         }
       }

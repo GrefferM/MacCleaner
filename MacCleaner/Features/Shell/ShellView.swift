@@ -7,6 +7,7 @@ struct ShellView: View {
     @Environment(ScanStore.self) private var store
     @Environment(CleanupStore.self) private var cleanup
     @Environment(HistoryStore.self) private var history
+    @Environment(ServiceStore.self) private var services
     @State private var selection: Screen?
     @State private var isInspectorPresented = true
     @State private var isCompact = false
@@ -38,6 +39,16 @@ struct ShellView: View {
 
     private var marks: FindingMarks {
         FindingMarks(marked: cleanup.marked, runningApps: cleanup.runningApps, toggle: cleanup.toggle)
+    }
+
+    private var serviceActions: ServiceActions {
+        ServiceActions(
+            busy: services.busy,
+            failures: services.failures,
+            toggle: toggleService,
+            copy: FileActions.copy,
+            openLoginItems: AccessActions.openLoginItems
+        )
     }
 
     var body: some View {
@@ -79,6 +90,7 @@ struct ShellView: View {
                 }
             }
             .environment(\.findingMarks, marks)
+            .environment(\.serviceActions, serviceActions)
             .animation(Motion.animation(Motion.standard, reduceMotion: reduceMotion), value: isInspectorShown)
             .background(.bgWindow)
             .navigationTitle(Text(screen.title))
@@ -173,6 +185,17 @@ struct ShellView: View {
             await history.restore(entries)
 
             cleanup.reconcile(history.entries, present: history.present)
+
+            if entries.contains(where: { $0.service != nil }) {
+                await store.refresh(.background)
+            }
+        }
+    }
+
+    private func toggleService(_ finding: Finding) {
+        Task {
+            await services.toggle(finding)
+            await refreshHistory()
         }
     }
 

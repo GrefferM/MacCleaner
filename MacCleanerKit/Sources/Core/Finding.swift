@@ -24,6 +24,7 @@ public struct Finding: Identifiable, Sendable {
     public let owner: Owner?
     public internal(set) var children: [Finding]?
     public let removal: Removal
+    public let service: ServiceControl?
     public let safety: Safety
     public let safetyReason: String
 
@@ -51,6 +52,7 @@ public struct Finding: Identifiable, Sendable {
         owner: Owner? = nil,
         children: [Finding]? = nil,
         removal: Removal = .unsupported,
+        service: ServiceControl? = nil,
         proposal: SafetyProposal? = nil
     ) {
         let verdict = SafetyPolicy.assess(proposal, scanner: scanner, hasEvidence: !evidence.isEmpty)
@@ -78,6 +80,7 @@ public struct Finding: Identifiable, Sendable {
         self.owner = owner
         self.children = children
         self.removal = removal
+        self.service = service
         safety = verdict.level
         safetyReason = verdict.reason
     }

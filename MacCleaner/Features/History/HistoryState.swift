@@ -5,6 +5,7 @@ enum HistoryState {
     case trashed
     case gone
     case removed
+    case disabled
     case restored(Date?)
     case failed(String)
 
@@ -13,6 +14,7 @@ enum HistoryState {
         case .started: .failed(String(localized: .historyReasonStarted))
         case .trashed: isPresent ? .trashed : .gone
         case .removed: .removed
+        case .disabled: .disabled
         case let .restored(date): .restored(date)
         case let .failed(obstacle): .failed(String(localized: obstacle.text))
         }
@@ -23,6 +25,7 @@ enum HistoryState {
         case .trashed: .historyStateTrashed
         case .gone: .historyStateGone
         case .removed: .historyStateRemoved
+        case .disabled: .historyStateDisabled
         case .restored: .historyStateRestored
         case .failed: .historyStateFailed
         }
@@ -31,6 +34,7 @@ enum HistoryState {
     var help: String {
         switch self {
         case .trashed: ""
+        case .disabled: String(localized: .historyDisabledHelp)
         case .removed: String(localized: .historyRemovedHelp)
         case .gone: String(localized: .cleanupObstacleGone)
         case .restored(nil): String(localized: .historyRestoredOutside)
@@ -54,7 +58,7 @@ enum HistoryState {
 
     var tint: Color {
         switch self {
-        case .trashed, .removed: .textSecondary
+        case .trashed, .removed, .disabled: .textSecondary
         case .gone: .textTertiary
         case .restored: .safetySafe
         case .failed: .safetyRisky
@@ -63,7 +67,7 @@ enum HistoryState {
 
     var fill: Color {
         switch self {
-        case .trashed, .removed: .bgSunken
+        case .trashed, .removed, .disabled: .bgSunken
         case .gone: .clear
         case .restored: .safetySafeFill
         case .failed: .safetyRiskyFill

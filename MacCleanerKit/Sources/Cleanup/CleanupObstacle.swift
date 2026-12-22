@@ -13,6 +13,7 @@ public enum CleanupObstacle: Error, Hashable, Codable, Sendable {
     case simulatorRunning
     case runtimeRemains
     case packageRemains
+    case serviceRemains
     case toolMissing
     case toolTimedOut
     case tool(String)

@@ -23,5 +23,6 @@ enum ShellFixture {
             .environment(store)
             .environment(CleanupStore(scans: store, cleaner: cleaner, apps: StubApps()))
             .environment(HistoryStore(cleaner: cleaner))
+            .environment(ServiceStore(scans: store, cleaner: cleaner))
     }
 }
