@@ -1,4 +1,4 @@
-public struct UnreadablePath: Sendable {
+public struct UnreadablePath: Codable, Sendable {
     public let path: String
     public let reason: String
 

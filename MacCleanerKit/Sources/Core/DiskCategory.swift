@@ -1,4 +1,4 @@
-public enum DiskCategory: CaseIterable, Sendable {
+public enum DiskCategory: CaseIterable, Codable, Sendable {
     case apps
     case caches
     case docker

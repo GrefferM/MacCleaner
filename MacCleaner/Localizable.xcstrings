@@ -2331,6 +2331,193 @@
         }
       }
     },
+    "menu.clean": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистити"
+          }
+        }
+      }
+    },
+    "menu.clean.category": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(category)@, %2$(size)@…"
+          }
+        }
+      }
+    },
+    "menu.clean.docker": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кеш збірки Docker, %1$(size)@…"
+          }
+        }
+      }
+    },
+    "menu.clean.nothing": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безпечного для очищення немає"
+          }
+        }
+      }
+    },
+    "menu.clean.safe": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Усе безпечне, %1$(size)@…"
+          }
+        }
+      }
+    },
+    "menu.clean.unscanned": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спершу потрібне сканування"
+          }
+        }
+      }
+    },
+    "menu.login": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запускати при вході"
+          }
+        }
+      }
+    },
+    "menu.monitor": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Монітор на робочому столі"
+          }
+        }
+      }
+    },
+    "menu.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрити Mac Cleaner"
+          }
+        }
+      }
+    },
+    "menu.quit": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вийти з Mac Cleaner"
+          }
+        }
+      }
+    },
+    "monitor.cores": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ядер: %1$(count)lld"
+          }
+        }
+      }
+    },
+    "monitor.disk": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Диск"
+          }
+        }
+      }
+    },
+    "monitor.disk.free": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "вільно %1$(free)@"
+          }
+        }
+      }
+    },
+    "monitor.measuring": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вимірюю, хто вантажить…"
+          }
+        }
+      }
+    },
+    "monitor.memory": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пам'ять"
+          }
+        }
+      }
+    },
+    "monitor.memory.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(used)@ з %2$(total)@"
+          }
+        }
+      }
+    },
+    "monitor.processor": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Процесор"
+          }
+        }
+      }
+    },
     "overview.agents.missing": {
       "extractionState": "manual",
       "localizations": {

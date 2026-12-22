@@ -1,6 +1,7 @@
 import Core
 import Foundation
 import Observation
+import Storage
 
 @Observable
 final class ScanStore {
@@ -21,15 +22,22 @@ final class ScanStore {
     @ObservationIgnored private let scanners: [ScannerID: any Scanning]
     @ObservationIgnored private let access: FullDiskAccess
     @ObservationIgnored private let volumes: any VolumeReading
+    @ObservationIgnored private let archive: ScanArchiveStore?
     @ObservationIgnored private var task: Task<Void, Never>?
     @ObservationIgnored private var lastProgress: [ScannerID: ContinuousClock.Instant] = [:]
 
     private static let progressInterval = Duration.milliseconds(100)
 
-    init(scanners: [any Scanning], access: FullDiskAccess, volumes: any VolumeReading) {
+    init(
+        scanners: [any Scanning],
+        access: FullDiskAccess,
+        volumes: any VolumeReading,
+        archive: ScanArchiveStore? = nil
+    ) {
         self.scanners = Dictionary(uniqueKeysWithValues: scanners.map { ($0.id, $0) })
         self.access = access
         self.volumes = volumes
+        self.archive = archive
         hasFullDiskAccess = access.isGranted
         volume = try? volumes.usage(of: .homeDirectory)
     }
@@ -95,6 +103,7 @@ final class ScanStore {
             refreshVolume()
             isScanning = false
             task = nil
+            save()
         }
     }
 
@@ -118,6 +127,7 @@ final class ScanStore {
         scanned.removeAll { $0.scanner == id }
         scanned += fresh
         refilter()
+        save()
     }
 
     func refreshVolume() {
@@ -127,6 +137,7 @@ final class ScanStore {
     func hide(_ ids: Set<Finding.ID>) {
         hidden.formUnion(ids)
         refilter()
+        save()
     }
 
     func show(_ id: Finding.ID) {
@@ -136,6 +147,40 @@ final class ScanStore {
 
     func stop() {
         task?.cancel()
+    }
+
+    func restore(files: any FileReading) {
+        guard let saved = archive?.load(), !hasScanned else { return }
+
+        states = saved.completed.mapValues { .finished(isComplete: $0) }
+        scanned = saved.findings
+        hidden = hasFullDiskAccess ? saved.missing(in: files) : []
+        coverage = saved.coverage
+        unreadable = saved.unreadable
+        lastScan = saved.date
+        lastScanDuration = saved.duration
+        refilter()
+    }
+
+    private func save() {
+        guard let archive, let lastScan else { return }
+
+        let completed = states.compactMapValues { state -> Bool? in
+            guard case let .finished(isComplete) = state else { return nil }
+
+            return isComplete
+        }
+
+        let snapshot = ScanArchive(
+            date: lastScan,
+            duration: lastScanDuration,
+            completed: completed,
+            findings: findings.filter { completed[$0.scanner] != nil },
+            coverage: coverage,
+            unreadable: unreadable
+        )
+
+        Task { try? await archive.save(snapshot) }
     }
 
     private func refilter() {

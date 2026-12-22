@@ -1,4 +1,4 @@
-public enum RunState: Hashable, Sendable {
+public enum RunState: Hashable, Codable, Sendable {
     case running(pid: Int)
     case loaded
     case enabled

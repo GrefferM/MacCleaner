@@ -1,7 +1,7 @@
 import Foundation
 
 public struct LaunchService: Hashable, Sendable {
-    public enum Domain: Hashable, Sendable {
+    public enum Domain: Hashable, Codable, Sendable {
         case user
         case system
     }

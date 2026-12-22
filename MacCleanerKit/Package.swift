@@ -7,12 +7,14 @@ let package = Package(
     defaultLocalization: "uk",
     platforms: [.macOS("27.0")],
     products: [
-        .library(name: "MacCleanerKit", targets: ["Core", "Inventory", "ScannerDisk", "ScannerBackground", "ScannerInstalled", "ScannerLeftovers", "ScannerSystem", "Cleanup"])
+        .library(name: "MacCleanerKit", targets: ["Core", "Inventory", "ScannerDisk", "ScannerBackground", "ScannerInstalled", "ScannerLeftovers", "ScannerSystem", "Cleanup", "Storage", "Monitor"])
     ],
     targets: [
         .target(name: "Core", resources: [.process("Localizable.xcstrings")]),
         .target(name: "ScannerDisk", dependencies: ["Core"], resources: [.process("Localizable.xcstrings")]),
         .target(name: "Cleanup", dependencies: ["Core"]),
+        .target(name: "Storage", dependencies: ["Core"]),
+        .target(name: "Monitor", dependencies: ["Core"]),
         .target(name: "Inventory", dependencies: ["Core"]),
         .target(name: "ScannerBackground", dependencies: ["Core"], resources: [.process("Localizable.xcstrings")]),
         .target(name: "ScannerSystem", dependencies: ["Core"], resources: [.process("Localizable.xcstrings")]),
@@ -28,6 +30,8 @@ let package = Package(
         ),
         .testTarget(name: "CoreTests", dependencies: ["Core"]),
         .testTarget(name: "CleanupTests", dependencies: ["Cleanup"]),
+        .testTarget(name: "StorageTests", dependencies: ["Storage"]),
+        .testTarget(name: "MonitorTests", dependencies: ["Monitor"]),
         .testTarget(
             name: "ScannerBackgroundTests",
             dependencies: ["ScannerBackground"],

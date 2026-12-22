@@ -47,10 +47,10 @@ identifier_name:
 custom_rules:
   kit_no_disk_writes:
     included: ".*/MacCleanerKit/Sources/.*\\.swift"
-    excluded: ".*/MacCleanerKit/Sources/Cleanup/(SystemTrash|CleanupJournal)\\.swift"
+    excluded: ".*/MacCleanerKit/Sources/(Cleanup/(SystemTrash|CleanupJournal)|Storage/ScanArchiveStore)\\.swift"
     name: "Kit read-only"
     regex: "\\b(removeItem|moveItem|trashItem|copyItem|replaceItem|createFile|createDirectory|createSymbolicLink|linkItem|setAttributes)\\b|write\\(to:|FileHandle\\(forWritingTo|FileHandle\\(forUpdating"
-    message: "Запис на диск дозволено лише SystemTrash і CleanupJournal у модулі Cleanup"
+    message: "Запис на диск дозволено лише SystemTrash, CleanupJournal і ScanArchiveStore"
     severity: error
   no_permanent_delete:
     included: ".*/(MacCleaner|MacCleanerKit/Sources)/.*\\.swift"

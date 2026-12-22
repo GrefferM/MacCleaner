@@ -1,4 +1,4 @@
-public struct Load: Sendable {
+public struct Load: Codable, Sendable {
     public let cpuPercent: Double?
     public let memoryBytes: Int64?
 

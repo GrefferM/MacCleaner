@@ -1,6 +1,6 @@
 import Foundation
 
-public struct FactSection: Sendable {
+public struct FactSection: Codable, Sendable {
     public let title: String
     public let facts: [Fact]
 

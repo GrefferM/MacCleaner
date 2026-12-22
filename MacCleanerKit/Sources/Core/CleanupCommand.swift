@@ -1,6 +1,6 @@
 import Foundation
 
-public enum CleanupCommand: Hashable, Sendable {
+public enum CleanupCommand: Hashable, Codable, Sendable {
     case dockerBuildCache
     case dockerImages
     case dockerContainers

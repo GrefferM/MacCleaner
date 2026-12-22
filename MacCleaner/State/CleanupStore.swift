@@ -9,7 +9,7 @@ final class CleanupStore {
     private(set) var moved: [CleanupEntry.ID: CleanupEntry] = [:]
     private(set) var session: CleanupSession?
 
-    @ObservationIgnored private let scans: ScanStore
+    @ObservationIgnored let scans: ScanStore
     @ObservationIgnored private let cleaner: any Cleaning
     @ObservationIgnored private let apps: any RunningApps
 
@@ -62,8 +62,10 @@ final class CleanupStore {
     }
 
     func open() {
-        let findings = markedFindings
+        open(markedFindings)
+    }
 
+    func open(_ findings: [Finding]) {
         guard !findings.isEmpty, session == nil else { return }
 
         let running = Dictionary(findings.map { ($0.id, runningApps(of: $0)) }) { first, _ in first }

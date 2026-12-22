@@ -1,5 +1,5 @@
-public enum Owner: Hashable, Sendable {
-    public struct App: Hashable, Sendable {
+public enum Owner: Hashable, Codable, Sendable {
+    public struct App: Hashable, Codable, Sendable {
         public let name: String
         public let bundleID: String
 

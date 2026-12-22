@@ -1,6 +1,6 @@
 import Foundation
 
-public struct Fact: Sendable {
+public struct Fact: Codable, Sendable {
     public let label: String
     public let value: String
 

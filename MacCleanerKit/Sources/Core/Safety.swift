@@ -1,4 +1,4 @@
-public enum Safety: CaseIterable, Comparable, Sendable {
+public enum Safety: CaseIterable, Comparable, Codable, Sendable {
     case safe
     case review
     case risky

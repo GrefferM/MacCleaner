@@ -1,4 +1,4 @@
-public enum Removal: Hashable, Sendable {
+public enum Removal: Hashable, Codable, Sendable {
     case unsupported
     case trash
     case command(CleanupCommand)

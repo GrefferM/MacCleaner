@@ -1,6 +1,6 @@
 import Foundation
 
-public struct Finding: Identifiable, Sendable {
+public struct Finding: Identifiable, Codable, Sendable {
     public let id: String
     public let scanner: ScannerID
     public let group: String

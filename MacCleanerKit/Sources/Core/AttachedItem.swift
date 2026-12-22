@@ -1,6 +1,6 @@
 import Foundation
 
-public struct AttachedItem: Hashable, Sendable {
+public struct AttachedItem: Hashable, Codable, Sendable {
     public let url: URL
     public let place: String
     public let size: Int64

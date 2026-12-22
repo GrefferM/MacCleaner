@@ -1,4 +1,4 @@
-public enum Source: Sendable {
+public enum Source: Codable, Sendable {
     case appBundle
     case appStore
     case homebrew

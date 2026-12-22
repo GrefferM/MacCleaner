@@ -64,13 +64,7 @@ struct RealScanSnapshots {
     func report() async throws {
         let files = ReadOnlyFS()
         let runner = ProcessRunner(files: files)
-        let scanners: [any Scanning] = [
-            DiskScanner(files: files, runner: runner),
-            InstalledScanner(files: files, runner: runner),
-            LeftoversScanner(files: files, runner: runner, apps: LaunchServicesLookup()),
-            BackgroundScanner(files: files, runner: runner),
-            SystemScanner(files: files, runner: runner),
-        ]
+        let scanners = RealScanners.all(files, runner)
 
         var stubs: [StubScanner] = []
 
