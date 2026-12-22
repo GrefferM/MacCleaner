@@ -1,0 +1,144 @@
+import Cleanup
+import Core
+@testable import MacCleaner
+import SwiftUI
+import Testing
+
+@Suite(.serialized)
+struct CleanupSnapshots {
+    private static let size = CGSize(width: 760, height: 700)
+
+    private func session(_ findings: [Finding], _ cleaner: StubCleaning) -> CleanupSession {
+        let running = Dictionary(uniqueKeysWithValues: findings.map {
+            ($0.id, StubApps(running: ["RubyMine"]).names(of: $0.owner))
+        })
+
+        return CleanupSession(findings: findings, running: running, cleaner: cleaner)
+    }
+
+    private func record(_ name: String, _ session: CleanupSession, settle: Duration = .seconds(1)) async throws {
+        let sheet = CleanupSheet(session: session, onClose: {})
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .background(.bgSunken)
+
+        try await Snapshot.record(name, size: Self.size, isWindowed: false, settle: settle, content: sheet)
+    }
+
+    private func confirmed(_ findings: [Finding], _ cleaner: StubCleaning) async -> CleanupSession {
+        let session = session(findings, cleaner)
+
+        await session.prepare()
+
+        session.start()
+
+        return session
+    }
+
+    @Test func confirm() async throws {
+        let findings = Array(CleanupSample.findings.prefix(3))
+
+        try await record("cleanup-confirm", session(findings, StubCleaning(sample: CleanupSample.plan(findings))))
+    }
+
+    @Test func confirmMixed() async throws {
+        let findings = CleanupSample.findings + [CleanupSample.archives]
+        let plan = CleanupSample.plan(findings, refusals: CleanupSample.refusals)
+
+        try await record("cleanup-confirm-mixed", session(findings, StubCleaning(sample: plan)))
+    }
+
+    @Test func progress() async throws {
+        let findings = CleanupSample.findings
+        let plan = CleanupSample.plan(findings)
+        let cleaner = StubCleaning(sample: plan, failing: ["org.swift.swiftpm": .changed], pausesAfter: 3)
+
+        try await record("cleanup-progress", confirmed(findings, cleaner), settle: .seconds(2))
+    }
+
+    @Test func result() async throws {
+        let findings = CleanupSample.findings
+        let plan = CleanupSample.plan(findings)
+        let cleaner = StubCleaning(sample: plan, failing: ["org.swift.swiftpm": .changed, "DerivedData": .missing])
+
+        try await record("cleanup-result", confirmed(findings, cleaner))
+    }
+
+    @Test func resultRestored() async throws {
+        let findings = Array(CleanupSample.findings.prefix(1))
+        let plan = CleanupSample.plan(findings)
+        let item = try #require(plan.items.first)
+        let returned = CleanupEntry(item, operation: UUID(), state: .restored(.now))
+        let session = await confirmed(findings, StubCleaning(sample: plan, returned: returned))
+
+        while session.phase != .finished {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+
+        await session.restoreAll()
+
+        #expect(session.sections.map(\.kind) == [.restored])
+
+        try await record("cleanup-restored", session)
+    }
+
+    @Test func diskMarked() async throws {
+        let fixture = await CleanupFixture(SampleFindings.docker + SampleFindings.developer)
+
+        for id in ["disk..cache/projector", "disk.Library/Caches/org.swift.swiftpm", "disk..cache/swiftbox"] {
+            fixture.mark(id)
+        }
+
+        try await Snapshot.record("shell-disk-marked", settle: .seconds(1), content: fixture.shell(.disk, search: "i"))
+    }
+
+    @Test func diskAfter() async throws {
+        let chosen = Array(CleanupSample.findings.prefix(3))
+        let cleaner = StubCleaning(sample: CleanupSample.plan(chosen))
+        let fixture = await CleanupFixture(CleanupSample.findings, cleaner: cleaner)
+
+        chosen.map(\.id).forEach(fixture.mark)
+
+        try await fixture.clean()
+
+        #expect(fixture.store.findings.map(\.id) == CleanupSample.findings.dropFirst(3).map(\.id))
+        #expect(fixture.cleanup.marked.isEmpty)
+        #expect(fixture.cleanup.moved.count == 3)
+
+        try await Snapshot.record("shell-disk-after", settle: .seconds(1), content: fixture.shell(.disk, search: "a"))
+    }
+
+    @Test func returnedOutsideAppComesBack() async throws {
+        let chosen = Array(CleanupSample.findings.prefix(1))
+        let fixture = await CleanupFixture(
+            CleanupSample.findings,
+            cleaner: StubCleaning(sample: CleanupSample.plan(chosen))
+        )
+
+        chosen.map(\.id).forEach(fixture.mark)
+
+        try await fixture.clean()
+
+        var entry = try #require(fixture.cleanup.moved.values.first)
+
+        entry.state = .restored(nil)
+        fixture.cleanup.reconcile([entry], present: [])
+
+        #expect(fixture.store.findings.count == CleanupSample.findings.count)
+        #expect(fixture.cleanup.trashed.isEmpty)
+    }
+
+    @Test func history() async throws {
+        let cleaner = StubCleaning(history: CleanupSample.history, gone: ["com.globex.weightless"])
+        let fixture = await CleanupFixture([], cleaner: cleaner)
+
+        await fixture.history.refresh()
+
+        await fixture.history.restore(fixture.history.entries.filter { $0.title == "DerivedData" })
+
+        try await Snapshot.record("shell-history", settle: .seconds(1), content: fixture.shell(.history))
+    }
+
+    @Test func historyEmpty() async throws {
+        try await Snapshot.record("shell-history-empty", content: ShellFixture.shell(.history))
+    }
+}

@@ -50,6 +50,8 @@ struct FindingInspector: View {
                     }
                 }
 
+                MarkSection(finding: finding)
+
                 if let path = finding.paths.first?.displayPath {
                     InspectorSection(title: String(localized: .inspectorPath)) {
                         PathBox(path: path, onReveal: onReveal, onCopy: onCopy)

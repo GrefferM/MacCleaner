@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SidebarView: View {
     @Environment(ScanStore.self) private var store
+    @Environment(HistoryStore.self) private var history
     @Binding var selection: Screen?
 
     var body: some View {
@@ -14,6 +15,7 @@ struct SidebarView: View {
 
             Section(String(localized: .sidebarSummary)) {
                 row(.report)
+                row(.history)
             }
         }
     }
@@ -33,6 +35,12 @@ struct SidebarView: View {
 
     private func accessory(for screen: Screen) -> SidebarAccessory.Kind {
         guard screen != .overview else { return .none }
+
+        guard screen != .history else {
+            let count = history.restorable.count
+
+            return count > 0 ? .value(count.formatted()) : .none
+        }
 
         let ids = screen.scannerIDs
 

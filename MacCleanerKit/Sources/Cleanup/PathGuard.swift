@@ -15,12 +15,12 @@ struct PathGuard: Sendable {
     func obstacle(at url: URL) -> CleanupObstacle? {
         guard url.isInside(home) else { return .outsideHome }
 
-        guard !isShared(relative(url, to: home)) else { return .sharedFolder }
+        guard !isShared(relative(url, to: home), isFolder: isFolder(url)) else { return .sharedFolder }
 
         return isBehindLink(url) ? .behindLink : nil
     }
 
-    private func isShared(_ path: [String]) -> Bool {
+    private func isShared(_ path: [String], isFolder: Bool) -> Bool {
         let names = path.map { $0.lowercased() }
         let root = names[0]
 
@@ -30,8 +30,12 @@ struct PathGuard: Sendable {
         case "library": return names.count < 3 || Self.sealedLibrary.contains(names[1])
         case ".local": return names.count < 3
         case ".config", ".cache": return names.count < 2
-        default: return names.count < 2 && !root.hasPrefix(".")
+        default: return names.count < 2 && !root.hasPrefix(".") && isFolder
         }
+    }
+
+    private func isFolder(_ url: URL) -> Bool {
+        files.identity(of: url)?.kind != FileAttributeType.typeRegular.rawValue
     }
 
     private func isBehindLink(_ url: URL) -> Bool {

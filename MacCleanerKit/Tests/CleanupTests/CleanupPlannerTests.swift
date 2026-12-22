@@ -1,4 +1,4 @@
-import Cleanup
+@testable import Cleanup
 import Core
 import Foundation
 import Testing
@@ -15,7 +15,7 @@ struct CleanupPlannerTests {
         let plan = try await plan([.sample([first, second])], home: home.url)
 
         #expect(plan.items.map(\.url.lastPathComponent) == ["one", "two"])
-        #expect(plan.size >= 20_000)
+        #expect(plan.items.reduce(0) { $0 + $1.size } >= 20_000)
         #expect(plan.refusals.isEmpty)
     }
 

@@ -5,6 +5,10 @@ enum FileActions {
         NSWorkspace.shared.activateFileViewerSelecting(urls)
     }
 
+    static func openTrash() {
+        NSWorkspace.shared.open(URL.homeDirectory.appending(path: ".Trash"))
+    }
+
     static func copy(_ urls: [URL]) {
         let text = urls.map { $0.path(percentEncoded: false) }.joined(separator: "\n")
 

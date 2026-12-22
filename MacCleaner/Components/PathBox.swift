@@ -10,14 +10,7 @@ struct PathBox: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Self.gap) {
-            Text(path)
-                .font(.path)
-                .foregroundStyle(.textSecondary)
-                .textSelection(.enabled)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(Spacing.small)
-                .background(.bgSunken, in: .rect(cornerRadius: Radius.medium))
+            PathText(path: path)
 
             HStack(spacing: Spacing.small) {
                 Button(action: onReveal) {

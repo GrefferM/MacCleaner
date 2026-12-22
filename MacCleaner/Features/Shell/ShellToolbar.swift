@@ -4,6 +4,7 @@ import SwiftUI
 struct ShellToolbar: ToolbarContent {
     let scanTitle: LocalizedStringResource
     let scanChoices: [Screen]
+    let showsScan: Bool
     let canScan: Bool
     let filter: Binding<Safety?>?
     let isScanning: Bool
@@ -23,6 +24,19 @@ struct ShellToolbar: ToolbarContent {
             }
         }
 
+        if showsScan {
+            scanItem
+
+            ToolbarSpacer(.fixed)
+        }
+
+        ToolbarItem {
+            InspectorToggle(isPresented: $isInspectorPresented)
+                .disabled(!hasInspector)
+        }
+    }
+
+    private var scanItem: some ToolbarContent {
         ToolbarItem {
             if isScanning {
                 Button(action: onStop) {
@@ -59,13 +73,6 @@ struct ShellToolbar: ToolbarContent {
                 .fixedSize()
                 .disabled(!canScan)
             }
-        }
-
-        ToolbarSpacer(.fixed)
-
-        ToolbarItem {
-            InspectorToggle(isPresented: $isInspectorPresented)
-                .disabled(!hasInspector)
         }
     }
 }

@@ -39,6 +39,7 @@ struct BrokenLinkFindings: Sendable {
             evidence: [String(localized: .leftoversEvidenceNoTarget(target: destination))],
             flags: [.ownerMissing],
             owner: AppBundles.enclosing(target).map { .missingApp(AppBundles.name(of: $0)) },
+            removal: .trash,
             proposal: SafetyProposal(.safe, because: .leftoversLinkSafety)
         )
     }

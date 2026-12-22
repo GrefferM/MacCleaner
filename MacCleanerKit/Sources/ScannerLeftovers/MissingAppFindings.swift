@@ -83,6 +83,7 @@ struct MissingAppFindings: Sendable {
             ],
             flags: [.ownerMissing],
             owner: .missingApp(identifier),
+            removal: .trash,
             proposal: SafetyProposal(.review, because: .leftoversAppSafety)
         )
     }

@@ -2,9 +2,12 @@ public struct CleanupPlan: Sendable {
     public let items: [CleanupItem]
     public let refusals: [CleanupRefusal]
 
-    public var size: Int64 { items.reduce(0) { $0 + $1.size } }
+    public init(items: [CleanupItem], refusals: [CleanupRefusal]) {
+        self.items = items
+        self.refusals = refusals
+    }
 
-    public func confirmed() -> ConfirmedPlan {
-        ConfirmedPlan(items: items)
+    public func confirmed(_ ids: Set<CleanupItem.ID>) -> ConfirmedPlan {
+        ConfirmedPlan(items: items.filter { ids.contains($0.id) })
     }
 }

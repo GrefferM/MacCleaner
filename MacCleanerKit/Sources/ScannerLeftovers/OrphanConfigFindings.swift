@@ -67,6 +67,7 @@ struct OrphanConfigFindings: Sendable {
             evidence: [reason, String(localized: .leftoversEvidenceModified(date: changed))],
             flags: removedApp == nil ? [] : [.ownerMissing],
             owner: removedApp.map { .missingApp($0) } ?? .unknown,
+            removal: .trash,
             proposal: removedApp == nil
                 ? SafetyProposal(.protected, because: .leftoversConfigUnknownSafety)
                 : SafetyProposal(.review, because: .leftoversConfigRemovedSafety)

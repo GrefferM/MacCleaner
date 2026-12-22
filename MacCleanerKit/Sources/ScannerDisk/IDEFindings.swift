@@ -50,9 +50,11 @@ struct IDEFindings: Sendable {
         else { return nil }
 
         let owners = apps.filter { $0.product == product }
+        let owned = owners.map { Owner.App(name: $0.name, bundleID: $0.bundleID) }
+        let kind = owners.isEmpty ? Owner.missingApp(product) : .apps(owned)
         let state = state(of: directory, owners: owners)
         let children = Part.allCases.compactMap { part in
-            sizes[url(part, directory)].map { self.part(part, of: directory, size: $0, state: state) }
+            sizes[url(part, directory)].map { self.part(part, of: directory, size: $0, state: state, owner: kind) }
         }
 
         guard !children.isEmpty else { return nil }
@@ -61,7 +63,6 @@ struct IDEFindings: Sendable {
         let size = children.reduce(0) { $0 + ($1.size ?? 0) }
         let reclaimable = children.reduce(0) { $0 + ($1.reclaimable ?? 0) }
         let owner = owners.isEmpty ? String(localized: .ideOwnerMissing) : owners.map(\.name).joined(separator: ", ")
-        let apps = owners.map { Owner.App(name: $0.name, bundleID: $0.bundleID) }
 
         return Finding(
             id: "disk.ide.\(directory)",
@@ -78,8 +79,9 @@ struct IDEFindings: Sendable {
                 FactSection.amount(size: size, reclaimable: reclaimable),
             ],
             flags: owners.isEmpty ? [.ownerMissing] : [],
-            owner: owners.isEmpty ? .missingApp(product) : .apps(apps),
+            owner: kind,
             children: children,
+            removal: .parts,
             proposal: SafetyProposal(.review, because: .ideSafety)
         )
     }
@@ -94,7 +96,7 @@ struct IDEFindings: Sendable {
         return .old(installed: JetBrainsApps.version(of: newest.dataDirectory) ?? newest.version)
     }
 
-    private func part(_ part: Part, of directory: String, size: Int64, state: State) -> Finding {
+    private func part(_ part: Part, of directory: String, size: Int64, state: State, owner: Owner) -> Finding {
         let location = self.url(part, directory)
         let proposal = proposal(part, state: state)
         let reclaimable = proposal.level == .protected ? 0 : size
@@ -110,6 +112,8 @@ struct IDEFindings: Sendable {
             size: size,
             reclaimable: reclaimable,
             facts: [FactSection.amount(size: size, reclaimable: reclaimable)],
+            owner: owner,
+            removal: .trash,
             proposal: proposal
         )
     }

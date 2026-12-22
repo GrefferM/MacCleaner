@@ -19,6 +19,7 @@ struct FindingTable: View {
     @State private var reveals: [String: Task<Void, Never>] = [:]
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.searchQuery) private var query
+    @Environment(\.findingMarks) private var marks
 
     private static let waveLimit = 12
 
@@ -39,28 +40,17 @@ struct FindingTable: View {
     private var searchedGroups: [FindingGroup] { groups.compactMap { $0.searched(query) } }
 
     private var rows: [FindingTableRow] {
-        let groups = sortsGroups ? searchedGroups.byReclaimable : searchedGroups
-
-        return groups.enumerated().flatMap { index, group in
-            let findings = group.findings.byReclaimable
-
-            let header = FindingTableRow(
-                id: group.id,
-                content: .group(group),
-                depth: 0,
-                isLast: index == groups.count - 1,
-                continuing: [],
-                childCount: findings.count,
-                isExpanded: isOpen(group.id, findings.count)
-            )
-
-            return [header] + children(findings, of: header, in: group)
-        }
+        FindingRows(
+            groups: sortsGroups ? searchedGroups.byReclaimable : searchedGroups,
+            expanded: expanded,
+            visibleCounts: visibleCounts
+        ).all
     }
 
     var body: some View {
         ScrollViewReader { proxy in
             table
+                .onKeyPress(.space) { toggleMark() }
                 .overlay {
                     if !query.isEmpty, searchedGroups.isEmpty {
                         ContentUnavailableView.search(text: query)
@@ -88,13 +78,46 @@ struct FindingTable: View {
         }
     }
 
+    private var markColumn: some TableColumnContent<FindingTableRow, Never> {
+        TableColumn(Text(verbatim: "")) { row in
+            MarkCell(finding: row.finding)
+        }
+        .width(16)
+    }
+
+    private var sizeColumn: some TableColumnContent<FindingTableRow, Never> {
+        TableColumn(String(localized: .columnSize)) { row in
+            SizeText(bytes: row.size, isBlank: row.isSizeBlank)
+                .rowToggle(row, action: toggle)
+        }
+        .width(84)
+    }
+
+    private var safetyColumn: some TableColumnContent<FindingTableRow, Never> {
+        TableColumn(String(localized: .columnSafety)) { row in
+            SafetyCell(row: row)
+                .rowToggle(row, action: toggle)
+        }
+        .width(104)
+    }
+
+    private func nameColumn(
+        _ title: LocalizedStringResource,
+        min: CGFloat,
+        ideal: CGFloat
+    ) -> some TableColumnContent<FindingTableRow, Never> {
+        TableColumn(String(localized: title)) { row in
+            FindingName(row: row)
+                .rowToggle(row, action: toggle)
+        }
+        .width(min: min, ideal: ideal)
+    }
+
     private var backgroundTable: some View {
         Table(rows, selection: $selection) {
-            TableColumn(String(localized: .columnLabel)) { row in
-                FindingName(row: row)
-                    .rowToggle(row, action: toggle)
-            }
-            .width(min: 160, ideal: 220)
+            markColumn
+
+            nameColumn(.columnLabel, min: 160, ideal: 220)
 
             TableColumn(String(localized: .columnSigner)) { row in
                 DetailText(text: row.finding?.signer?.replacing(#/\s\([A-Z0-9]{10}\)$/#, with: ""))
@@ -108,22 +131,16 @@ struct FindingTable: View {
             }
             .width(84)
 
-            TableColumn(String(localized: .columnSafety)) { row in
-                SafetyCell(row: row)
-                    .rowToggle(row, action: toggle)
-            }
-            .width(104)
+            safetyColumn
         }
         .alternatingRowBackgrounds(.disabled)
     }
 
     private var installedTable: some View {
         Table(rows, selection: $selection) {
-            TableColumn(String(localized: .columnName)) { row in
-                FindingName(row: row)
-                    .rowToggle(row, action: toggle)
-            }
-            .width(min: 160, ideal: 240)
+            markColumn
+
+            nameColumn(.columnName, min: 150, ideal: 208)
 
             TableColumn(String(localized: .columnSource)) { row in
                 Group {
@@ -137,28 +154,18 @@ struct FindingTable: View {
             }
             .width(118)
 
-            TableColumn(String(localized: .columnSize)) { row in
-                SizeText(bytes: row.size, isBlank: row.isSizeBlank)
-                    .rowToggle(row, action: toggle)
-            }
-            .width(84)
+            sizeColumn
 
-            TableColumn(String(localized: .columnSafety)) { row in
-                SafetyCell(row: row)
-                    .rowToggle(row, action: toggle)
-            }
-            .width(104)
+            safetyColumn
         }
         .alternatingRowBackgrounds(.disabled)
     }
 
     private var leftoversTable: some View {
         Table(rows, selection: $selection) {
-            TableColumn(String(localized: .columnName)) { row in
-                FindingName(row: row)
-                    .rowToggle(row, action: toggle)
-            }
-            .width(min: 160, ideal: 240)
+            markColumn
+
+            nameColumn(.columnName, min: 150, ideal: 208)
 
             TableColumn(String(localized: .columnApp)) { row in
                 DetailText(text: row.finding?.status)
@@ -166,34 +173,20 @@ struct FindingTable: View {
             }
             .width(104)
 
-            TableColumn(String(localized: .columnSize)) { row in
-                SizeText(bytes: row.size, isBlank: row.isSizeBlank)
-                    .rowToggle(row, action: toggle)
-            }
-            .width(84)
+            sizeColumn
 
-            TableColumn(String(localized: .columnSafety)) { row in
-                SafetyCell(row: row)
-                    .rowToggle(row, action: toggle)
-            }
-            .width(104)
+            safetyColumn
         }
         .alternatingRowBackgrounds(.disabled)
     }
 
     private var diskTable: some View {
         Table(rows, selection: $selection) {
-            TableColumn(String(localized: .columnName)) { row in
-                FindingName(row: row)
-                    .rowToggle(row, action: toggle)
-            }
-            .width(min: 160, ideal: 220)
+            markColumn
 
-            TableColumn(String(localized: .columnSize)) { row in
-                SizeText(bytes: row.size, isBlank: row.isSizeBlank)
-                    .rowToggle(row, action: toggle)
-            }
-            .width(84)
+            nameColumn(.columnName, min: 160, ideal: 220)
+
+            sizeColumn
 
             TableColumn(String(localized: .columnReclaimable)) { row in
                 SizeText(bytes: row.reclaimable, isMuted: row.isContext)
@@ -202,53 +195,23 @@ struct FindingTable: View {
             }
             .width(112)
 
-            TableColumn(String(localized: .columnSafety)) { row in
-                SafetyCell(row: row)
-                    .rowToggle(row, action: toggle)
-            }
-            .width(104)
+            safetyColumn
         }
         .alternatingRowBackgrounds(.disabled)
+    }
+
+    private func toggleMark() -> KeyPress.Result {
+        guard let finding = rows.first(where: { $0.id == selection })?.finding else { return .ignored }
+
+        marks.toggle(finding)
+
+        return .handled
     }
 
     private func expandMatches() {
         guard !query.isEmpty else { return }
 
         expanded.formUnion(searchedGroups.flatMap { [$0.id] + $0.findings.filter { $0.children != nil }.map(\.id) })
-    }
-
-    private func isOpen(_ id: String, _ childCount: Int) -> Bool {
-        childCount > 0 && expanded.contains(id)
-    }
-
-    private func children(
-        _ findings: [Finding],
-        of parent: FindingTableRow,
-        in group: FindingGroup? = nil
-    ) -> [FindingTableRow] {
-        let visible = visibleCounts[parent.id] ?? (parent.isExpanded ? parent.childCount : 0)
-        let shown = Array(findings.prefix(visible))
-        let continuing = parent.depth == 0 ? [] : parent.continuing + [!parent.isLast]
-
-        return shown.enumerated().flatMap { index, finding in
-            let context = group?.contexts[finding.id]
-            let nested = (context ?? finding.children ?? []).byReclaimable
-            let isContext = context != nil
-
-            let id = isContext ? "\(parent.id)/\(finding.id)" : finding.id
-
-            let child = FindingTableRow(
-                id: id,
-                content: isContext ? .context(finding, nested) : .finding(finding),
-                depth: parent.depth + 1,
-                isLast: index == shown.count - 1,
-                continuing: continuing,
-                childCount: nested.count,
-                isExpanded: isOpen(id, nested.count)
-            )
-
-            return [child] + children(nested, of: child)
-        }
     }
 
     private func companions(of row: FindingTableRow) -> [String] {

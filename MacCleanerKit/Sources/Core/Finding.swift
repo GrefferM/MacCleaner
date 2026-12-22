@@ -8,8 +8,8 @@ public struct Finding: Identifiable, Sendable {
     public let subtitle: String?
     public let category: DiskCategory?
     public let paths: [URL]
-    public let size: Int64?
-    public let reclaimable: Int64?
+    public internal(set) var size: Int64?
+    public internal(set) var reclaimable: Int64?
     public let load: Load?
     public let lastChange: Date?
     public let source: Source
@@ -17,12 +17,12 @@ public struct Finding: Identifiable, Sendable {
     public let state: RunState?
     public let status: String?
     public let summary: String
-    public let facts: [FactSection]
+    public internal(set) var facts: [FactSection]
     public let evidence: [String]
     public let related: [String]
     public let flags: Set<Flag>
     public let owner: Owner?
-    public let children: [Finding]?
+    public internal(set) var children: [Finding]?
     public let removal: Removal
     public let safety: Safety
     public let safetyReason: String

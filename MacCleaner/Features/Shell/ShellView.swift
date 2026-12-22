@@ -1,15 +1,19 @@
 import AppKit
+import Cleanup
 import Core
 import SwiftUI
 
 struct ShellView: View {
     @Environment(ScanStore.self) private var store
+    @Environment(CleanupStore.self) private var cleanup
+    @Environment(HistoryStore.self) private var history
     @State private var selection: Screen?
     @State private var isInspectorPresented = true
     @State private var isCompact = false
     @State private var searchText = ""
     @State private var focus: Finding.ID?
     @State private var selectedFinding: Finding.ID?
+    @State private var selectedEntry: CleanupEntry.ID?
     @State private var safetyFilter: Safety?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -32,25 +36,8 @@ struct ShellView: View {
         return store.findings.flatMap { [$0] + ($0.children ?? []) }.first { $0.id == selectedFinding }
     }
 
-    private var subtitle: String {
-        if store.isScanning {
-            let progress = LocalizedStringResource.shellSubtitleScanning(
-                finished: store.finishedCount,
-                total: store.scanningIDs.count
-            )
-
-            return String(localized: progress)
-        }
-
-        guard let lastScan = store.lastScan else { return String(localized: .stateNotScanned) }
-
-        let when = lastScan.formatted(.relative(presentation: .named))
-
-        guard let duration = store.lastScanDuration else { return String(localized: .shellSubtitleLast(when: when)) }
-
-        let length = duration.formatted(.units(allowed: [.minutes, .seconds], width: .abbreviated))
-
-        return String(localized: .shellSubtitleLastDuration(when: when, duration: length))
+    private var marks: FindingMarks {
+        FindingMarks(marked: cleanup.marked, runningApps: cleanup.runningApps, toggle: cleanup.toggle)
     }
 
     var body: some View {
@@ -60,36 +47,48 @@ struct ShellView: View {
                 .navigationSplitViewColumnWidth(min: 210, ideal: 220, max: 240)
         } detail: {
             HStack(spacing: 0) {
-                detail
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .environment(\.searchQuery, searchText)
+                VStack(spacing: 0) {
+                    if let id = screen.scannerID, let size = cleanup.trashed[id] {
+                        TrashBanner(
+                            size: size,
+                            onOpenTrash: FileActions.openTrash,
+                            onHistory: { selection = .history }
+                        )
+                        .padding([.horizontal, .top], Spacing.large)
+                        .transition(.opacity.combined(with: .offset(y: -Spacing.small)))
+                    }
+
+                    detail
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                    if screen != .history {
+                        CleanupBar()
+                    }
+                }
+                .environment(\.searchQuery, searchText)
+                .animation(Motion.animation(Motion.standard, reduceMotion: reduceMotion), value: cleanup.trashed)
 
                 if isInspectorShown {
-                    InspectorPane {
-                        if let inspected {
-                            FindingInspector(
-                                finding: inspected,
-                                symbol: Screen(inspected.scanner).symbol,
-                                onReveal: { FileActions.reveal(inspected.paths) },
-                                onCopy: { FileActions.copy(inspected.paths) }
-                            )
-                            .id(inspected.id)
-                        } else {
-                            InspectorPlaceholder()
-                        }
-                    }
+                    ShellInspector(
+                        finding: inspected,
+                        entry: selectedEntry,
+                        showsHistory: screen == .history,
+                        onRestore: restore
+                    )
                     .transition(.move(edge: .trailing))
                 }
             }
+            .environment(\.findingMarks, marks)
             .animation(Motion.animation(Motion.standard, reduceMotion: reduceMotion), value: isInspectorShown)
             .background(.bgWindow)
             .navigationTitle(Text(screen.title))
-            .navigationSubtitle(subtitle)
+            .navigationSubtitle(screen == .history ? String(localized: screen.summary) : store.subtitle)
             .searchable(text: $searchText, placement: .toolbar, prompt: Text(.shellSearch))
             .toolbar {
                 ShellToolbar(
                     scanTitle: screen.scanTitle,
                     scanChoices: screen.scannerID == nil ? Screen.scanners : [],
+                    showsScan: screen != .history,
                     canScan: store.canScan(screen.scannerIDs),
                     filter: screen == .disk || screen == .report ? $safetyFilter : nil,
                     isScanning: store.isScanning,
@@ -116,8 +115,21 @@ struct ShellView: View {
         .task {
             for await _ in NotificationCenter.default.notifications(named: NSApplication.didBecomeActiveNotification) {
                 store.refreshAccess()
+
+                await refreshHistory()
             }
         }
+        .sheet(item: Binding { cleanup.session } set: { _ in }) { session in
+            CleanupSheet(session: session, onClose: closeCleanup)
+        }
+        .onChange(of: store.isScanning) { _, isScanning in
+            if isScanning {
+                cleanup.scanStarted(store.scanningIDs)
+            } else {
+                cleanup.scanFinished()
+            }
+        }
+        .task { await refreshHistory() }
         .focusedSceneValue(\.screenSelection, $selection)
         .frame(minWidth: 960, minHeight: 620)
     }
@@ -144,7 +156,30 @@ struct ShellView: View {
         case .report:
             ReportView(filter: safetyFilter, onScan: scan, onOpen: open)
                 .padding(Spacing.large)
+        case .history:
+            HistoryView(selection: $selectedEntry, onRestore: restore)
+                .padding(Spacing.large)
         }
+    }
+
+    private func closeCleanup() {
+        cleanup.close()
+
+        Task { await refreshHistory() }
+    }
+
+    private func restore(_ entries: [CleanupEntry]) {
+        Task {
+            await history.restore(entries)
+
+            cleanup.reconcile(history.entries, present: history.present)
+        }
+    }
+
+    private func refreshHistory() async {
+        await history.refresh()
+
+        cleanup.reconcile(history.entries, present: history.present)
     }
 
     private func open(_ finding: Finding) {

@@ -8,10 +8,12 @@ struct XcodeFindings: Sendable {
         let summary: LocalizedStringResource
         let proposal: SafetyProposal
         var isReclaimable = true
+        var removal = Removal.trash
     }
 
     private static let group = "Xcode"
     private static let owner = Owner.apps([Owner.App(name: "Xcode", bundleID: "com.apple.dt.Xcode")])
+    private static let simctl = Removal.command("xcrun simctl")
     private static let deviceSupportSuffix = "DeviceSupport"
 
     let files: any FileReading
@@ -72,7 +74,8 @@ struct XcodeFindings: Sendable {
             url: simulatorsRoot,
             title: String(localized: .xcodeSimulatorsTitle),
             summary: .xcodeSimulatorsSummary,
-            proposal: SafetyProposal(.review, because: .xcodeSimulatorsSafety)
+            proposal: SafetyProposal(.review, because: .xcodeSimulatorsSafety),
+            removal: Self.simctl
         )
     }
 
@@ -96,6 +99,7 @@ struct XcodeFindings: Sendable {
                 FactSection.amount(size: size, reclaimable: size),
             ],
             owner: Self.owner,
+            removal: Self.simctl,
             proposal: SafetyProposal(.review, because: .xcodeSimulatorsSafety)
         )
     }
@@ -120,6 +124,7 @@ struct XcodeFindings: Sendable {
             ],
             owner: Self.owner,
             children: children.isEmpty ? nil : children,
+            removal: spec.removal,
             proposal: spec.proposal
         )
     }

@@ -1123,28 +1123,6 @@
         }
       }
     },
-    "other.installer.safety": {
-      "extractionState": "manual",
-      "localizations": {
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Образ або пакет із «Завантажень» можна скачати знову."
-          }
-        }
-      }
-    },
-    "other.installer.summary": {
-      "extractionState": "manual",
-      "localizations": {
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$(kind)@ у «Завантаженнях»: найчастіше це інсталятор, який після встановлення вже не потрібен."
-          }
-        }
-      }
-    },
     "other.kind.unknown": {
       "extractionState": "manual",
       "localizations": {

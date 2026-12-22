@@ -1,3 +1,4 @@
+import Cleanup
 import Core
 import ScannerBackground
 import ScannerDisk
@@ -8,11 +9,18 @@ import SwiftUI
 
 @main
 struct MacCleanerApp: App {
-    @State private var store: ScanStore = {
+    @State private var store: ScanStore
+    @State private var cleanup: CleanupStore
+    @State private var history: HistoryStore
+
+    private static let journal = URL.applicationSupportDirectory.appending(path: "Mac Cleaner/cleanup.json")
+
+    init() {
         let files = ReadOnlyFS()
         let runner = ProcessRunner(files: files)
+        let cleaner = CleanupRunner(files: files, trash: SystemTrash(), journal: CleanupJournal(file: Self.journal))
 
-        return ScanStore(
+        let store = ScanStore(
             scanners: [
                 DiskScanner(files: files, runner: runner),
                 InstalledScanner(files: files, runner: runner),
@@ -23,16 +31,23 @@ struct MacCleanerApp: App {
             access: FullDiskAccess(files: files),
             volumes: files
         )
-    }()
+
+        _store = State(initialValue: store)
+        _cleanup = State(initialValue: CleanupStore(scans: store, cleaner: cleaner, apps: WorkspaceApps()))
+        _history = State(initialValue: HistoryStore(cleaner: cleaner))
+    }
 
     var body: some Scene {
         Window(String(localized: .appName), id: "main") {
             ShellView()
                 .environment(store)
+                .environment(cleanup)
+                .environment(history)
         }
         .defaultSize(width: 1200, height: 780)
         .commands {
             ScreenCommands()
+            MarkCommands(cleanup: cleanup)
         }
     }
 }

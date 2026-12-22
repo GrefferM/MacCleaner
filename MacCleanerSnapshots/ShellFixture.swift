@@ -17,7 +17,11 @@ enum ShellFixture {
             store.scan(scanners.map(\.id))
         }
 
+        let cleaner = StubCleaning()
+
         return ShellView(screen: screen, filter: filter, search: search)
             .environment(store)
+            .environment(CleanupStore(scans: store, cleaner: cleaner, apps: StubApps()))
+            .environment(HistoryStore(cleaner: cleaner))
     }
 }

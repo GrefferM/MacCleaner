@@ -43,6 +43,7 @@ struct NodeModulesFindings: Sendable {
                 FactSection(.factsOrigin, origin),
                 FactSection.amount(size: size, reclaimable: size),
             ],
+            removal: .trash,
             proposal: proposal(lock)
         )
     }

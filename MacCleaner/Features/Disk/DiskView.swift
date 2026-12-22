@@ -73,7 +73,7 @@ struct DiskView: View {
                     decomposed: store.decomposedCount
                 )
 
-                HStack {
+                HStack(spacing: Spacing.medium) {
                     Picker(String(localized: .columnCategory), selection: $grouping) {
                         ForEach(DiskGrouping.allCases, id: \.self) { grouping in
                             Text(grouping.title).tag(grouping)
@@ -84,6 +84,8 @@ struct DiskView: View {
                     .fixedSize()
 
                     Spacer()
+
+                    MarkSafeButton(groups: groups)
 
                     Text(count(filtered, of: findings))
                         .font(.callout)

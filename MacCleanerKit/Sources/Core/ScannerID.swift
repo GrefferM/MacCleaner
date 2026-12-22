@@ -1,4 +1,4 @@
-public enum ScannerID: CaseIterable, Sendable {
+public enum ScannerID: CaseIterable, Codable, Sendable {
     case disk
     case installed
     case leftovers

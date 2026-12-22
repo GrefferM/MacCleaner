@@ -29,6 +29,14 @@ struct PathGuardTests {
         }
     }
 
+    @Test func allowsFileInHomeRoot() throws {
+        let home = try TemporaryDirectory()
+
+        try home.file("disk.iso", bytes: 1)
+
+        #expect(obstacle("disk.iso", in: home.url) == nil)
+    }
+
     @Test func refusesEverythingOutsideHome() throws {
         let home = try TemporaryDirectory()
 

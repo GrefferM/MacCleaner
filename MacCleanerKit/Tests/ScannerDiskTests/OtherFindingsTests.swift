@@ -38,10 +38,10 @@ struct OtherFindingsTests {
         #expect(titles == expected)
     }
 
-    @Test func installerInDownloadsIsSafe() async throws {
+    @Test func ownFilesAreNeverSafe() async throws {
         let result = try await findings()
 
-        #expect(result.map(\.safety) == [.review, .safe, .review])
+        #expect(result.allSatisfy { $0.safety == .review })
         #expect(result.allSatisfy { $0.category == .other && $0.reclaimable == $0.size })
     }
 }

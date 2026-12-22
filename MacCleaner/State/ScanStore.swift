@@ -16,6 +16,8 @@ final class ScanStore {
     private(set) var hasFullDiskAccess: Bool
     private(set) var volume: VolumeUsage?
 
+    @ObservationIgnored private var scanned: [Finding] = []
+    @ObservationIgnored private var hidden: Set<Finding.ID> = []
     @ObservationIgnored private let scanners: [ScannerID: any Scanning]
     @ObservationIgnored private let access: FullDiskAccess
     @ObservationIgnored private let volumes: any VolumeReading
@@ -65,6 +67,10 @@ final class ScanStore {
 
         guard !selected.isEmpty, !isScanning else { return }
 
+        let outdated = scanned.filter { ids.contains($0.scanner) }
+
+        hidden.subtract(outdated.flatMap { [$0.id] + ($0.children ?? []).map(\.id) })
+        scanned.removeAll { ids.contains($0.scanner) }
         findings.removeAll { ids.contains($0.scanner) }
 
         if ids.contains(.disk) {
@@ -86,14 +92,32 @@ final class ScanStore {
 
             lastScan = .now
             lastScanDuration = ContinuousClock.now - started
-            volume = try? volumes.usage(of: .homeDirectory)
+            refreshVolume()
             isScanning = false
             task = nil
         }
     }
 
+    func refreshVolume() {
+        volume = try? volumes.usage(of: .homeDirectory)
+    }
+
+    func hide(_ ids: Set<Finding.ID>) {
+        hidden.formUnion(ids)
+        refilter()
+    }
+
+    func show(_ id: Finding.ID) {
+        hidden.remove(id)
+        refilter()
+    }
+
     func stop() {
         task?.cancel()
+    }
+
+    private func refilter() {
+        findings = scanned.compactMap { $0.without(hidden) }
     }
 
     private func run(_ scanner: any Scanning) async {
@@ -123,6 +147,7 @@ final class ScanStore {
             lastProgress[id] = now
             states[id] = .scanning(path: path, fraction: fraction)
         case let .finding(finding):
+            scanned.append(finding)
             findings.append(finding)
         case let .unreadable(path):
             unreadable[id, default: []].append(path)

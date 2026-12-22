@@ -35,6 +35,17 @@
         }
       }
     },
+    "action.cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скасувати"
+          }
+        }
+      }
+    },
     "action.copy": {
       "extractionState": "manual",
       "localizations": {
@@ -42,6 +53,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Копіювати"
+          }
+        }
+      }
+    },
+    "action.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово"
           }
         }
       }
@@ -64,6 +86,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
+          }
+        }
+      }
+    },
+    "action.open.trash": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрити Кошик"
           }
         }
       }
@@ -365,6 +398,514 @@
         }
       }
     },
+    "cleanup.banner": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(size)@ у Кошику. Зайняте місце зменшиться після очищення Кошика у Finder."
+          }
+        }
+      }
+    },
+    "cleanup.clear": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скинути"
+          }
+        }
+      }
+    },
+    "cleanup.confirm.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(size)@. Місце на диску звільниться після очищення Кошика у Finder."
+          }
+        }
+      }
+    },
+    "cleanup.confirm.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повернути можна з Історії, поки Кошик не очищено"
+          }
+        }
+      }
+    },
+    "cleanup.confirm.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Перемістити %1$(count)lld об'єкти у Кошик?"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Перемістити %1$(count)lld об'єктів у Кошик?"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Перемістити %1$(count)lld об'єкт у Кошик?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Перемістити %1$(count)lld об'єкта у Кошик?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cleanup.count.part": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(done)lld з %2$(total)lld"
+          }
+        }
+      }
+    },
+    "cleanup.mark.safe": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позначити безпечне"
+          }
+        }
+      }
+    },
+    "cleanup.marked": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позначено %1$(count)lld · %2$(size)@"
+          }
+        }
+      }
+    },
+    "cleanup.marked.part": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(screen)@: %2$(count)lld"
+          }
+        }
+      }
+    },
+    "cleanup.move": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перемістити в Кошик"
+          }
+        }
+      }
+    },
+    "cleanup.move.marked": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перемістити в Кошик…"
+          }
+        }
+      }
+    },
+    "cleanup.note.review": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Власника не визначено, або в папці можуть бути дані програми. Варто переглянути кожен рядок."
+          }
+        }
+      }
+    },
+    "cleanup.note.risky": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Після переносу можуть зникнути дані, які самі не відновляться. Переносити, лише якщо точно відомо, що це."
+          }
+        }
+      }
+    },
+    "cleanup.obstacle.changed.run": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Після підтвердження тут з'явився інший файл. Не чіпали, проскануй знову"
+          }
+        }
+      }
+    },
+    "cleanup.obstacle.command": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прибирається командою %1$(tool)@, а не через Кошик. З'явиться пізніше"
+          }
+        }
+      }
+    },
+    "cleanup.obstacle.gone": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кошик очищено або файл забрали з Кошика. Повернути не можна"
+          }
+        }
+      }
+    },
+    "cleanup.obstacle.link": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шлях веде через символьне посилання в інше місце"
+          }
+        }
+      }
+    },
+    "cleanup.obstacle.missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файлу вже немає на місці"
+          }
+        }
+      }
+    },
+    "cleanup.obstacle.occupied": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На старому місці вже є інший файл"
+          }
+        }
+      }
+    },
+    "cleanup.obstacle.outside": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лежить поза домашньою папкою"
+          }
+        }
+      }
+    },
+    "cleanup.obstacle.parts": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позначаються частини всередині, а не весь рядок"
+          }
+        }
+      }
+    },
+    "cleanup.obstacle.protected": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Системне або невідоме, позначено «Не чіпати»"
+          }
+        }
+      }
+    },
+    "cleanup.obstacle.shared": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спільна папка: прибрати можна лише її вміст"
+          }
+        }
+      }
+    },
+    "cleanup.obstacle.system": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS відмовила: %1$(reason)@"
+          }
+        }
+      }
+    },
+    "cleanup.obstacle.unsupported": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Через Кошик ще не прибирається. З'явиться пізніше"
+          }
+        }
+      }
+    },
+    "cleanup.planning": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевіряю позначене…"
+          }
+        }
+      }
+    },
+    "cleanup.progress.size": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(size)@ у Кошику"
+          }
+        }
+      }
+    },
+    "cleanup.reason.running": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програма запущена"
+          }
+        }
+      }
+    },
+    "cleanup.restored.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повернуті файли знову на своїх місцях."
+          }
+        }
+      }
+    },
+    "cleanup.restored.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повернуто %1$(done)lld з %2$(total)lld"
+          }
+        }
+      }
+    },
+    "cleanup.result.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(size)@ звільниться після очищення Кошика у Finder. Повернути можна тут або з Історії."
+          }
+        }
+      }
+    },
+    "cleanup.result.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У Кошику %1$(done)lld з %2$(total)lld"
+          }
+        }
+      }
+    },
+    "cleanup.running": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переміщую в Кошик…"
+          }
+        }
+      }
+    },
+    "cleanup.running.banner": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Краще закрити перед очищенням: поки програма працює, вона тримає ці файли й одразу збирає їх знову. Такі рядки тому не позначено, їх можна позначити вручну."
+          }
+        }
+      }
+    },
+    "cleanup.running.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уже перенесене лишається в Кошику, навіть якщо зупинити."
+          }
+        }
+      }
+    },
+    "cleanup.running.inspector": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Краще закрити перед очищенням, інакше програма одразу збере ці файли знову."
+          }
+        }
+      }
+    },
+    "cleanup.running.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зараз запущено: %1$(apps)@"
+          }
+        }
+      }
+    },
+    "cleanup.section.refused": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не буде зроблено"
+          }
+        }
+      }
+    },
+    "cleanup.section.untouched": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не чіпали"
+          }
+        }
+      }
+    },
+    "cleanup.status.waiting": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чекає"
+          }
+        }
+      }
+    },
+    "cleanup.stop.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зупинка спрацює після поточного рядка"
+          }
+        }
+      }
+    },
+    "cleanup.stopped.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зупинено: у Кошику %1$(done)lld з %2$(total)lld. Решту не чіпали"
+          }
+        }
+      }
+    },
+    "cleanup.tag.running": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "запущено"
+          }
+        }
+      }
+    },
+    "cleanup.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очищення"
+          }
+        }
+      }
+    },
     "column.amount": {
       "extractionState": "manual",
       "localizations": {
@@ -383,6 +924,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Програма"
+          }
+        }
+      }
+    },
+    "column.bytes": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Розмір"
           }
         }
       }
@@ -781,6 +1333,259 @@
           "stringUnit": {
             "state": "translated",
             "value": "Показати всі рівні"
+          }
+        }
+      }
+    },
+    "history.conflict.occupied": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не повернуто: на старому місці вже є «%1$(name)@». Застосунок нічого не перезаписує. Прибери або перейменуй нове й спробуй ще раз."
+          }
+        }
+      }
+    },
+    "history.conflict.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не повернуто. %1$(reason)@"
+          }
+        }
+      }
+    },
+    "history.empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Застосунок ще нічого не переносив у Кошик"
+          }
+        }
+      }
+    },
+    "history.fact.date": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дія виконана"
+          }
+        }
+      }
+    },
+    "history.fact.operation": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разом в операції"
+          }
+        }
+      }
+    },
+    "history.metric.operations": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "операцій усього"
+          }
+        }
+      }
+    },
+    "history.metric.restorable": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "можна повернути"
+          }
+        }
+      }
+    },
+    "history.metric.size": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "у Кошику, звільниться після очищення"
+          }
+        }
+      }
+    },
+    "history.operation.gone": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "немає в Кошику"
+          }
+        }
+      }
+    },
+    "history.operation.present": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(count)lld у Кошику"
+          }
+        }
+      }
+    },
+    "history.original": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звідки"
+          }
+        }
+      }
+    },
+    "history.reason.started": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дію перервано, результат не записано. Перевір Кошик"
+          }
+        }
+      }
+    },
+    "history.restore": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повернути"
+          }
+        }
+      }
+    },
+    "history.restore.all": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повернути все"
+          }
+        }
+      }
+    },
+    "history.restored.at": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повернуто %1$(date)@"
+          }
+        }
+      }
+    },
+    "history.restored.outside": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повернуто поза застосунком, наприклад через Finder"
+          }
+        }
+      }
+    },
+    "history.reveal": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показати в Кошику"
+          }
+        }
+      }
+    },
+    "history.state.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося"
+          }
+        }
+      }
+    },
+    "history.state.gone": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Немає в Кошику"
+          }
+        }
+      }
+    },
+    "history.state.restored": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повернуто"
+          }
+        }
+      }
+    },
+    "history.state.trashed": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У Кошику"
+          }
+        }
+      }
+    },
+    "history.trash.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Назва в Кошику може відрізнятися від початкової. Застосунок пам'ятає обидві."
+          }
+        }
+      }
+    },
+    "history.what": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Що сталося"
           }
         }
       }
@@ -1542,6 +2347,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Диск"
+          }
+        }
+      }
+    },
+    "screen.history.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Що застосунок переносив у Кошик"
+          }
+        }
+      }
+    },
+    "screen.history.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Історія"
           }
         }
       }

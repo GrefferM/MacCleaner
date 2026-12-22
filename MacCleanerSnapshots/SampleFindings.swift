@@ -272,6 +272,7 @@ enum SampleFindings {
             size: size,
             reclaimable: safety == .protected ? nil : size,
             flags: flags,
+            removal: .trash,
             proposal: SafetyProposal(safety, because: title)
         )
     }

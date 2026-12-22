@@ -67,6 +67,7 @@ struct CacheFindings: Sendable {
             ],
             flags: owner.flags,
             owner: owner.kind,
+            removal: .trash,
             proposal: owner.proposal
         )
     }

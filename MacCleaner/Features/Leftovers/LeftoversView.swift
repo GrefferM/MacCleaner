@@ -24,6 +24,10 @@ struct LeftoversView: View {
                     MetricView(value: findings.count.formatted(), caption: .leftoversMetricTotal)
                     MetricView(value: findings.reclaimableBytes.fileSize, caption: .leftoversMetricReclaimable)
                     MetricView(value: removedApps(in: findings).formatted(), caption: .leftoversMetricRemoved)
+
+                    Spacer()
+
+                    MarkSafeButton(groups: groups)
                 }
 
                 FindingTable(

@@ -1,4 +1,4 @@
-import Cleanup
+@testable import Cleanup
 import Core
 import Foundation
 import Testing
@@ -17,7 +17,15 @@ struct CleanupRunnerTests {
     }
 
     private func plan(_ url: URL, home: URL) async throws -> ConfirmedPlan {
-        try await CleanupPlanner(files: files, home: home).plan([.sample([url])]).confirmed()
+        let plan = try await CleanupPlanner(files: files, home: home).plan([.sample([url])])
+
+        return plan.confirmed(Set(plan.items.map(\.id)))
+    }
+
+    private func run(_ plan: ConfirmedPlan, with runner: CleanupRunner) async throws -> [CleanupEntry] {
+        try await runner.run(plan) { _ in }
+
+        return try await runner.entries()
     }
 
     @Test func movesToTrashAndRestores() async throws {
@@ -25,17 +33,19 @@ struct CleanupRunnerTests {
         let file = try home.file("Library/Caches/one/a", bytes: 100)
         let folder = file.deletingLastPathComponent()
         let runner = runner(home.url)
-        let entry = try #require(try await runner.run(plan(folder, home: home.url)).first)
+        let entry = try #require(try await run(plan(folder, home: home.url), with: runner).first)
 
         #expect(entry.state == .trashed)
         #expect(!files.exists(folder))
-        #expect(try journal(home.url).entries() == [entry])
+        #expect(try await runner.present() == [entry.id])
 
         let restored = try await runner.restore(entry.id)
 
-        #expect(restored.state == .restored)
+        guard case .restored = restored.state else { throw CleanupObstacle.notInTrash }
+
         #expect(try files.data(at: file).count == 100)
-        #expect(try journal(home.url).entries() == [restored])
+        #expect(try await runner.entries() == [restored])
+        #expect(try await runner.present().isEmpty)
 
         await #expect(throws: CleanupObstacle.notInTrash) { try await runner.restore(entry.id) }
     }
@@ -48,7 +58,7 @@ struct CleanupRunnerTests {
         try FileManager.default.moveItem(at: file, to: home.url.appending(path: "moved"))
         try home.file("Library/Caches/one", bytes: 2)
 
-        let entries = try await runner(home.url).run(plan)
+        let entries = try await run(plan, with: runner(home.url))
 
         #expect(entries.map(\.state) == [.failed(.changed)])
         #expect(files.exists(file))
@@ -61,14 +71,14 @@ struct CleanupRunnerTests {
 
         try FileManager.default.moveItem(at: file, to: home.url.appending(path: "moved"))
 
-        #expect(try await runner(home.url).run(plan).map(\.state) == [.failed(.missing)])
+        #expect(try await run(plan, with: runner(home.url)).map(\.state) == [.failed(.missing)])
     }
 
     @Test func doesNotOverwriteOnRestore() async throws {
         let home = try TemporaryDirectory()
         let file = try home.file("Library/Caches/one", bytes: 1)
         let runner = runner(home.url)
-        let entry = try #require(try await runner.run(plan(file, home: home.url)).first)
+        let entry = try #require(try await run(plan(file, home: home.url), with: runner).first)
 
         try home.file("Library/Caches/one", bytes: 2)
 
@@ -84,7 +94,7 @@ struct CleanupRunnerTests {
 
         let plan = try await plan(file, home: home.url)
 
-        await #expect(throws: (any Error).self) { try await runner(home.url).run(plan) }
+        await #expect(throws: (any Error).self) { try await run(plan, with: runner(home.url)) }
         #expect(files.exists(file))
     }
 
@@ -92,10 +102,47 @@ struct CleanupRunnerTests {
         let home = try TemporaryDirectory()
         let target = try home.file("Projects/real", bytes: 1)
         let link = try home.link("Projects/alias", to: target)
-        let entries = try await runner(home.url).run(plan(link, home: home.url))
+        let entries = try await run(plan(link, home: home.url), with: runner(home.url))
 
         #expect(entries.map(\.state) == [.trashed])
         #expect(files.identity(of: link) == nil)
         #expect(files.exists(target))
+    }
+
+    @Test func runsOnlyConfirmedItems() async throws {
+        let home = try TemporaryDirectory()
+        let first = try home.file("Library/Caches/one", bytes: 1)
+        let second = try home.file("Library/Caches/two", bytes: 1)
+        let plan = try await CleanupPlanner(files: files, home: home.url).plan([.sample([first]), .sample([second])])
+        let chosen = plan.items.filter { $0.url.lastPathComponent == "one" }.map(\.id)
+
+        _ = try await run(plan.confirmed(Set(chosen)), with: runner(home.url))
+
+        #expect(!files.exists(first))
+        #expect(files.exists(second))
+    }
+
+    @Test func noticesRestoreOutsideApp() async throws {
+        let home = try TemporaryDirectory()
+        let file = try home.file("Library/Caches/one", bytes: 1)
+        let runner = runner(home.url)
+        let entry = try #require(try await run(plan(file, home: home.url), with: runner).first)
+
+        try FileManager.default.moveItem(at: #require(entry.trashed), to: file)
+
+        #expect(try await runner.present().isEmpty)
+        #expect(try await runner.entries().map(\.state) == [.restored(nil)])
+    }
+
+    @Test func noticesEmptiedTrash() async throws {
+        let home = try TemporaryDirectory()
+        let file = try home.file("Library/Caches/one", bytes: 1)
+        let runner = runner(home.url)
+        let entry = try #require(try await run(plan(file, home: home.url), with: runner).first)
+
+        try FileManager.default.removeItem(at: #require(entry.trashed))
+
+        #expect(try await runner.present().isEmpty)
+        await #expect(throws: CleanupObstacle.notInTrash) { try await runner.restore(entry.id) }
     }
 }

@@ -9,6 +9,7 @@ enum Screen: Hashable, CaseIterable {
     case background
     case system
     case report
+    case history
 
     static let scanners: [Screen] = [.disk, .installed, .leftovers, .background, .system]
 
@@ -21,6 +22,7 @@ enum Screen: Hashable, CaseIterable {
         case .background: .screenBackgroundTitle
         case .system: .screenSystemTitle
         case .report: .screenReportTitle
+        case .history: .screenHistoryTitle
         }
     }
 
@@ -33,6 +35,7 @@ enum Screen: Hashable, CaseIterable {
         case .background: "bolt"
         case .system: "slider.horizontal.3"
         case .report: "doc.text"
+        case .history: "clock.arrow.circlepath"
         }
     }
 
@@ -45,12 +48,13 @@ enum Screen: Hashable, CaseIterable {
         case .background: .screenBackgroundSummary
         case .system: .screenSystemSummary
         case .report: .screenReportSummary
+        case .history: .screenHistorySummary
         }
     }
 
     var scanTitle: LocalizedStringResource {
         switch self {
-        case .overview, .report: .actionScanAll
+        case .overview, .report, .history: .actionScanAll
         case .disk, .installed, .leftovers, .background, .system: .actionScan
         }
     }
@@ -58,13 +62,13 @@ enum Screen: Hashable, CaseIterable {
     var hasInspector: Bool {
         switch self {
         case .overview, .system, .report: false
-        case .disk, .installed, .leftovers, .background: true
+        case .disk, .installed, .leftovers, .background, .history: true
         }
     }
 
     var scannerID: ScannerID? {
         switch self {
-        case .overview, .report: nil
+        case .overview, .report, .history: nil
         case .disk: .disk
         case .installed: .installed
         case .leftovers: .leftovers
@@ -74,19 +78,21 @@ enum Screen: Hashable, CaseIterable {
     }
 
     var scannerIDs: [ScannerID] {
-        scannerID.map { [$0] } ?? ScannerID.allCases
+        guard self != .history else { return [] }
+
+        return scannerID.map { [$0] } ?? ScannerID.allCases
     }
 
     var needsFullDiskAccess: Bool {
         switch self {
         case .leftovers, .background: true
-        case .overview, .disk, .installed, .system, .report: false
+        case .overview, .disk, .installed, .system, .report, .history: false
         }
     }
 
     var tileCaption: LocalizedStringResource {
         switch self {
-        case .overview, .report: .screenOverviewSummary
+        case .overview, .report, .history: .screenOverviewSummary
         case .disk: .screenDiskCaption
         case .installed: .screenInstalledCaption
         case .leftovers: .screenLeftoversCaption

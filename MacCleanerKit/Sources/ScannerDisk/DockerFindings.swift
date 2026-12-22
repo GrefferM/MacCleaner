@@ -64,6 +64,7 @@ struct DockerFindings: Sendable {
                 ),
             ],
             owner: Self.owner,
+            removal: .command("docker"),
             proposal: proposal(usage.kind)
         )
     }
@@ -90,6 +91,7 @@ struct DockerFindings: Sendable {
             facts: facts(size: size, reclaimable: reclaimable, unavailableBecause: reason),
             owner: Self.owner,
             children: contents.isEmpty ? nil : contents,
+            removal: .command("docker"),
             proposal: SafetyProposal(.risky, because: .dockerDiskImageSafety)
         )
     }

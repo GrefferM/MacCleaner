@@ -1,17 +1,17 @@
 import Core
 import Foundation
 
-public struct CleanupPlanner: Sendable {
+struct CleanupPlanner: Sendable {
     private let files: any FileReading
     private let paths: PathGuard
 
-    public init(files: any FileReading, home: URL = .homeDirectory) {
+    init(files: any FileReading, home: URL) {
         self.files = files
         paths = PathGuard(files: files, home: home)
     }
 
     @concurrent
-    public func plan(_ findings: [Finding]) async throws -> CleanupPlan {
+    func plan(_ findings: [Finding]) async throws -> CleanupPlan {
         var items: [CleanupItem] = []
         var refusals: [CleanupRefusal] = []
 
@@ -50,11 +50,9 @@ public struct CleanupPlanner: Sendable {
         guard let identity = files.identity(of: url) else { throw CleanupObstacle.missing }
 
         return CleanupItem(
-            findingID: finding.id,
-            title: finding.title,
+            finding: finding,
             url: url.standardizedFileURL,
             size: try size(of: url),
-            safety: finding.safety,
             identity: identity
         )
     }
@@ -78,6 +76,8 @@ public struct CleanupPlanner: Sendable {
     }
 
     private func refusal(_ finding: Finding, at url: URL?, _ obstacle: CleanupObstacle) -> CleanupRefusal {
-        CleanupRefusal(findingID: finding.id, title: finding.title, url: url, obstacle: obstacle)
+        let size = finding.paths.count > 1 ? nil : finding.size
+
+        return CleanupRefusal(findingID: finding.id, title: finding.title, url: url, size: size, obstacle: obstacle)
     }
 }

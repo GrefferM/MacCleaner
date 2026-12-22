@@ -1,3 +1,4 @@
+import Cleanup
 import Core
 import Foundation
 @testable import MacCleaner
@@ -85,6 +86,50 @@ struct RealScanSnapshots {
         let shell = ShellFixture.shell(.report, scanners: stubs)
 
         try await Snapshot.record("real-report", size: Self.size, settle: .seconds(8), content: shell)
+    }
+
+    @Test(.enabled(if: isOn))
+    func cleanupPlan() async throws {
+        let files = ReadOnlyFS()
+        let runner = ProcessRunner(files: files)
+        let journal = CleanupJournal(file: URL(filePath: "/nonexistent/cleanup.json"))
+        let cleaner = CleanupRunner(files: files, trash: SystemTrash(), journal: journal)
+        let found = try await collect(DiskScanner(files: files, runner: runner))
+            + collect(LeftoversScanner(files: files, runner: runner, apps: LaunchServicesLookup()))
+        let markable = found.leaves.filter { $0.markObstacle == nil }
+        let plan = try await cleaner.plan(markable)
+
+        let items = plan.items.map { ["\($0.safety)", "\($0.size)", $0.title, $0.url.displayPath] }
+        let refusals = plan.refusals.map { ["\($0.obstacle)", "", $0.title, $0.url?.displayPath ?? ""] }
+        let running = markable.compactMap { finding -> [String]? in
+            let names = WorkspaceApps().names(of: finding.owner)
+
+            return names.isEmpty ? nil : ["running", "", finding.title, names.joined(separator: ", ")]
+        }
+
+        try Snapshot.record(
+            (items + refusals + running).map { $0.joined(separator: "\t") }.joined(separator: "\n"),
+            name: "real-cleanup-plan"
+        )
+    }
+
+    @Test(.enabled(if: isOn))
+    func journal() async throws {
+        let files = ReadOnlyFS()
+        let file = URL.applicationSupportDirectory.appending(path: "Mac Cleaner/cleanup.json")
+        let cleaner = CleanupRunner(files: files, trash: SystemTrash(), journal: CleanupJournal(file: file))
+        let present = try await cleaner.present()
+
+        let lines = try await cleaner.entries().map { entry in
+            [
+                entry.date.formatted(.iso8601), entry.title, "\(entry.size)", "\(entry.state)",
+                "inTrash=\(present.contains(entry.id))",
+                "sameFileAtOriginal=\(files.identity(of: entry.original) == entry.identity)",
+                "sizeNow=\((try? files.allocatedSize(of: entry.original).bytes) ?? -1)",
+            ].joined(separator: "\t")
+        }
+
+        try Snapshot.record(lines.joined(separator: "\n"), name: "real-journal")
     }
 
     @Test(.enabled(if: isOn))
