@@ -78,7 +78,7 @@ struct FindingTable: View {
 
                     guard let selection else { return }
 
-                    proxy.scrollTo(selection, anchor: .center)
+                    proxy.scrollTo(selection, anchor: .leading)
                 }
                 .onChange(of: searchedGroups.map(\.id)) {
                     expandMatches()
