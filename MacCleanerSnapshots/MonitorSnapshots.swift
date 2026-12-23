@@ -9,15 +9,7 @@ import Testing
 @Suite(.serialized)
 struct MonitorSnapshots {
     @Test func card() async throws {
-        let files = ReadOnlyFS()
-        let load = LoadStore(monitor: LoadMonitor(runner: ProcessRunner(files: files)), volumes: files)
-        let measuring = Task { await load.run() }
-
-        try await Task.sleep(for: .seconds(40))
-
-        measuring.cancel()
-
-        #expect(load.processor.count >= 8)
+        let load = try await LoadSample.store()
 
         try await Snapshot.record(
             "monitor-card",

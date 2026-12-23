@@ -33,18 +33,18 @@ enum Snapshot {
         }
     }
 
-    private static func render(
+    static func render(
         _ content: some View,
         size: CGSize,
-        isWindowed: Bool,
-        settle: Duration,
+        isWindowed: Bool = true,
+        settle: Duration = layoutDelay,
         appearance: NSAppearance.Name
     ) async throws -> Data {
         let style: NSWindow.StyleMask = isWindowed
             ? [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
             : [.borderless]
 
-        let window = NSWindow(
+        let window = ActiveWindow(
             contentRect: CGRect(origin: offscreenOrigin, size: size),
             styleMask: style,
             backing: .buffered,
@@ -84,7 +84,7 @@ enum Snapshot {
         try Data(text.utf8).write(to: directory.appending(path: "\(name).\(ext)"))
     }
 
-    private static func write(_ png: Data, name: String) throws {
+    static func write(_ png: Data, name: String) throws {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         try png.write(to: directory.appending(path: "\(name).png"))
     }

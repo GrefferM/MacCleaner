@@ -20,10 +20,17 @@ struct ShellView: View {
 
     nonisolated private static let compactWidth: CGFloat = 1100
 
-    init(screen: Screen = .overview, filter: Safety? = nil, search: String = "") {
+    init(
+        screen: Screen = .overview,
+        filter: Safety? = nil,
+        search: String = "",
+        focus: Finding.ID? = nil
+    ) {
         _selection = State(initialValue: screen)
         _safetyFilter = State(initialValue: filter)
         _searchText = State(initialValue: search)
+        _focus = State(initialValue: focus)
+        _selectedFinding = State(initialValue: focus)
     }
 
     private var screen: Screen { selection ?? .overview }

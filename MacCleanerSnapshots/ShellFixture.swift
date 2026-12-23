@@ -8,7 +8,8 @@ enum ShellFixture {
         hasFullDiskAccess: Bool = true,
         scanners: [any Scanning] = [],
         filter: Safety? = nil,
-        search: String = ""
+        search: String = "",
+        focus: Finding.ID? = nil
     ) -> some View {
         let access = FullDiskAccess(files: StubFiles(isAccessible: hasFullDiskAccess))
         let store = ScanStore(scanners: scanners, access: access, volumes: StubVolumes())
@@ -19,7 +20,7 @@ enum ShellFixture {
 
         let cleaner = StubCleaning()
 
-        return ShellView(screen: screen, filter: filter, search: search)
+        return ShellView(screen: screen, filter: filter, search: search, focus: focus)
             .environment(store)
             .environment(CleanupStore(scans: store, cleaner: cleaner, apps: StubApps()))
             .environment(HistoryStore(cleaner: cleaner))

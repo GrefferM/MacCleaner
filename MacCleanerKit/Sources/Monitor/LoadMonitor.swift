@@ -1,7 +1,7 @@
 import Core
 import Foundation
 
-public actor LoadMonitor {
+public actor LoadMonitor: LoadMeasuring {
     private let runner: any ProcessRunning
     private var ticks: ProcessorTicks?
     private var times: [Int: Double] = [:]

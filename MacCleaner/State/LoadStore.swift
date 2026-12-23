@@ -13,16 +13,17 @@ final class LoadStore {
     private(set) var volume: VolumeUsage?
     private(set) var apps: [AppLoad] = []
 
-    @ObservationIgnored private let monitor: LoadMonitor
+    @ObservationIgnored private let monitor: any LoadMeasuring
     @ObservationIgnored private let volumes: any VolumeReading
+    @ObservationIgnored private let interval: Duration
 
-    private static let interval = Duration.seconds(1)
     private static let appsEvery = 3
     private static let volumeEvery = 30
 
-    init(monitor: LoadMonitor, volumes: any VolumeReading) {
+    init(monitor: any LoadMeasuring, volumes: any VolumeReading, interval: Duration = .seconds(1)) {
         self.monitor = monitor
         self.volumes = volumes
+        self.interval = interval
     }
 
     func run() async {
@@ -35,7 +36,7 @@ final class LoadStore {
 
             tick += 1
 
-            try? await Task.sleep(for: Self.interval)
+            try? await Task.sleep(for: interval)
         }
     }
 
