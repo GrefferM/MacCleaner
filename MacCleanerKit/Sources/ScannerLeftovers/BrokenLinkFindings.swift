@@ -12,8 +12,10 @@ struct BrokenLinkFindings: Sendable {
 
         let direct = folders.flatMap { files.children(of: $0) }
         let nested = AppBundles.all(files: files, home: home).filter { !direct.contains($0) }
+        let emptied = AppFolder(files: files, home: home).leftovers()
 
         return (direct + nested)
+            .filter { link in !emptied.contains(where: link.isInside) }
             .compactMap { link in
                 files.linkDestination(link).flatMap { files.exists($0) ? nil : finding(link, target: $0) }
             }

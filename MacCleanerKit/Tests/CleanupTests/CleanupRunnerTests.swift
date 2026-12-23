@@ -273,4 +273,47 @@ struct CleanupRunnerTests {
         #expect(entries.map(\.state) == [.failed(.missing), .failed(.appRemains)])
         #expect(files.exists(home.url.appending(path: "Library/Caches/com.vendor.tool/a")))
     }
+
+    @Test func shortcutsGoAfterTheirApp() async throws {
+        let home = try TemporaryDirectory()
+        let part = try home.file("Applications/Kit/Kit.app/Contents/Part.app/Contents/a", bytes: 1)
+            .deletingLastPathComponent().deletingLastPathComponent()
+        let folder = home.url.appending(path: "Applications/Kit")
+
+        try home.link("Applications/Kit/Part.app", to: part)
+
+        let found = try files.contents(of: folder)
+        let app = try #require(found.first { $0.lastPathComponent == "Kit.app" })
+        let link = try #require(found.first { $0.lastPathComponent == "Part.app" })
+
+        let finding = Finding(
+            id: "app",
+            scanner: .installed,
+            group: "a",
+            title: "Kit",
+            summary: "a",
+            paths: [app],
+            removal: .trash,
+            attachments: [
+                AttachedItem(url: link, place: "Link", size: 0, safety: .safe, reason: ""),
+                AttachedItem(url: folder, place: "Folder", size: 0, safety: .safe, reason: ""),
+            ],
+            proposal: SafetyProposal(.review, because: "a")
+        )
+
+        let runner = runner(home.url)
+        let plan = try await CleanupPlanner(files: files, home: home.url).plan([finding])
+        let entries = try await run(plan.confirmed(Set(plan.items.map(\.id))), with: runner)
+
+        #expect(entries.map(\.state) == [.trashed, .trashed, .trashed])
+        #expect(plan.items.last?.size == 0)
+        #expect(!files.exists(folder))
+
+        for entry in entries.dropLast() {
+            _ = try await runner.restore(entry.id)
+        }
+
+        #expect(files.linkDestination(link)?.lastPathComponent == "Part.app")
+        #expect(files.exists(part))
+    }
 }

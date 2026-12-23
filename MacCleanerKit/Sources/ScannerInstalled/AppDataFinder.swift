@@ -19,6 +19,7 @@ struct AppDataFinder: Sendable {
     private static let places = LibraryPlace.all + [
         LibraryPlace(folder: "Caches", suffixes: []),
         LibraryPlace(folder: "Logs", suffixes: []),
+        LibraryPlace(folder: "LaunchAgents", suffixes: ["plist"]),
     ]
 
     let files: any FileReading
@@ -28,6 +29,7 @@ struct AppDataFinder: Sendable {
         let identities = apps.compactMap { AppIdentity($0, files: files) }
         let entries = entries(vendors: Set(identities.map(\.vendor)))
         let links = links()
+        let linked = Set(links.map(\.url))
 
         var places: [URL: String] = [:]
         var found: [URL: [URL]] = [:]
@@ -48,13 +50,20 @@ struct AppDataFinder: Sendable {
             }
         }
 
+        let folders = Dictionary(uniqueKeysWithValues: identities.compactMap { app in
+            AppFolder(files: files, home: home).enclosing(app.url).map { (app.url, folder($0)) }
+        })
         let sizes = try await files.sizes(of: Array(places.keys), skippingUnreadable: true)
 
-        return found.mapValues { urls in
+        let items = found.mapValues { urls in
             urls
-                .map { attachment($0, place: places[$0] ?? "", size: sizes[$0] ?? 0) }
+                .map { url in
+                    attachment(url, place: places[url] ?? "", size: sizes[url] ?? 0, isLink: linked.contains(url))
+                }
                 .sorted { ($0.size, $1.url.path) > ($1.size, $0.url.path) }
         }
+
+        return items.merging(folders.mapValues { [$0] }, uniquingKeysWith: +)
     }
 
     private func entries(vendors: Set<String>) -> [Entry] {
@@ -73,7 +82,9 @@ struct AppDataFinder: Sendable {
     }
 
     private func links() -> [(url: URL, target: URL)] {
-        AppBundles.all(files: files, home: home).compactMap { url in
+        let commands = CommandPlaces.all(files: files, home: home).flatMap { files.children(of: $0) }
+
+        return (AppBundles.all(files: files, home: home) + commands).compactMap { url in
             let target = files.resolved(url)
 
             return target.components == url.components ? nil : (url, target)
@@ -100,8 +111,12 @@ struct AppDataFinder: Sendable {
         return !isExact || other.bundleID.count >= app.bundleID.count
     }
 
-    private func attachment(_ url: URL, place: String, size: Int64) -> AttachedItem {
-        let isRebuilt = Self.rebuilt.contains(place) || url.pathExtension == "app"
+    private func folder(_ url: URL) -> AttachedItem {
+        AttachedItem(url: url, place: String(localized: .installedAppFolder), size: 0, safety: .safe, reason: "")
+    }
+
+    private func attachment(_ url: URL, place: String, size: Int64, isLink: Bool) -> AttachedItem {
+        let isRebuilt = isLink || Self.rebuilt.contains(place)
 
         return AttachedItem(
             url: url,

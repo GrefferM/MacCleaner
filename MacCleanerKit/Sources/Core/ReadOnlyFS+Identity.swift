@@ -2,7 +2,7 @@ import Foundation
 
 extension ReadOnlyFS {
     public func identity(of url: URL) -> FileIdentity? {
-        guard let attributes = try? FileManager.default.attributesOfItem(atPath: url.path(percentEncoded: false)),
+        guard let attributes = try? FileManager.default.attributesOfItem(atPath: url.itemPath),
             let number = attributes[.systemFileNumber] as? UInt64,
             let created = attributes[.creationDate] as? Date,
             let kind = attributes[.type] as? String

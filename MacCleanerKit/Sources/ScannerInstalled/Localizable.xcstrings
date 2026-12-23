@@ -34,6 +34,17 @@
         }
       }
     },
+    "installed.app.folder": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "тека програми"
+          }
+        }
+      }
+    },
     "installed.app.link": {
       "extractionState": "manual",
       "localizations": {

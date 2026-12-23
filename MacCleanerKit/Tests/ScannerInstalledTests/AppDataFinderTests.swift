@@ -26,7 +26,10 @@ struct AppDataFinderTests {
         "Application Support/JetBrains/CLion2026.2/a", "Application Support/JetBrains/Toolbox/a",
         "Application Support/Chatter/a", "Preferences/com.tinyworks.chattermac.plist",
         "Group Containers/R6S7T8U9V0.com.tinyworks.chattermac/a", "Group Containers/R6S7T8U9V0.chatter/a",
-        "Containers/com.tinyworks.chattermac/a", "Application Support/Notes/a", "Application Support/Chatterware/a",
+        "Containers/com.tinyworks.chattermac/a",
+        "LaunchAgents/com.tinyworks.chattermac.plist",
+        "LaunchAgents/com.globex.keystone.agent.plist", "Application Support/Notes/a",
+        "Application Support/Chatterware/a",
     ]
 
     private func found() async throws -> [String: [AttachedItem]] {
@@ -53,11 +56,15 @@ struct AppDataFinderTests {
         }
 
         let link = URL(filePath: "/Applications/Orbita/Plan Editor.app")
+        let command = Self.home.appending(path: ".local/bin/orbita-cli")
+
         data[link] = Data()
+        data[command] = Data()
 
         var files = StubFiles(sizes: sizes, files: data)
         files.links = [
-            "/Applications/Orbita/Plan Editor.app": URL(filePath: "/Applications/Orbita/Orbita.app/Contents/Plan.app")
+            "/Applications/Orbita/Plan Editor.app": URL(filePath: "/Applications/Orbita/Orbita.app/Contents/Plan.app"),
+            command.path(percentEncoded: false): URL(filePath: "/Applications/Orbita/Orbita.app/Contents/orbita-cli"),
         ]
 
         let result = try await AppDataFinder(files: files, home: Self.home).collect(for: urls)
@@ -77,6 +84,7 @@ struct AppDataFinderTests {
         #expect(try await paths("Chatter") == [
             "Application Support/Chatter", "Preferences/com.tinyworks.chattermac.plist",
             "Group Containers/R6S7T8U9V0.com.tinyworks.chattermac", "Containers/com.tinyworks.chattermac",
+            "LaunchAgents/com.tinyworks.chattermac.plist",
         ])
 
         #expect(try await paths("Vector Studio Code") == [
@@ -98,7 +106,10 @@ struct AppDataFinderTests {
     }
 
     @Test func linksIntoAppGoWithIt() async throws {
-        #expect(try await found()["Orbita"]?.map(\.url.lastPathComponent) == ["Plan Editor.app"])
+        let links = try #require(try await found()["Orbita"])
+
+        #expect(Set(links.map(\.url.lastPathComponent)) == ["Plan Editor.app", "orbita-cli"])
+        #expect(links.allSatisfy { $0.safety == .safe })
     }
 
     @Test func onlyRebuiltDataIsSafe() async throws {

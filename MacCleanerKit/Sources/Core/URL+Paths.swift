@@ -3,6 +3,12 @@ import Foundation
 extension URL {
     public var components: [String] { standardizedFileURL.pathComponents }
 
+    public var itemPath: String {
+        let path = path(percentEncoded: false)
+
+        return path.count > 1 && path.hasSuffix("/") ? String(path.dropLast()) : path
+    }
+
     public func isInside(_ ancestor: URL) -> Bool {
         let path = components
         let root = ancestor.components

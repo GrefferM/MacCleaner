@@ -8,6 +8,7 @@ public struct LeftoversScanner: Scanning {
     private let runner: any ProcessRunning
     private let missingApps: MissingAppFindings
     private let brokenLinks: BrokenLinkFindings
+    private let folders: EmptyFolderFindings
     private let receipts: ReceiptFindings
     private let duplicates: DuplicateAppFindings
     private let configs: OrphanConfigFindings
@@ -21,6 +22,7 @@ public struct LeftoversScanner: Scanning {
         self.runner = runner
         missingApps = MissingAppFindings(files: files, apps: apps, home: home)
         brokenLinks = BrokenLinkFindings(files: files, home: home)
+        folders = EmptyFolderFindings(files: files, home: home)
         receipts = ReceiptFindings(files: files, home: home)
         duplicates = DuplicateAppFindings(files: files, home: home)
         configs = OrphanConfigFindings(files: files, home: home)
@@ -58,6 +60,6 @@ public struct LeftoversScanner: Scanning {
         let removed = try await apps
         let orphans = try await configs.collect(missing: removed)
 
-        return try await removed + orphans + copies + brokenLinks.collect() + empty
+        return try await removed + orphans + copies + brokenLinks.collect() + folders.collect() + empty
     }
 }

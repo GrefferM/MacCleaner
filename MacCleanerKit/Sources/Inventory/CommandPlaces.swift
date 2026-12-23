@@ -1,9 +1,8 @@
 import Core
 import Foundation
-import Inventory
 
-enum CommandPlaces {
-    static func all(files: any FileReading, home: URL) -> [URL] {
+public enum CommandPlaces {
+    public static func all(files: any FileReading, home: URL) -> [URL] {
         let traces = ShellTraces.read(files: files, home: home)
         var seen: Set<[String]> = []
 

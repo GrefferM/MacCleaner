@@ -71,14 +71,20 @@ struct CleanupPlanner: Sendable {
     }
 
     private func item(_ finding: Finding, attachment: AttachedItem) throws -> CleanupItem {
-        let (target, size) = try target(at: attachment.url)
-        let app = finding.paths.first?.standardizedFileURL.path(percentEncoded: false)
+        let app = finding.paths.first?.standardizedFileURL
+        let (target, size) = try target(at: attachment.url, after: app)
 
-        return CleanupItem(finding: finding, attachment: attachment, target: target, size: size, requires: app)
+        return CleanupItem(
+            finding: finding,
+            attachment: attachment,
+            target: target,
+            size: app?.isInside(attachment.url) == true ? 0 : size,
+            requires: app?.path(percentEncoded: false)
+        )
     }
 
-    private func target(at url: URL) throws -> (CleanupTarget, Int64) {
-        if let obstacle = paths.obstacle(at: url) { throw obstacle }
+    private func target(at url: URL, after app: URL? = nil) throws -> (CleanupTarget, Int64) {
+        if let obstacle = paths.obstacle(at: url, after: app) { throw obstacle }
 
         guard let identity = files.identity(of: url) else { throw CleanupObstacle.missing }
 
@@ -96,7 +102,7 @@ struct CleanupPlanner: Sendable {
     }
 
     private func outermost(_ items: [CleanupItem]) -> [CleanupItem] {
-        let urls = items.compactMap(\.url)
+        let urls = items.filter { !$0.isEmptied }.compactMap(\.url)
         var seen: Set<CleanupItem.ID> = []
 
         return items.filter { item in

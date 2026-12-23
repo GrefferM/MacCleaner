@@ -155,7 +155,7 @@ public struct ReadOnlyFS: FileReading {
     }
 
     public func linkDestination(_ url: URL) -> URL? {
-        guard let path = try? FileManager.default.destinationOfSymbolicLink(atPath: url.path(percentEncoded: false))
+        guard let path = try? FileManager.default.destinationOfSymbolicLink(atPath: url.itemPath)
         else { return nil }
 
         return URL(filePath: path, relativeTo: url.deletingLastPathComponent()).standardizedFileURL

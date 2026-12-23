@@ -12,8 +12,8 @@ struct PathGuard: Sendable {
     let files: any FileReading
     let home: URL
 
-    func obstacle(at url: URL) -> CleanupObstacle? {
-        if isApplication(url) { return nil }
+    func obstacle(at url: URL, after app: URL? = nil) -> CleanupObstacle? {
+        if isApplication(url) || AppFolder(files: files, home: home).isLeftover(url, after: app) { return nil }
 
         guard url.isInside(home) else { return .outsideHome }
 

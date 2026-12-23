@@ -28,7 +28,8 @@ struct BrokenLinkFindingsTests {
     }
     @Test func linksInsideAppFoldersAreChecked() {
         let link = URL(filePath: "/Applications/Orbita/LayerView.app")
-        var files = StubFiles(files: [link: Data()])
+        let other = URL(filePath: "/Applications/Orbita/Other.app/Contents/Info.plist")
+        var files = StubFiles(files: [link: Data(), other: Data()])
 
         files.links = [
             link.path(percentEncoded: false): URL(filePath: "/Applications/Orbita/Orbita.app/Contents/layerview.app"),
@@ -38,5 +39,17 @@ struct BrokenLinkFindingsTests {
 
         #expect(findings.map(\.title) == ["LayerView.app"])
         #expect(findings.first?.owner == .missingApp("Orbita"))
+    }
+
+    @Test func folderWithoutItsAppGoesWhole() {
+        let link = URL(filePath: "/Applications/Orbita/LayerView.app")
+        var files = StubFiles(files: [link: Data(), URL(filePath: "/Applications/Python/IDLE.app"): Data()])
+
+        files.links = [
+            link.path(percentEncoded: false): URL(filePath: "/Applications/Orbita/Orbita.app/Contents/layerview.app"),
+        ]
+
+        #expect(BrokenLinkFindings(files: files, home: Self.home).collect().isEmpty)
+        #expect(EmptyFolderFindings(files: files, home: Self.home).collect().map(\.title) == ["Orbita"])
     }
 }

@@ -111,6 +111,17 @@
         }
       }
     },
+    "leftovers.evidence.empty.folder": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У теці немає нічого, крім ярликів на видалену програму"
+          }
+        }
+      }
+    },
     "leftovers.evidence.modified": {
       "extractionState": "manual",
       "localizations": {
@@ -309,6 +320,39 @@
         }
       }
     },
+    "leftovers.folder.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програми тут уже немає. Тека йде в Кошик разом з ярликами, які нікуди не ведуть."
+          }
+        }
+      }
+    },
+    "leftovers.folder.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тека в Програмах, у якій не лишилося жодної програми."
+          }
+        }
+      }
+    },
+    "leftovers.folders.group": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Порожні теки програм"
+          }
+        }
+      }
+    },
     "leftovers.link.safety": {
       "extractionState": "manual",
       "localizations": {
@@ -371,6 +415,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Квитанції без файлів"
+          }
+        }
+      }
+    },
+    "leftovers.status.empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "порожня"
           }
         }
       }

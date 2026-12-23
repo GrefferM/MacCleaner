@@ -47,6 +47,12 @@ public struct CleanupItem: Identifiable, Hashable, Sendable {
         return url
     }
 
+    var isEmptied: Bool {
+        guard let url, let requires else { return false }
+
+        return URL(filePath: requires).isInside(url)
+    }
+
     public var identity: FileIdentity? {
         guard case let .file(_, identity) = target else { return nil }
 

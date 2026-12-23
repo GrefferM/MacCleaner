@@ -74,4 +74,19 @@ struct PathGuardTests {
             #expect(paths.obstacle(at: URL(filePath: path)) == .outsideHome, "\(path)")
         }
     }
+
+    @Test func allowsAppFolderOnlyWithoutApps() throws {
+        let home = try TemporaryDirectory()
+        let app = try home.file("Applications/Kit/Kit.app/a", bytes: 1).deletingLastPathComponent()
+        let folder = app.deletingLastPathComponent()
+        let rule = AppFolder(files: ReadOnlyFS(), home: home.url)
+
+        #expect(!rule.isLeftover(folder))
+        #expect(rule.isLeftover(folder, after: app))
+
+        try home.file("Applications/Kit/notes.txt", bytes: 1)
+
+        #expect(!rule.isLeftover(folder, after: app))
+        #expect(!rule.isLeftover(folder.deletingLastPathComponent(), after: app))
+    }
 }
