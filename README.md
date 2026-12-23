@@ -53,4 +53,6 @@ open MacCleaner.xcodeproj
 
 ## Ліцензія
 
-Усі права захищені, див. [LICENSE](LICENSE).
+Copyright 2026 Mykhailo Biloshkurskyi.
+
+Ліцензія Apache 2.0, див. [LICENSE](LICENSE).
