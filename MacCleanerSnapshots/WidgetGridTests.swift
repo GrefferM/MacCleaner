@@ -33,4 +33,20 @@ struct WidgetGridTests {
 
         #expect(empty.slot(near: empty.belowWidgets(), columns: 2, rows: 2) == CGPoint(x: 8, y: 38))
     }
+
+    @Test func ignoresTransparentWindows() {
+        let widget = CGRect(x: 8, y: 218, width: 360, height: 180)
+        let ghost = CGRect(x: -44, y: 676, width: 464, height: 284)
+
+        let list: [[CFString: Any]] = [(widget, 1.0), (ghost, 0.0)].map { frame, alpha in
+            [
+                kCGWindowOwnerPID: pid_t(7),
+                kCGWindowLayer: 1,
+                kCGWindowAlpha: alpha,
+                kCGWindowBounds: frame.dictionaryRepresentation as? [String: Any] ?? [:],
+            ]
+        }
+
+        #expect(WidgetGrid.frames(in: list, owners: [7], level: 1) == [widget])
+    }
 }

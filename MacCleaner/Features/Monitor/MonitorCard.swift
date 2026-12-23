@@ -62,7 +62,6 @@ struct MonitorCard: View {
         }
         .padding(Self.inset)
         .frame(width: Self.size.width, height: Self.size.height)
-        .widgetGlass()
     }
 
     private var none: String { String(localized: .valueNone) }

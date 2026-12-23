@@ -21,9 +21,14 @@ extension WidgetGrid {
         let owners = Set(NSRunningApplication.runningApplications(withBundleIdentifier: owner).map(\.processIdentifier))
         let list = CGWindowListCopyWindowInfo(.optionOnScreenOnly, kCGNullWindowID) as? [[CFString: Any]] ?? []
 
-        return list.compactMap { info in
+        return frames(in: list, owners: owners, level: desktop + widgetLevel)
+    }
+
+    static func frames(in list: [[CFString: Any]], owners: Set<pid_t>, level: Int) -> [CGRect] {
+        list.compactMap { info in
             guard let pid = info[kCGWindowOwnerPID] as? pid_t, owners.contains(pid),
-                let layer = info[kCGWindowLayer] as? Int, layer <= desktop + widgetLevel,
+                let layer = info[kCGWindowLayer] as? Int, layer <= level,
+                let alpha = info[kCGWindowAlpha] as? Double, alpha > 0,
                 let bounds = info[kCGWindowBounds] as? [String: Any]
             else { return nil }
 

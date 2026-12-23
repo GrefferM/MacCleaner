@@ -1,9 +1,10 @@
 import AppKit
 import SwiftUI
 
-final class MonitorPanel: NSPanel {
+final class MonitorPanel: ActiveGlassPanel {
     private static let columns = 2
     private static let rows = 2
+    private static let cornerRadius: CGFloat = 28
     private static let positionKey = "monitorPosition"
 
     private var grip: CGPoint?
@@ -29,7 +30,7 @@ final class MonitorPanel: NSPanel {
         hasShadow = false
         hidesOnDeactivate = false
         isReleasedWhenClosed = false
-        contentView = card
+        setGlass(card, cornerRadius: Self.cornerRadius)
 
         place()
     }
