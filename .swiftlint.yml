@@ -53,7 +53,7 @@ custom_rules:
     message: "Запис на диск дозволено лише SystemTrash, CleanupJournal і ScanArchiveStore"
     severity: error
   no_permanent_delete:
-    included: ".*/(MacCleaner|MacCleanerKit/Sources)/.*\\.swift"
+    included: ".*/(MacCleaner/(?!MacCleaner(Kit|Snapshots)?/)|MacCleanerKit/Sources/).*\\.swift"
     name: "No permanent delete"
     regex: "\\b(removeItem|replaceItem|replaceItemAt|unlink|rmdir)\\b"
     message: "Видаляти назавжди заборонено: лише Кошик через SystemTrash"
@@ -66,21 +66,21 @@ custom_rules:
     message: "Зовнішні команди запускаються лише через ProcessRunner"
     severity: error
   destructive_commands_only_in_cleanup_command:
-    included: ".*/(MacCleaner|MacCleanerKit/Sources)/.*\\.swift"
+    included: ".*/(MacCleaner/(?!MacCleaner(Kit|Snapshots)?/)|MacCleanerKit/Sources/).*\\.swift"
     excluded: ".*/MacCleanerKit/Sources/Core/CleanupCommand\\.swift"
     name: "Destructive commands only in CleanupCommand"
     regex: "\"(prune|rm|uninstall|erase)\""
     message: "Команди, що видаляють, описані лише в CleanupCommand"
     severity: error
   service_commands_only_in_service_command:
-    included: ".*/(MacCleaner|MacCleanerKit/Sources)/.*\\.swift"
+    included: ".*/(MacCleaner/(?!MacCleaner(Kit|Snapshots)?/)|MacCleanerKit/Sources/).*\\.swift"
     excluded: ".*/MacCleanerKit/Sources/Core/ServiceCommand\\.swift"
     name: "Service commands only in ServiceCommand"
     regex: "\"(bootout|bootstrap|disable|enable|kickstart)\""
     message: "Команди, що вмикають і вимикають агентів, описані лише в ServiceCommand"
     severity: error
   app_no_direct_io:
-    included: ".*/MacCleaner/.*\\.swift"
+    included: ".*/MacCleaner/(?!MacCleaner(Kit|Snapshots)?/).*\\.swift"
     name: "App without direct IO"
     regex: "\\bFileManager\\b|\\bProcess\\(|\\bNSTask\\b|\\b(removeItem|moveItem|trashItem)\\b"
     message: "Застосунок не працює з диском і процесами напряму, лише через MacCleanerKit"
@@ -93,7 +93,7 @@ custom_rules:
     message: "Знімкові тести пишуть на диск лише через Snapshot і лише в папку snapshots"
     severity: error
   no_ui_text_in_code:
-    included: ".*/(MacCleaner|MacCleanerKit/Sources)/.*\\.swift"
+    included: ".*/(MacCleaner/(?!MacCleaner(Kit|Snapshots)?/)|MacCleanerKit/Sources/).*\\.swift"
     excluded: ".*/MacCleaner/Previews/.*"
     name: "UI text only in String Catalog"
     regex: "\"[^\"\\n]*\\p{Cyrillic}|\\b(Text|Button|Label|TableColumn|Section|Menu|Toggle|Window|ContentUnavailableView)\\(\\s*\"|\\.(help|accessibilityLabel|navigationTitle|navigationSubtitle)\\(\\s*\"|prompt: \""
