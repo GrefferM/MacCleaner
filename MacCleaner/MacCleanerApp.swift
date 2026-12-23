@@ -47,6 +47,7 @@ struct MacCleanerApp: App {
         let monitor = MonitorController(load: LoadStore(monitor: LoadMonitor(runner: runner), volumes: files))
 
         store.restore(files: files)
+        LoginLaunch.turnOnOnce()
 
         _store = State(initialValue: store)
         _cleanup = State(initialValue: CleanupStore(scans: store, cleaner: cleaner, apps: WorkspaceApps()))

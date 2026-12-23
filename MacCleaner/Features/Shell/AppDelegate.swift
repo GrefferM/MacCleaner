@@ -12,6 +12,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
 
         onLaunch()
+
+        if LoginLaunch.isCurrentLaunch {
+            stayInMenuBar()
+        }
+    }
+
+    private func stayInMenuBar() {
+        NSApp.setActivationPolicy(.accessory)
+
+        DispatchQueue.main.async {
+            NSApp.windows.filter(MainWindow.owns).forEach { $0.close() }
+        }
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
