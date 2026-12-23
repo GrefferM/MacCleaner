@@ -44,6 +44,20 @@ struct ServiceSection: View {
 
                     Button(String(localized: .actionOpenLoginItems), action: actions.openLoginItems)
                         .controlSize(.small)
+                case .app:
+                    note(.serviceAppNote)
+
+                    QuitButton(
+                        name: finding.title,
+                        memory: finding.load?.memoryBytes ?? 0,
+                        isBusy: actions.busy == finding.id,
+                        onConfirm: { actions.toggle(finding) }
+                    )
+                    .disabled(actions.busy != nil)
+
+                    if let failure = actions.failures[finding.id] {
+                        SettingAlert(text: failure)
+                    }
                 }
             }
         }

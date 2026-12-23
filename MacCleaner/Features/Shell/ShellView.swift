@@ -167,6 +167,9 @@ struct ShellView: View {
         case .leftovers:
             LeftoversView(selection: $selectedFinding, onScan: scan)
                 .padding(Spacing.large)
+        case .memory:
+            MemoryView(selection: $selectedFinding, onScan: scan)
+                .padding(Spacing.large)
         case .system:
             SystemView(onScan: scan)
                 .padding(Spacing.large)

@@ -7,6 +7,7 @@ struct FindingTable: View {
         case background
         case installed
         case leftovers
+        case memory
     }
 
     let groups: [FindingGroup]
@@ -63,7 +64,7 @@ struct FindingTable: View {
                     self.isNarrow = isNarrow
                 }
                 .overlay(alignment: .topLeading) {
-                    if !searchedGroups.isEmpty {
+                    if columns != .memory, !searchedGroups.isEmpty {
                         MarkAllBox(title: String(localized: .markAll), findings: markable)
                             .frame(width: Self.headerMark.width, height: Self.headerMark.height)
                     }
@@ -93,6 +94,7 @@ struct FindingTable: View {
         case .background: backgroundTable
         case .installed: installedTable
         case .leftovers: leftoversTable
+        case .memory: memoryTable
         }
     }
 
@@ -204,6 +206,32 @@ struct FindingTable: View {
         .alternatingRowBackgrounds(.disabled)
     }
 
+    private var memoryTable: some View {
+        Table(rows, selection: $selection) {
+            nameColumn(.columnName, min: 160, ideal: 240)
+
+            if !isNarrow {
+                TableColumn(String(localized: .columnProcesses)) { row in
+                    DetailText(text: row.finding?.status)
+                        .rowToggle(row, action: toggle)
+                }
+                .width(84)
+            }
+
+            TableColumn(String(localized: .columnMemory)) { row in
+                Text(row.memory.memorySize)
+                    .monospacedDigit()
+                    .tone(.textPrimary)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+                    .rowToggle(row, action: toggle)
+            }
+            .width(96)
+
+            safetyColumn
+        }
+        .alternatingRowBackgrounds(.disabled)
+    }
+
     private var diskTable: some View {
         Table(rows, selection: $selection) {
             markColumn
@@ -227,7 +255,9 @@ struct FindingTable: View {
     }
 
     private func toggleMark() -> KeyPress.Result {
-        guard let finding = rows.first(where: { $0.id == selection })?.finding else { return .ignored }
+        guard columns != .memory,
+            let finding = rows.first(where: { $0.id == selection })?.finding
+        else { return .ignored }
 
         marks.toggle(finding)
 

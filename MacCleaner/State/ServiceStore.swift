@@ -10,18 +10,38 @@ final class ServiceStore {
 
     @ObservationIgnored private let scans: ScanStore
     @ObservationIgnored private let cleaner: any Cleaning
+    @ObservationIgnored private let apps: any RunningApps
 
-    init(scans: ScanStore, cleaner: any Cleaning) {
+    init(scans: ScanStore, cleaner: any Cleaning, apps: any RunningApps) {
         self.scans = scans
         self.cleaner = cleaner
+        self.apps = apps
     }
 
     func toggle(_ finding: Finding) async {
-        guard case let .agent(service) = finding.service, busy == nil else { return }
+        guard busy == nil else { return }
 
         busy = finding.id
         failures[finding.id] = nil
 
+        switch finding.service {
+        case let .agent(service): await toggle(service, of: finding)
+        case let .app(bundleID): await quit(bundleID, of: finding)
+        case .daemon, .loginItem, nil: break
+        }
+
+        await scans.refresh(finding.scanner)
+
+        busy = nil
+    }
+
+    private func quit(_ bundleID: String, of finding: Finding) async {
+        guard await !apps.quit(bundleID) else { return }
+
+        failures[finding.id] = String(localized: .serviceQuitRemains)
+    }
+
+    private func toggle(_ service: LaunchService, of finding: Finding) async {
         do {
             if finding.state == .disabled {
                 try await cleaner.enable(service)
@@ -33,9 +53,5 @@ final class ServiceStore {
         } catch {
             failures[finding.id] = error.localizedDescription
         }
-
-        await scans.refresh(finding.scanner)
-
-        busy = nil
     }
 }

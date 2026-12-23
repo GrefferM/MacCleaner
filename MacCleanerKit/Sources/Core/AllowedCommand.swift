@@ -16,6 +16,8 @@ public enum AllowedCommand: Hashable, Sendable {
     case launchctlSystemDisabled
     case processes
     case processTimes
+    case processTree
+    case processMemory
     case packages
     case packageInfo(PackageID)
     case packageFiles(PackageID)
@@ -35,8 +37,10 @@ public enum AllowedCommand: Hashable, Sendable {
             ToolPaths.inBinRoots("pip3") + ["/Library/Frameworks/Python.framework/Versions/Current/bin/pip3"]
         case .launchctlList, .launchctlDisabled, .launchctlSystemDisabled:
             ["/bin/launchctl"]
-        case .processes, .processTimes:
+        case .processes, .processTimes, .processTree:
             ["/bin/ps"]
+        case .processMemory:
+            ["/usr/bin/top"]
         case .packages, .packageInfo, .packageFiles:
             ["/usr/sbin/pkgutil"]
         case .spotlightStatus:
@@ -65,6 +69,8 @@ public enum AllowedCommand: Hashable, Sendable {
         case .launchctlSystemDisabled: ["print-disabled", "system"]
         case .processes: ["-axo", "pid=,%cpu=,rss=,comm="]
         case .processTimes: ["-axwwo", "pid=,time=,rss=,comm="]
+        case .processTree: ["-axwwo", "pid=,ppid=,rss=,comm="]
+        case .processMemory: ["-l", "1", "-stats", "pid,mem"]
         case .packages: ["--pkgs"]
         case let .packageInfo(id): ["--pkg-info-plist", id.value]
         case let .packageFiles(id): ["--files", id.value]
@@ -82,7 +88,8 @@ public enum AllowedCommand: Hashable, Sendable {
         case .brewCache: "brew"
         case .uvCache: "uv"
         case .launchctlList, .launchctlDisabled, .launchctlSystemDisabled: "launchctl"
-        case .processes, .processTimes: "ps"
+        case .processes, .processTimes, .processTree: "ps"
+        case .processMemory: "top"
         case .packages, .packageInfo, .packageFiles: "pkgutil"
         case .spotlightStatus: "mdutil"
         }

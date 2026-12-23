@@ -53,4 +53,34 @@ struct ServiceSnapshots {
 
         try await Snapshot.record("service-inspectors", size: Self.size, isWindowed: false, content: view)
     }
+
+    @Test func runningApp() async throws {
+        let finding = Finding(
+            id: "memory.chat",
+            scanner: .memory,
+            group: "a",
+            title: "Safari",
+            summary: "Програма разом з усіма своїми помічниками.",
+            paths: [URL(filePath: "/Applications/Safari.app")],
+            load: Load(memoryBytes: 1_650_000_000),
+            facts: [
+                FactSection("Скільки", [Fact("Пам'ять", "1,54 ГБ"), Fact("Процесів", "24")]),
+                FactSection("Що всередині", [Fact("WebContent × 5", "1,2 ГБ"), Fact("Safari", "210 МБ")]),
+            ],
+            owner: .apps([Owner.App(name: "Safari", bundleID: "com.apple.Safari")]),
+            service: .app(bundleID: "com.apple.Safari"),
+            proposal: SafetyProposal(.review, because: "a")
+        )
+
+        let view = InspectorPane {
+            FindingInspector(finding: finding, symbol: "memorychip", onReveal: {}, onCopy: {})
+        }
+
+        try await Snapshot.record(
+            "service-running-app",
+            size: CGSize(width: 320, height: 560),
+            isWindowed: false,
+            content: view
+        )
+    }
 }

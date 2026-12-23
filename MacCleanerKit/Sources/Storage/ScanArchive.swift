@@ -26,7 +26,7 @@ public struct ScanArchive: Codable, Sendable {
     }
 
     public func missing(in files: any FileReading) -> Set<Finding.ID> {
-        let leaves = findings.flatMap { $0.children ?? [$0] }
+        let leaves = findings.filter { $0.scanner != .memory }.flatMap { $0.children ?? [$0] }
 
         let gone = leaves.filter { finding in
             !finding.paths.isEmpty && finding.paths.allSatisfy { files.identity(of: $0) == nil }

@@ -6,6 +6,7 @@ import ScannerBackground
 import ScannerDisk
 import ScannerInstalled
 import ScannerLeftovers
+import ScannerMemory
 import ScannerSystem
 import Testing
 
@@ -174,6 +175,7 @@ struct RealScanSnapshots {
             let command = switch finding.service {
             case let .agent(service), let .daemon(service): ServiceCommand.disable(service).commandLine
             case .loginItem: "login item"
+            case .app: "app"
             case nil: "-"
             }
 
@@ -221,6 +223,19 @@ struct RealScanSnapshots {
         }
 
         try Snapshot.record(lines.joined(separator: "\n"), name: "real-journal")
+    }
+
+    @Test(.enabled(if: isOn))
+    func memory() async throws {
+        let scanner = MemoryScanner(runner: ProcessRunner(files: ReadOnlyFS()), apps: WorkspaceAppLookup())
+        let findings = try await collect(scanner)
+        let lines = findings.map { "\($0.group)\t\($0.title)\t\($0.load?.memoryBytes ?? 0)\t\($0.status ?? "")" }
+
+        try Snapshot.record(lines.joined(separator: "\n"), name: "real-memory")
+
+        let shell = ShellFixture.shell(.memory, scanners: [StubScanner(id: .memory, findings: findings)])
+
+        try await Snapshot.record("real-memory", settle: .seconds(3), content: shell)
     }
 
     @Test(.enabled(if: isOn))

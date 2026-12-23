@@ -55,6 +55,13 @@ struct FindingTableRow: Identifiable {
         }
     }
 
+    var memory: Int64 {
+        switch content {
+        case let .group(group): group.findings.memoryBytes
+        case let .finding(finding), let .context(finding, _): finding.load?.memoryBytes ?? 0
+        }
+    }
+
     var reclaimable: Int64? {
         switch content {
         case let .group(group):

@@ -9,6 +9,7 @@ extension Finding {
 extension Sequence<Finding> {
     var reclaimableBytes: Int64 { reduce(0) { $0 + $1.reclaimableBytes } }
     var unassessedBytes: Int64 { reduce(0) { $0 + $1.unassessedBytes } }
+    var memoryBytes: Int64 { reduce(0) { $0 + ($1.load?.memoryBytes ?? 0) } }
     var leaves: [Finding] { flatMap { $0.children ?? [$0] } }
     var byReclaimable: [Finding] { sorted { $0.rank > $1.rank } }
 

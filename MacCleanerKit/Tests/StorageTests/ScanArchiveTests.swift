@@ -10,11 +10,12 @@ struct ScanArchiveTests {
         _ id: String,
         paths: [URL] = [],
         removal: Removal = .trash,
-        children: [Finding]? = nil
+        children: [Finding]? = nil,
+        scanner: ScannerID = .disk
     ) -> Finding {
         Finding(
             id: id,
-            scanner: .disk,
+            scanner: scanner,
             group: "g",
             title: id,
             summary: "s",
@@ -80,5 +81,12 @@ struct ScanArchiveTests {
         ]
 
         #expect(archive(findings).missing(in: ReadOnlyFS()) == ["gone"])
+    }
+
+    @Test func processesAreNotLostFiles() {
+        let gone = [folder.appending(path: "gone")]
+        let archive = archive([finding("file", paths: gone), finding("process", paths: gone, scanner: .memory)])
+
+        #expect(archive.missing(in: ReadOnlyFS()) == ["file"])
     }
 }

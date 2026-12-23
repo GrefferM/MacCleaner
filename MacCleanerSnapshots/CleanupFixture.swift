@@ -18,7 +18,7 @@ struct CleanupFixture {
         )
         cleanup = CleanupStore(scans: store, cleaner: cleaner, apps: StubApps())
         history = HistoryStore(cleaner: cleaner)
-        services = ServiceStore(scans: store, cleaner: cleaner)
+        services = ServiceStore(scans: store, cleaner: cleaner, apps: StubApps())
 
         store.scan([.disk])
 

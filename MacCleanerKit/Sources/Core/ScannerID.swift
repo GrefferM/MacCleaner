@@ -3,5 +3,6 @@ public enum ScannerID: CaseIterable, Codable, Sendable {
     case installed
     case leftovers
     case background
+    case memory
     case system
 }

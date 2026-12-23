@@ -5,6 +5,7 @@ import ScannerBackground
 import ScannerDisk
 import ScannerInstalled
 import ScannerLeftovers
+import ScannerMemory
 import ScannerSystem
 import Storage
 import SwiftUI
@@ -37,6 +38,7 @@ struct MacCleanerApp: App {
                 InstalledScanner(files: files, runner: runner),
                 LeftoversScanner(files: files, runner: runner, apps: LaunchServicesLookup()),
                 BackgroundScanner(files: files, runner: runner),
+                MemoryScanner(runner: runner, apps: WorkspaceAppLookup()),
                 SystemScanner(files: files, runner: runner),
             ],
             access: FullDiskAccess(files: files),
@@ -52,7 +54,7 @@ struct MacCleanerApp: App {
         _store = State(initialValue: store)
         _cleanup = State(initialValue: CleanupStore(scans: store, cleaner: cleaner, apps: WorkspaceApps()))
         _history = State(initialValue: HistoryStore(cleaner: cleaner))
-        _services = State(initialValue: ServiceStore(scans: store, cleaner: cleaner))
+        _services = State(initialValue: ServiceStore(scans: store, cleaner: cleaner, apps: WorkspaceApps()))
         _monitor = State(initialValue: monitor)
         delegate.onLaunch = monitor.start
     }

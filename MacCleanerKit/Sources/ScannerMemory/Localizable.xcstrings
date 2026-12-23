@@ -1,0 +1,182 @@
+{
+  "sourceLanguage": "uk",
+  "strings": {
+    "memory.app.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрити можна, коли програма не потрібна. Незбережене вона запропонує зберегти."
+          }
+        }
+      }
+    },
+    "memory.app.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програма разом з усіма своїми помічниками: вікнами, вкладками, інструментами й віртуальними машинами."
+          }
+        }
+      }
+    },
+    "memory.background.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Від неї може залежати інша програма. Закрий її у власному меню або вимкни автозапуск на екрані «Фон»."
+          }
+        }
+      }
+    },
+    "memory.background.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Працює без вікна: службова програма або інструмент, запущений окремо."
+          }
+        }
+      }
+    },
+    "memory.fact.memory": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пам'ять"
+          }
+        }
+      }
+    },
+    "memory.fact.processes": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Процесів"
+          }
+        }
+      }
+    },
+    "memory.facts.amount": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скільки"
+          }
+        }
+      }
+    },
+    "memory.facts.inside": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Що всередині"
+          }
+        }
+      }
+    },
+    "memory.group.apps": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програми"
+          }
+        }
+      }
+    },
+    "memory.group.background": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фонові програми"
+          }
+        }
+      }
+    },
+    "memory.group.system": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS"
+          }
+        }
+      }
+    },
+    "memory.rest.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дрібні служби macOS, кожна з яких тримає менше ніж 50 МБ."
+          }
+        }
+      }
+    },
+    "memory.rest.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Решта macOS"
+          }
+        }
+      }
+    },
+    "memory.self.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Це сам Mac Cleaner. Закрити його можна з меню в рядку меню."
+          }
+        }
+      }
+    },
+    "memory.system.safety": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без цього macOS не працює або одразу запустить його знову."
+          }
+        }
+      }
+    },
+    "memory.system.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Частина macOS. Пам'ять вона забирає й віддає сама."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

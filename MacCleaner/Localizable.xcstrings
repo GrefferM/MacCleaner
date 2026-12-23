@@ -1405,6 +1405,17 @@
         }
       }
     },
+    "column.memory": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пам'ять"
+          }
+        }
+      }
+    },
     "column.name": {
       "extractionState": "manual",
       "localizations": {
@@ -1423,6 +1434,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Джерело"
+          }
+        }
+      }
+    },
+    "column.processes": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Процесів"
           }
         }
       }
@@ -2386,6 +2408,39 @@
         }
       }
     },
+    "memory.metric.swap": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "скинуто на диск"
+          }
+        }
+      }
+    },
+    "memory.metric.used": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "зайнято з %1$(total)@"
+          }
+        }
+      }
+    },
+    "memory.nothing.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося прочитати список процесів."
+          }
+        }
+      }
+    },
     "menu.clean": {
       "extractionState": "manual",
       "localizations": {
@@ -2623,7 +2678,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "П'ять сканерів прочитають диск, встановлене, залишки, фонові агенти й системні налаштування. Нічого не змінюється: це лише звіт."
+            "value": "Шість сканерів прочитають диск, встановлене, залишки, фонові агенти, пам'ять і системні налаштування. Нічого не змінюється: це лише звіт."
           }
         }
       }
@@ -2949,6 +3004,17 @@
         }
       }
     },
+    "result.memory": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "зайнято програмами"
+          }
+        }
+      }
+    },
     "result.reclaimable": {
       "extractionState": "manual",
       "localizations": {
@@ -3191,6 +3257,39 @@
         }
       }
     },
+    "screen.memory.caption": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "хто її займає"
+          }
+        }
+      }
+    },
+    "screen.memory.summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хто займає оперативну пам'ять: кожна програма разом з усіма своїми помічниками."
+          }
+        }
+      }
+    },
+    "screen.memory.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пам'ять"
+          }
+        }
+      }
+    },
     "screen.overview.summary": {
       "extractionState": "manual",
       "localizations": {
@@ -3286,6 +3385,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Запускається сам. Якщо вимкнути, зупиниться зараз і не запуститься після входу в систему. Пароль не потрібен."
+          }
+        }
+      }
+    },
+    "service.app.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програма закриється так само, як через ⌘Q."
           }
         }
       }
@@ -3407,6 +3517,61 @@
           "stringUnit": {
             "state": "translated",
             "value": "Об'єктами входу керує macOS. Вимкнути можна в Системних налаштуваннях."
+          }
+        }
+      }
+    },
+    "service.quit": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрити"
+          }
+        }
+      }
+    },
+    "service.quit.ask": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрити програму…"
+          }
+        }
+      }
+    },
+    "service.quit.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звільниться приблизно %1$(memory)@. Якщо є незбережене, програма спершу запитає."
+          }
+        }
+      }
+    },
+    "service.quit.remains": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програма ще працює. Можливо, вона питає про незбережене: перевір її вікно."
+          }
+        }
+      }
+    },
+    "service.quit.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрити «%1$(name)@»?"
           }
         }
       }
