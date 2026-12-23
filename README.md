@@ -58,7 +58,7 @@ Swift 6 with strict concurrency, SwiftUI and AppKit, Swift Testing, SwiftLint. N
 - `MacCleaner` - the app: screens, state, components, theme.
 - `MacCleanerKit` - a local package with all the logic: `Core`, `Inventory`, six independent scanners, `Cleanup`, `Storage` and `Monitor`.
 - `MacCleanerSnapshots` - tests that render the screens to images.
-- `.github/workflows/ci.yml` - CI: SwiftLint, logic tests and a build on every push to `main` and every pull request.
+- `.github/workflows` - `ci.yml` runs SwiftLint, logic tests and a build on every push to `main` and every pull request; `release.yml` builds the installer and attaches it to a release.
 
 The documents are in Ukrainian:
 
@@ -68,7 +68,17 @@ The documents are in Ukrainian:
 - [DESIGN.md](docs/DESIGN.md) - tokens, components, motion.
 - [DEVELOPMENT.md](docs/DEVELOPMENT.md) - build settings, signing, tests.
 
-## Running it
+## Installing it
+
+macOS 27 on Apple silicon.
+
+1. Download `MacCleaner-<version>.dmg` from [Releases](https://github.com/GrefferM/MacCleaner/releases) and drag Mac Cleaner to Applications.
+2. The app is not notarized by Apple, so macOS blocks the first launch. Allow it in System Settings → Privacy & Security → Open Anyway.
+3. For a full scan give it Full Disk Access in the same section. After an update macOS may ask for it again.
+
+GitHub Actions builds the installer from the code of the release.
+
+## Building it
 
 macOS 27, Xcode 27 and SwiftLint (`brew install swiftlint`).
 
@@ -79,7 +89,7 @@ echo "DEVELOPMENT_TEAM = <your Apple team id>" > Config/Signing.local.xcconfig
 open MacCleaner.xcodeproj
 ```
 
-Run the `MacCleaner` scheme. For a full scan give the app Full Disk Access in System Settings. There is no ready build: the app is not notarized by Apple.
+Run the `MacCleaner` scheme.
 
 ```sh
 swift test --package-path MacCleanerKit
