@@ -1,78 +1,90 @@
 # Mac Cleaner
 
-Застосунок для macOS, який показує, що забиває Mac розробника, і допомагає це прибрати. Знає сучасні інструменти: Docker, node_modules, JetBrains, Xcode, Homebrew, npm, pip, uv, Go, ШІ-агентів.
+[![CI](https://github.com/GrefferM/MacCleaner/actions/workflows/ci.yml/badge.svg)](https://github.com/GrefferM/MacCleaner/actions/workflows/ci.yml)
+[![license](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
+[![version](https://img.shields.io/github/v/release/GrefferM/MacCleaner?label=version)](https://github.com/GrefferM/MacCleaner/releases)
+
+A macOS app that shows what fills a developer's Mac and helps to clear it. It knows the tools ordinary cleaners miss: Docker, node_modules, JetBrains IDEs, Xcode, Homebrew, npm, pip, uv, Go and AI agents. Every finding says what it is, where it came from, how much it weighs and how safe it is to touch.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.png">
-  <img src="docs/images/overview-light.png" alt="Огляд: скільки місця можна звільнити й чим зайнятий диск">
+  <img src="docs/images/overview-light.png" alt="Overview: how much space can be freed and what fills the disk">
 </picture>
 
-## Що вміє
+The interface is in Ukrainian. The data in the pictures is made up.
 
-| Екран | Що показує |
+## What it does
+
+| Screen | What it shows |
 | --- | --- |
-| Диск | Кеші, Docker, node_modules, версії IDE, симулятори Xcode, ШІ-агенти, великі файли |
-| Встановлене | Програми, пакети менеджерів і все, що ставилось повз них |
-| Залишки | Дані видалених програм, биті посилання, осиротілі конфіги, дублікати |
-| Фон | Автозапуск, launch-агенти й демони |
-| Пам'ять | Хто тримає оперативну пам'ять, разом із помічниками |
-| Система | Siri, Apple Intelligence, Spotlight, аналітика |
-| Звіт, Історія | Усі знахідки з експортом у Markdown і JSON; що прибрано й повернення назад |
+| Disk | Caches, Docker, node_modules, IDE versions, Xcode simulators, AI agents, large files |
+| Installed | Apps, packages of every manager, and tools installed around them |
+| Leftovers | Data of removed apps, broken links, orphaned configs, duplicate apps |
+| Background | Login items, launch agents and daemons: who put them there and whether they run |
+| Memory | Who holds RAM, helpers counted with their app |
+| System | Siri, Apple Intelligence, Spotlight, analytics, compared with what really runs |
+| Report | Every finding in one table, exported to Markdown or JSON |
+| History | What was cleaned, with a way back |
 
-Кожен рядок пояснює, що це, звідки взялось і чи безпечно чіпати.
+![Disk: findings by category and the selected one explained](docs/images/disk.png)
 
-![Диск: знахідки за категоріями й пояснення вибраної](docs/images/disk.png)
+### Desktop monitor
 
-### Віджет на робочому столі
-
-Процесор, пам'ять, диск і програми, що навантажують найбільше. Оновлюється щосекунди й стає в сітку системних віджетів. Швидкі дії є в рядку меню.
+CPU, memory, disk and the apps that load the Mac most, refreshed every second. It snaps to the grid of the system widgets. Quick actions live in the menu bar.
 
 <p align="center">
-  <img src="docs/images/monitor.png" width="400" alt="Віджет: навантаження процесора, пам'яті й диска">
+  <img src="docs/images/monitor.png" width="400" alt="Desktop monitor with CPU, memory and disk load">
 </p>
 
-## Безпека
+## Safety
 
-- Сканування лише читає.
-- Кожна знахідка має рівень: «Безпечно», «Перевір», «Ризиковано», «Не чіпати». Невідоме й системне типово не чіпається.
-- Перед дією видно точний список, і вона чекає підтвердження.
-- Файли йдуть у Кошик, агенти вимикаються, а не стираються. Незворотні команди показано окремо.
+- Scanning only reads: scanners reach the disk through a protocol that has no way to write.
+- Every finding is rated Safe, Review, Risky or Protected. Anything unknown or owned by the system is Protected.
+- Nothing is removed without a confirmed list of exact paths and commands.
+- Files go to the Trash, launch agents are switched off rather than erased. Commands that cannot be undone are shown apart, with their exact text.
+- Each action is written to a journal first, and each path is checked again right before it moves.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/cleanup-dark.png">
-  <img src="docs/images/cleanup-light.png" alt="Підтвердження: що саме піде в Кошик">
+  <img src="docs/images/cleanup-light.png" alt="Confirmation: what exactly goes to the Trash">
 </picture>
 
-Як це забезпечено в коді: [docs/SAFETY.md](docs/SAFETY.md).
+## Built with
 
-## Збірка
+Swift 6 with strict concurrency, SwiftUI and AppKit, Swift Testing, SwiftLint. No third-party dependencies.
 
-Потрібні macOS 27, Xcode 27.3 і SwiftLint (`brew install swiftlint`).
+## How it is laid out
+
+- `MacCleaner` - the app: screens, state, components, theme.
+- `MacCleanerKit` - a local package with all the logic: `Core`, `Inventory`, six independent scanners, `Cleanup`, `Storage` and `Monitor`.
+- `MacCleanerSnapshots` - tests that render the screens to images.
+- `.github/workflows/ci.yml` - CI: SwiftLint, logic tests and a build on every push to `main` and every pull request.
+
+The documents are in Ukrainian:
+
+- [ARCHITECTURE.md](docs/ARCHITECTURE.md) - modules, dependencies, scanners, state.
+- [SAFETY.md](docs/SAFETY.md) - safety levels, checks and every command the app may run.
+- [CONVENTIONS.md](docs/CONVENTIONS.md) - how the code is written.
+- [DESIGN.md](docs/DESIGN.md) - tokens, components, motion.
+- [DEVELOPMENT.md](docs/DEVELOPMENT.md) - build settings, signing, tests.
+
+## Running it
+
+macOS 27, Xcode 27 and SwiftLint (`brew install swiftlint`).
 
 ```sh
-git clone https://github.com/GrefferM/Mac-Cleaner.git
-cd Mac-Cleaner
+git clone https://github.com/GrefferM/MacCleaner.git
+cd MacCleaner
+echo "DEVELOPMENT_TEAM = <your Apple team id>" > Config/Signing.local.xcconfig
 open MacCleaner.xcodeproj
 ```
 
-Створи `Config/Signing.local.xcconfig` з рядком `DEVELOPMENT_TEAM = <твоя команда Apple>` і запусти. Файл не потрапляє в git. Щоб сканер бачив усе, дай застосунку «Повний доступ до диска» в Системних параметрах.
+Run the `MacCleaner` scheme. For a full scan give the app Full Disk Access in System Settings. There is no ready build: the app is not notarized by Apple.
 
-Тести логіки: `swift test --package-path MacCleanerKit`.
+```sh
+swift test --package-path MacCleanerKit
+```
 
-## Будова
+## Licence
 
-Застосунок на SwiftUI тонкий, уся логіка в локальному пакеті `MacCleanerKit`: спільне ядро, шість незалежних сканерів, очищення, монітор.
-
-| Документ | Про що |
-| --- | --- |
-| [ARCHITECTURE](docs/ARCHITECTURE.md) | Модулі, залежності, сканери, стан |
-| [SAFETY](docs/SAFETY.md) | Рівні, перевірки, дозволені команди |
-| [CONVENTIONS](docs/CONVENTIONS.md) | Правила коду |
-| [DESIGN](docs/DESIGN.md) | Токени, компоненти, рух |
-| [DEVELOPMENT](docs/DEVELOPMENT.md) | Налаштування збірки, підпис, тести |
-
-## Ліцензія
-
-Copyright 2026 Mykhailo Biloshkurskyi.
-
-Ліцензія Apache 2.0, див. [LICENSE](LICENSE).
+Copyright © 2026 Mykhailo Biloshkurskyi. Licensed under the Apache License, Version 2.0 - see [LICENSE](LICENSE) and [NOTICE](NOTICE).
