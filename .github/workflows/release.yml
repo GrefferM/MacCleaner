@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+jobs:
+  installer:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Build
+        run: >
+          xcodebuild build -quiet
+          -project MacCleaner.xcodeproj
+          -scheme MacCleaner
+          -configuration Release
+          -destination 'generic/platform=macOS'
+          -derivedDataPath build
+          CODE_SIGN_STYLE=Manual
+          CODE_SIGN_IDENTITY=-
+          DEVELOPMENT_TEAM=
+
+      - name: Check
+        run: |
+          app="build/Build/Products/Release/Mac Cleaner.app"
+          codesign --verify --deep --strict "$app"
+          test "v$(defaults read "$PWD/$app/Contents/Info" CFBundleShortVersionString)" = "$TAG"
+
+      - name: Installer
+        run: |
+          mkdir installer
+          cp -R "build/Build/Products/Release/Mac Cleaner.app" installer/
+          ln -s /Applications installer/Applications
+          hdiutil create -volname "Mac Cleaner" -srcfolder installer -format UDZO "MacCleaner-${TAG#v}.dmg"
+
+      - name: Attach
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" "MacCleaner-${TAG#v}.dmg" --clobber
