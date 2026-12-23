@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import TestSupport
 
 enum SampleMac {
     static let home = URL(filePath: "/Users/developer")
@@ -55,7 +56,7 @@ enum SampleMac {
     }
 
     private static func lines(_ name: String) throws -> [String] {
-        let text = try #require(String(bytes: try Fixture.data(name, "txt"), encoding: .utf8))
+        let text = try #require(String(bytes: try Bundle.module.fixture(name, "txt"), encoding: .utf8))
 
         return text.split(separator: "\n").map(String.init).filter { !$0.isEmpty }
     }

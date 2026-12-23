@@ -2,6 +2,7 @@ import Core
 import Foundation
 @testable import ScannerDisk
 import Testing
+import TestSupport
 
 struct DockerFindingsTests {
     private let home = URL(filePath: "/Users/test")
@@ -26,7 +27,7 @@ struct DockerFindingsTests {
     }
 
     private func usage() throws -> Result<Data, CommandError> {
-        .success(try Fixture.data("docker-system-df", "jsonl"))
+        .success(try Bundle.module.fixture("docker-system-df", "jsonl"))
     }
 
     @Test func runningDockerNestsUsageUnderDiskImage() async throws {

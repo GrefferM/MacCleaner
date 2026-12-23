@@ -2,6 +2,7 @@ import Core
 import Foundation
 @testable import ScannerInstalled
 import Testing
+import TestSupport
 
 struct UvFindingsTests {
     private static let home = URL(filePath: "/Users/developer")

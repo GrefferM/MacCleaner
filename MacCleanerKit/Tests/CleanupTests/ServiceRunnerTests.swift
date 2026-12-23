@@ -2,6 +2,7 @@
 import Core
 import Foundation
 import Testing
+import TestSupport
 
 struct ServiceRunnerTests {
     private static let label = "com.vendor.agent"

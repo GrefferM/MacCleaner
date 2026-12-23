@@ -2,6 +2,7 @@ import Core
 import Foundation
 @testable import ScannerSystem
 import Testing
+import TestSupport
 
 struct SystemFindingsTests {
     private static let home = URL(filePath: "/Users/developer")

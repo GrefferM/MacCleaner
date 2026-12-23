@@ -18,11 +18,7 @@ struct PackageCaches: Sendable {
     }
 
     private func reported(by command: AllowedCommand) async -> [ReportedCache] {
-        guard let output = try? await runner.run(command),
-            let text = String(bytes: output.stdout, encoding: .utf8)
-        else { return [] }
-
-        return text.split(whereSeparator: \.isNewline).compactMap { line in
+        await runner.text(command).split(whereSeparator: \.isNewline).compactMap { line in
             let path = line.trimmingCharacters(in: .whitespaces)
 
             guard path.hasPrefix("/") else { return nil }

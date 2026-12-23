@@ -3,6 +3,7 @@ import Foundation
 import Inventory
 @testable import ScannerInstalled
 import Testing
+import TestSupport
 
 struct HomebrewFindingsTests {
     private static let home = URL(filePath: "/Users/developer")
@@ -18,7 +19,7 @@ struct HomebrewFindingsTests {
     private func files() throws -> StubFiles {
         var sizes: [URL: Int64] = [:]
         var files: [URL: Data] = [:]
-        let lines = try #require(String(bytes: try Fixture.data("cellar", "txt"), encoding: .utf8))
+        let lines = try #require(String(bytes: try Bundle.module.fixture("cellar", "txt"), encoding: .utf8))
 
         for line in lines.split(separator: "\n") {
             let columns = line.split(separator: "\t").map(String.init)
@@ -27,7 +28,7 @@ struct HomebrewFindingsTests {
 
             sizes[version] = 1_000_000
             files[version.appending(path: "INSTALL_RECEIPT.json")] = isMediaKit
-                ? try Fixture.data("mediakit", "json")
+                ? try Bundle.module.fixture("mediakit", "json")
                 : try receipt(onRequest: columns[2] == "true", time: 1_790_000_000)
         }
 
@@ -39,7 +40,7 @@ struct HomebrewFindingsTests {
 
         sizes[Self.caskroom.appending(path: "opendesk/26.8.2")] = 10_000
         files[Self.caskroom.appending(path: "opendesk/.metadata/INSTALL_RECEIPT.json")] =
-            try Fixture.data("opendesk", "json")
+            try Bundle.module.fixture("opendesk", "json")
         sizes[Self.office] = 900_000_000
         files[Self.office.appending(path: "Contents/Info.plist")] = try PropertyListSerialization.data(
             fromPropertyList: ["CFBundleIdentifier": "org.opendesk.script"],

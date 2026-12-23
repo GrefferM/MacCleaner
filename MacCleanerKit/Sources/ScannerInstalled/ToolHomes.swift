@@ -47,7 +47,7 @@ struct ToolHomes {
 
     private func appNames() -> Set<String> {
         Set(AppBundles.all(files: files, home: home).flatMap { app in
-            let id = AppBundles.info(of: app, files: files)?["CFBundleIdentifier"] as? String ?? ""
+            let id = AppBundles.identifier(of: app, files: files) ?? ""
 
             return [AppBundles.name(of: app), String(id.split(separator: ".").last ?? "")]
                 .map(ToolHome.normalized)

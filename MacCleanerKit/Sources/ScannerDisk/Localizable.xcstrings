@@ -1123,28 +1123,6 @@
         }
       }
     },
-    "fact.reclaimable": {
-      "extractionState": "manual",
-      "localizations": {
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Можна звільнити"
-          }
-        }
-      }
-    },
-    "fact.size": {
-      "extractionState": "manual",
-      "localizations": {
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Займає"
-          }
-        }
-      }
-    },
     "fact.source": {
       "extractionState": "manual",
       "localizations": {
@@ -1185,17 +1163,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Версія"
-          }
-        }
-      }
-    },
-    "facts.amount": {
-      "extractionState": "manual",
-      "localizations": {
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скільки"
           }
         }
       }

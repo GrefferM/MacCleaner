@@ -26,7 +26,7 @@ enum JetBrainsApps {
 
         return JetBrainsApp(
             name: AppBundles.name(of: url),
-            bundleID: AppBundles.info(of: url, files: files)?["CFBundleIdentifier"] as? String ?? "",
+            bundleID: AppBundles.identifier(of: url, files: files) ?? "",
             dataDirectory: directory,
             version: info["version"] as? String ?? version(of: directory) ?? ""
         )

@@ -32,7 +32,7 @@ struct MissingAppFindings: Sendable {
 
     private func installedNames() -> Set<String> {
         Set(AppBundles.all(files: files, home: home).flatMap { app in
-            let identifier = AppBundles.info(of: app, files: files)?["CFBundleIdentifier"] as? String
+            let identifier = AppBundles.identifier(of: app, files: files)
 
             return BundleIdentifier.words(AppBundles.name(of: app)) + [identifier.map(BundleIdentifier.organization)]
                 .compactMap(\.self)

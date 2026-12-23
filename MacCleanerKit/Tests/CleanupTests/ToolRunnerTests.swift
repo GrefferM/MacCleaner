@@ -2,6 +2,7 @@
 import Core
 import Foundation
 import Testing
+import TestSupport
 
 struct ToolRunnerTests {
     private func run(_ process: StubProcess, sizes: [Int64] = [100]) async throws -> Int64? {

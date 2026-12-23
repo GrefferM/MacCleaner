@@ -2,6 +2,7 @@
 import Core
 import Foundation
 import Testing
+import TestSupport
 
 struct PathGuardTests {
     private func obstacle(_ path: String, in home: URL) -> CleanupObstacle? {

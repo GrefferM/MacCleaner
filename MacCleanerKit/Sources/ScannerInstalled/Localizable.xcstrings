@@ -430,17 +430,6 @@
         }
       }
     },
-    "installed.fact.reclaimable": {
-      "extractionState": "manual",
-      "localizations": {
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Можна звільнити"
-          }
-        }
-      }
-    },
     "installed.fact.required.by": {
       "extractionState": "manual",
       "localizations": {
@@ -463,17 +452,6 @@
         }
       }
     },
-    "installed.fact.size": {
-      "extractionState": "manual",
-      "localizations": {
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Займає"
-          }
-        }
-      }
-    },
     "installed.fact.source": {
       "extractionState": "manual",
       "localizations": {
@@ -492,17 +470,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Версія"
-          }
-        }
-      }
-    },
-    "installed.facts.amount": {
-      "extractionState": "manual",
-      "localizations": {
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скільки"
           }
         }
       }

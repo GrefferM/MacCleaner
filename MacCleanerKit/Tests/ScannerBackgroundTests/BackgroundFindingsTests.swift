@@ -2,6 +2,7 @@ import Core
 import Foundation
 @testable import ScannerBackground
 import Testing
+import TestSupport
 
 struct BackgroundFindingsTests {
     private static let home = URL(filePath: "/Users/developer")
@@ -19,7 +20,7 @@ struct BackgroundFindingsTests {
     ]
 
     private func text(_ name: String) throws -> String {
-        try #require(String(bytes: try Fixture.data(name, "txt"), encoding: .utf8))
+        try #require(String(bytes: try Bundle.module.fixture(name, "txt"), encoding: .utf8))
     }
 
     private func plist(_ value: [String: Any]) throws -> Data {

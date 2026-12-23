@@ -2,6 +2,7 @@
 import Core
 import Foundation
 import Testing
+import TestSupport
 
 struct CleanupPlannerTests {
     private func plan(_ findings: [Finding], home: URL) async throws -> CleanupPlan {

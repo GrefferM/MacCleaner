@@ -2,6 +2,7 @@ import Core
 import Foundation
 @testable import ScannerInstalled
 import Testing
+import TestSupport
 
 struct AppDataFinderTests {
     private static let home = URL(filePath: "/Users/developer")
@@ -108,7 +109,7 @@ struct AppDataFinderTests {
     @Test func linksIntoAppGoWithIt() async throws {
         let links = try #require(try await found()["Orbita"])
 
-        #expect(Set(links.map(\.url.lastPathComponent)) == ["Plan Editor.app", "orbita-cli"])
+        #expect(Set(links.map(\.url.lastPathComponent)) == ["Plan Editor.app", "orbita-cli", "Orbita"])
         #expect(links.allSatisfy { $0.safety == .safe })
     }
 

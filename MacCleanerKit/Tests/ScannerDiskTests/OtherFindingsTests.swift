@@ -2,12 +2,13 @@ import Core
 import Foundation
 @testable import ScannerDisk
 import Testing
+import TestSupport
 
 struct OtherFindingsTests {
     private static let home = URL(filePath: "/Users/developer")
 
     private func files() throws -> StubFiles {
-        let text = try #require(String(bytes: try Fixture.data("large-files", "txt"), encoding: .utf8))
+        let text = try #require(String(bytes: try Bundle.module.fixture("large-files", "txt"), encoding: .utf8))
 
         var sizes: [URL: Int64] = Dictionary(
             uniqueKeysWithValues: text.split(separator: "\n").map { line in

@@ -33,26 +33,27 @@ let package = Package(
             dependencies: ["Core", "Inventory"],
             resources: [.process("Localizable.xcstrings")]
         ),
-        .testTarget(name: "CoreTests", dependencies: ["Core"]),
-        .testTarget(name: "CleanupTests", dependencies: ["Cleanup"]),
-        .testTarget(name: "StorageTests", dependencies: ["Storage"]),
-        .testTarget(name: "MonitorTests", dependencies: ["Monitor"]),
+        .target(name: "TestSupport", dependencies: ["Core"], path: "Tests/TestSupport"),
+        .testTarget(name: "CoreTests", dependencies: ["Core", "TestSupport"]),
+        .testTarget(name: "CleanupTests", dependencies: ["Cleanup", "TestSupport"]),
+        .testTarget(name: "StorageTests", dependencies: ["Storage", "TestSupport"]),
+        .testTarget(name: "MonitorTests", dependencies: ["Monitor", "TestSupport"]),
         .testTarget(
             name: "ScannerBackgroundTests",
-            dependencies: ["ScannerBackground"],
+            dependencies: ["ScannerBackground", "TestSupport"],
             resources: [.copy("Fixtures")]
         ),
-        .testTarget(name: "ScannerMemoryTests", dependencies: ["ScannerMemory"]),
-        .testTarget(name: "ScannerSystemTests", dependencies: ["ScannerSystem"]),
-        .testTarget(name: "ScannerLeftoversTests", dependencies: ["ScannerLeftovers", "Inventory"]),
+        .testTarget(name: "ScannerMemoryTests", dependencies: ["ScannerMemory", "TestSupport"]),
+        .testTarget(name: "ScannerSystemTests", dependencies: ["ScannerSystem", "TestSupport"]),
+        .testTarget(name: "ScannerLeftoversTests", dependencies: ["ScannerLeftovers", "Inventory", "TestSupport"]),
         .testTarget(
             name: "ScannerInstalledTests",
-            dependencies: ["ScannerInstalled", "Inventory"],
+            dependencies: ["ScannerInstalled", "Inventory", "TestSupport"],
             resources: [.copy("Fixtures")]
         ),
         .testTarget(
             name: "ScannerDiskTests",
-            dependencies: ["ScannerDisk"],
+            dependencies: ["ScannerDisk", "TestSupport"],
             resources: [.copy("Fixtures")]
         ),
     ]

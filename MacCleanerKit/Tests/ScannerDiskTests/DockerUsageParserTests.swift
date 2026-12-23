@@ -1,10 +1,11 @@
 import Foundation
 @testable import ScannerDisk
 import Testing
+import TestSupport
 
 struct DockerUsageParserTests {
     private func fixture() throws -> Data {
-        try Fixture.data("docker-system-df", "jsonl")
+        try Bundle.module.fixture("docker-system-df", "jsonl")
     }
 
     @Test func parsesUsage() throws {

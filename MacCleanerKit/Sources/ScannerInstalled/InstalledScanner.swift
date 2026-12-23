@@ -34,25 +34,7 @@ public struct InstalledScanner: Scanning {
     }
 
     public func scan() -> AsyncThrowingStream<ScanEvent, any Error> {
-        let scanner = self
-
-        return AsyncThrowingStream { continuation in
-            let task = Task {
-                do {
-                    continuation.yield(.progress(path: Homebrew.prefixes[0].path(percentEncoded: false), fraction: nil))
-
-                    for finding in try await scanner.collect() {
-                        continuation.yield(.finding(finding))
-                    }
-
-                    continuation.finish()
-                } catch {
-                    continuation.finish(throwing: error)
-                }
-            }
-
-            continuation.onTermination = { _ in task.cancel() }
-        }
+        .scan(Homebrew.prefixes[0].path(percentEncoded: false), collect: collect)
     }
 
     @concurrent

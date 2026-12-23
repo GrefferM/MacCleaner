@@ -1,6 +1,7 @@
 import Core
 import Foundation
 import Testing
+import TestSupport
 
 struct DirectorySearchTests {
     private let files = ReadOnlyFS()

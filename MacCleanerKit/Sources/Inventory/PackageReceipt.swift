@@ -24,7 +24,7 @@ public struct PackageReceipt: Sendable {
 
     @concurrent
     public static func all(runner: any ProcessRunning) async -> [PackageReceipt] {
-        let ids = await text(.packages, runner)
+        let ids = await runner.text(.packages)
             .split(whereSeparator: \.isNewline)
             .map(String.init)
             .filter { !$0.hasPrefix(applePrefix) }
@@ -41,7 +41,7 @@ public struct PackageReceipt: Sendable {
 
     private static func read(_ id: PackageID, runner: any ProcessRunning) async -> PackageReceipt? {
         async let info = runner.run(.packageInfo(id))
-        async let files = text(.packageFiles(id), runner)
+        async let files = runner.text(.packageFiles(id))
 
         guard let data = try? await info.stdout,
             let plist = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any]
@@ -61,11 +61,5 @@ public struct PackageReceipt: Sendable {
 
     private static func absolute(_ root: String, _ path: String) -> URL {
         URL(filePath: "/\(root)/\(path)".replacing(#/\/{2,}/#, with: "/"))
-    }
-
-    private static func text(_ command: AllowedCommand, _ runner: any ProcessRunning) async -> String {
-        guard let output = try? await runner.run(command) else { return "" }
-
-        return String(bytes: output.stdout, encoding: .utf8) ?? ""
     }
 }

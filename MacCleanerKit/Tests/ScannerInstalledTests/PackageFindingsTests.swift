@@ -3,6 +3,7 @@ import Foundation
 import Inventory
 @testable import ScannerInstalled
 import Testing
+import TestSupport
 
 struct PackageFindingsTests {
     private struct Package {

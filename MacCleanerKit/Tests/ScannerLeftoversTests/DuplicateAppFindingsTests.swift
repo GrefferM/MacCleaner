@@ -2,6 +2,7 @@ import Core
 import Foundation
 @testable import ScannerLeftovers
 import Testing
+import TestSupport
 
 struct DuplicateAppFindingsTests {
     private static let home = URL(filePath: "/Users/developer")

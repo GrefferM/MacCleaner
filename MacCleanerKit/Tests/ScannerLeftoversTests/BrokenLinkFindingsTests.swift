@@ -2,6 +2,7 @@ import Core
 import Foundation
 @testable import ScannerLeftovers
 import Testing
+import TestSupport
 
 struct BrokenLinkFindingsTests {
     private static let home = URL(filePath: "/Users/developer")

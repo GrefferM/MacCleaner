@@ -130,7 +130,7 @@ struct PackageFindings: Sendable {
     }
 
     private func appOwner(_ url: URL) -> Owner {
-        let bundleID = AppBundles.info(of: url, files: files)?["CFBundleIdentifier"] as? String ?? ""
+        let bundleID = AppBundles.identifier(of: url, files: files) ?? ""
 
         return .apps([Owner.App(name: AppBundles.name(of: url), bundleID: bundleID)])
     }

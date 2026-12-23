@@ -61,20 +61,7 @@ public struct DiskScanner: Scanning {
     }
 
     public func scan() -> AsyncThrowingStream<ScanEvent, any Error> {
-        let scanner = self
-
-        return AsyncThrowingStream { continuation in
-            let task = Task {
-                do {
-                    try await scanner.run(continuation)
-                    continuation.finish()
-                } catch {
-                    continuation.finish(throwing: error)
-                }
-            }
-
-            continuation.onTermination = { _ in task.cancel() }
-        }
+        .scan(run)
     }
 
     private func run(_ continuation: AsyncThrowingStream<ScanEvent, any Error>.Continuation) async throws {

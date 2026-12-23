@@ -17,31 +17,13 @@ public struct SystemScanner: Scanning {
     }
 
     public func scan() -> AsyncThrowingStream<ScanEvent, any Error> {
-        let scanner = self
-
-        return AsyncThrowingStream { continuation in
-            let task = Task {
-                do {
-                    continuation.yield(.progress(path: "/System/Library", fraction: nil))
-
-                    for finding in try await scanner.collect() {
-                        continuation.yield(.finding(finding))
-                    }
-
-                    continuation.finish()
-                } catch {
-                    continuation.finish(throwing: error)
-                }
-            }
-
-            continuation.onTermination = { _ in task.cancel() }
-        }
+        .scan("/System/Library", collect: collect)
     }
 
     @concurrent
     private func collect() async throws -> [Finding] {
-        async let processes = text(.processes)
-        async let spotlight = text(.spotlightStatus)
+        async let processes = runner.text(.processes)
+        async let spotlight = runner.text(.spotlightStatus)
 
         let snapshot = SystemSnapshot(
             files: files,
@@ -51,11 +33,5 @@ public struct SystemScanner: Scanning {
         )
 
         return try await settings.collect(snapshot)
-    }
-
-    private func text(_ command: AllowedCommand) async -> String {
-        guard let output = try? await runner.run(command) else { return "" }
-
-        return String(bytes: output.stdout, encoding: .utf8) ?? ""
     }
 }

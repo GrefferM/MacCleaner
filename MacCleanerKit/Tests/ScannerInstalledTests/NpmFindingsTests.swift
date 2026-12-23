@@ -2,6 +2,7 @@ import Core
 import Foundation
 @testable import ScannerInstalled
 import Testing
+import TestSupport
 
 struct NpmFindingsTests {
     private static let home = URL(filePath: "/Users/developer")

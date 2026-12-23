@@ -2,6 +2,7 @@ import Core
 import Foundation
 @testable import ScannerInstalled
 import Testing
+import TestSupport
 
 struct PipFindingsTests {
     private static let home = URL(filePath: "/Users/developer")
@@ -17,7 +18,7 @@ struct PipFindingsTests {
 
     private func files() throws -> StubFiles {
         var files: [URL: Data] = [:]
-        let lines = try #require(String(bytes: try Fixture.data("pip", "txt"), encoding: .utf8))
+        let lines = try #require(String(bytes: try Bundle.module.fixture("pip", "txt"), encoding: .utf8))
 
         for line in lines.split(separator: "\n") {
             let columns = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)

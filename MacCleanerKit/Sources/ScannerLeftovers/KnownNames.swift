@@ -11,7 +11,7 @@ struct KnownNames {
 
     init(files: any FileReading, home: URL) {
         let apps = AppBundles.all(files: files, home: home).flatMap { app -> [String] in
-            let identifier = AppBundles.info(of: app, files: files)?["CFBundleIdentifier"] as? String ?? ""
+            let identifier = AppBundles.identifier(of: app, files: files) ?? ""
             let last = identifier.split(separator: ".").last.map(String.init) ?? ""
 
             return [AppBundles.name(of: app), last, BundleIdentifier.organization(identifier)]

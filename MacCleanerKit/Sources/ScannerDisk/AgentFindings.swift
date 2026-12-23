@@ -29,8 +29,7 @@ struct AgentFindings: Sendable {
     }
 
     private func usedPrograms() async -> [URL] {
-        let output = try? await runner.run(.processes)
-        let running = output.map { RunningProcess.parse(String(bytes: $0.stdout, encoding: .utf8) ?? "") } ?? []
+        let running = RunningProcess.parse(await runner.text(.processes))
         let linked = files.children(of: home.appending(path: Self.linkFolder)).map(files.resolved)
 
         return linked + running.map { URL(filePath: $0.path) }

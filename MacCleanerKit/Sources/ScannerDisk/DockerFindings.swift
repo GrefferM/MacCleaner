@@ -64,14 +64,10 @@ struct DockerFindings: Sendable {
             reclaimable: usage.reclaimable,
             facts: [
                 FactSection(.factsOrigin, [Fact(.factSource, "Docker"), Fact(.factFoundBy, "docker system df")]),
-                FactSection(
-                    .factsAmount,
-                    [
-                        Fact(.factSize, usage.size.formatted(.byteCount(style: .file))),
-                        Fact(.factReclaimable, usage.reclaimable.formatted(.byteCount(style: .file))),
-                        Fact(.factTotal, "\(usage.total)"),
-                        Fact(.factActive, "\(usage.active)"),
-                    ]
+                FactSection.amount(
+                    size: usage.size,
+                    reclaimable: usage.reclaimable,
+                    details: [Fact(.factTotal, "\(usage.total)"), Fact(.factActive, "\(usage.active)")]
                 ),
             ],
             owner: .docker,

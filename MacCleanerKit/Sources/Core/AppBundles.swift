@@ -17,6 +17,10 @@ public enum AppBundles {
         return try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any]
     }
 
+    public static func identifier(of app: URL, files: any FileReading) -> String? {
+        info(of: app, files: files)?["CFBundleIdentifier"] as? String
+    }
+
     public static func name(of app: URL) -> String {
         app.deletingPathExtension().lastPathComponent
     }

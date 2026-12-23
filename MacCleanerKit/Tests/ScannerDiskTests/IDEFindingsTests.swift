@@ -2,12 +2,13 @@ import Core
 import Foundation
 @testable import ScannerDisk
 import Testing
+import TestSupport
 
 struct IDEFindingsTests {
     private static let home = URL(filePath: "/Users/developer")
 
     private func files(withApps: Bool = true) throws -> StubFiles {
-        let text = try #require(String(bytes: try Fixture.data("jetbrains", "txt"), encoding: .utf8))
+        let text = try #require(String(bytes: try Bundle.module.fixture("jetbrains", "txt"), encoding: .utf8))
         var section = ""
         var sizes: [URL: Int64] = [:]
         var files: [URL: Data] = [:]

@@ -44,7 +44,7 @@ struct BackgroundFindings: Sendable {
     }
 
     private func app(_ url: URL) -> App? {
-        guard let id = AppBundles.info(of: url, files: files)?["CFBundleIdentifier"] as? String else { return nil }
+        guard let id = AppBundles.identifier(of: url, files: files) else { return nil }
 
         return App(url: url, name: AppBundles.name(of: url), bundleID: id)
     }
@@ -65,7 +65,7 @@ struct BackgroundFindings: Sendable {
             scanner: .background,
             group: String(localized: plist.scope == .userAgent ? .backgroundUserAgents : .backgroundGlobal),
             title: plist.name,
-            summary: String(localized: summary(plist)),
+            summary: String(localized: plist.summary),
             paths: [plist.url],
             load: load,
             signer: signer,
@@ -81,16 +81,16 @@ struct BackgroundFindings: Sendable {
                 FactSection(
                     .backgroundFactsLoad,
                     [
-                        Fact(.backgroundFactStarts, String(localized: schedule(plist))),
+                        Fact(.backgroundFactStarts, String(localized: plist.schedule)),
                         Fact(.backgroundFactState, Self.text(state)),
                     ] + Self.loadFacts(load)
                 ),
             ],
             flags: isMissing ? [.ownerMissing] : [],
             owner: isMissing ? .missingApp(owner?.name ?? plist.name) : owner.map(Self.owner),
-            removal: removal(plist, isMissing: isMissing),
-            service: service(plist),
-            proposal: proposal(plist, isMissing: isMissing, owner: owner)
+            removal: plist.removal(isMissing: isMissing),
+            service: plist.service,
+            proposal: plist.proposal(isMissing: isMissing, owner: owner?.name)
         )
     }
 
@@ -162,55 +162,6 @@ struct BackgroundFindings: Sendable {
 
     private static func owner(_ app: App) -> Owner {
         .apps([Owner.App(name: app.name, bundleID: app.bundleID)])
-    }
-
-    private func service(_ plist: LaunchPlist) -> ServiceControl? {
-        guard let label = plist.label else { return nil }
-
-        return switch plist.scope {
-        case .userAgent, .globalAgent:
-            LaunchService(label: label, plist: plist.url, domain: .user).map(ServiceControl.agent)
-        case .daemon:
-            LaunchService(label: label, plist: plist.url, domain: .system).map(ServiceControl.daemon)
-        }
-    }
-
-    private func removal(_ plist: LaunchPlist, isMissing: Bool) -> Removal {
-        guard isMissing else { return .blocked(String(localized: .backgroundSwitchInstead)) }
-
-        return plist.scope == .userAgent ? .trash : .blocked(String(localized: .backgroundSharedFolder))
-    }
-
-    private func proposal(_ plist: LaunchPlist, isMissing: Bool, owner: App?) -> SafetyProposal {
-        guard plist.isReadable else { return SafetyProposal(.protected, because: .backgroundUnreadableSafety) }
-
-        if isMissing {
-            return SafetyProposal(.review, because: .backgroundMissingSafety)
-        }
-
-        if plist.scope == .daemon, let owner {
-            return SafetyProposal(.risky, because: .backgroundDaemonSafety(app: owner.name))
-        }
-
-        return SafetyProposal(.review, because: .backgroundAgentSafety)
-    }
-
-    private func summary(_ plist: LaunchPlist) -> LocalizedStringResource {
-        guard plist.isReadable else { return .backgroundUnreadableSummary }
-
-        return plist.scope == .daemon ? .backgroundDaemonSummary : .backgroundAgentSummary
-    }
-
-    private func schedule(_ plist: LaunchPlist) -> LocalizedStringResource {
-        if plist.keepsAlive {
-            return .backgroundStartsAlways
-        }
-
-        if plist.runsAtLoad {
-            return plist.scope == .daemon ? .backgroundStartsAtBoot : .backgroundStartsAtLogin
-        }
-
-        return plist.isScheduled ? .backgroundStartsScheduled : .backgroundStartsOnDemand
     }
 
     private static func text(_ state: RunState) -> String {

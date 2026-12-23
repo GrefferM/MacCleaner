@@ -3,6 +3,7 @@ import Foundation
 @testable import Inventory
 @testable import ScannerInstalled
 import Testing
+import TestSupport
 
 struct OutsideFindingsTests {
     private static let home = URL(filePath: "/Users/developer")

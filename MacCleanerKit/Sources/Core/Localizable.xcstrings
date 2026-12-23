@@ -1,6 +1,39 @@
 {
   "sourceLanguage": "uk",
   "strings": {
+    "fact.reclaimable": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Можна звільнити"
+          }
+        }
+      }
+    },
+    "fact.size": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Займає"
+          }
+        }
+      }
+    },
+    "facts.amount": {
+      "extractionState": "manual",
+      "localizations": {
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скільки"
+          }
+        }
+      }
+    },
     "removal.tool.missing": {
       "extractionState": "manual",
       "localizations": {

@@ -28,7 +28,7 @@ public actor LoadMonitor {
     public func apps() async -> [AppLoad]? {
         guard let output = try? await runner.run(.processTimes) else { return nil }
 
-        let samples = ProcessSample.parse(String(bytes: output.stdout, encoding: .utf8) ?? "")
+        let samples = ProcessSample.parse(output.text)
         let now = ContinuousClock.now
         let earlier = times
         let start = measured

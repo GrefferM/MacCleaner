@@ -1,6 +1,7 @@
 import Foundation
 @testable import ScannerLeftovers
 import Testing
+import TestSupport
 
 struct KnownNamesTests {
     private static let home = URL(filePath: "/Users/developer")

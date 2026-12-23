@@ -2,6 +2,7 @@ import Core
 import Foundation
 @testable import ScannerDisk
 import Testing
+import TestSupport
 
 struct DiskScannerTests {
     @Test func reportsCoverageForEveryCountedCategory() async throws {

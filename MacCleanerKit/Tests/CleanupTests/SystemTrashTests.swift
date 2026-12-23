@@ -2,6 +2,7 @@ import Cleanup
 import Core
 import Foundation
 import Testing
+import TestSupport
 
 struct SystemTrashTests {
     @Test func roundTripKeepsContentsAndIdentity() throws {

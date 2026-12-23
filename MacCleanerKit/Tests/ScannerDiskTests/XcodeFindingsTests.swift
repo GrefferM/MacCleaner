@@ -2,6 +2,7 @@ import Core
 import Foundation
 @testable import ScannerDisk
 import Testing
+import TestSupport
 
 struct XcodeFindingsTests {
     private let home = URL(filePath: "/Users/test")
@@ -32,7 +33,7 @@ struct XcodeFindingsTests {
 
     private func simulatorFiles() throws -> StubFiles {
         let devices = home.appending(path: "Library/Developer/CoreSimulator/Devices")
-        let text = try #require(String(bytes: try Fixture.data("simulators", "txt"), encoding: .utf8))
+        let text = try #require(String(bytes: try Bundle.module.fixture("simulators", "txt"), encoding: .utf8))
         let rows = text.split(separator: "\n").prefix { !$0.hasPrefix("==") }.map { $0.split(separator: "\t") }
 
         var sizes: [URL: Int64] = [:]
