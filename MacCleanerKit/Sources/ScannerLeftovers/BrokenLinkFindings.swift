@@ -10,8 +10,10 @@ struct BrokenLinkFindings: Sendable {
         let folders = CommandPlaces.all(files: files, home: home)
             + [URL(filePath: "/Applications"), home.appending(path: "Applications")]
 
-        return folders
-            .flatMap { files.children(of: $0) }
+        let direct = folders.flatMap { files.children(of: $0) }
+        let nested = AppBundles.all(files: files, home: home).filter { !direct.contains($0) }
+
+        return (direct + nested)
             .compactMap { link in
                 files.linkDestination(link).flatMap { files.exists($0) ? nil : finding(link, target: $0) }
             }

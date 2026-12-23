@@ -19,7 +19,9 @@ public enum BundleIdentifier {
     public static func organization(_ identifier: String) -> String {
         let parts = identifier.lowercased().split(separator: ".").map(String.init)
 
-        return parts.count > 1 && parts[0].count <= shortPrefix ? parts[1] : parts[0]
+        guard let first = parts.first else { return "" }
+
+        return parts.count > 1 && first.count <= shortPrefix ? parts[1] : first
     }
 
     public static func words(_ name: String) -> [String] {

@@ -14,13 +14,11 @@ struct AppsFindings: Sendable {
     var now = Date.now
 
     func collect(skipping known: Set<[String]>) async throws -> [Finding] {
-        let apps = AppBundles.all(files: files, home: home).filter { app in
-            !known.contains(app.components) && files.resolved(app).components == app.components
-        }
-        let sizes = try await files.sizes(of: apps, skippingUnreadable: true)
         let everything = AppBundles.all(files: files, home: home).filter {
-            files.resolved($0).components == $0.components
+            files.linkDestination($0) == nil && files.resolved($0).components == $0.components
         }
+        let apps = everything.filter { !known.contains($0.components) }
+        let sizes = try await files.sizes(of: apps, skippingUnreadable: true)
         let data = try await AppDataFinder(files: files, home: home).collect(for: everything)
 
         return apps.map { finding($0, size: sizes[$0], data: data[$0] ?? []) }

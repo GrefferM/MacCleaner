@@ -26,4 +26,17 @@ struct BrokenLinkFindingsTests {
         #expect(code.safety == .safe)
         #expect(code.owner == .missingApp("Vector Studio Code"))
     }
+    @Test func linksInsideAppFoldersAreChecked() {
+        let link = URL(filePath: "/Applications/Orbita/LayerView.app")
+        var files = StubFiles(files: [link: Data()])
+
+        files.links = [
+            link.path(percentEncoded: false): URL(filePath: "/Applications/Orbita/Orbita.app/Contents/layerview.app"),
+        ]
+
+        let findings = BrokenLinkFindings(files: files, home: Self.home).collect()
+
+        #expect(findings.map(\.title) == ["LayerView.app"])
+        #expect(findings.first?.owner == .missingApp("Orbita"))
+    }
 }
