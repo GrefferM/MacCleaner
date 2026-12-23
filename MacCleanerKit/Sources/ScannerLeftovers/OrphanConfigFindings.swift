@@ -70,7 +70,7 @@ struct OrphanConfigFindings: Sendable {
             owner: removedApp.map { .missingApp($0) } ?? .unknown,
             removal: .trash,
             proposal: removedApp == nil
-                ? SafetyProposal(.protected, because: .leftoversConfigUnknownSafety)
+                ? SafetyProposal(.risky, because: .leftoversConfigUnknownSafety)
                 : SafetyProposal(.review, because: .leftoversConfigRemovedSafety)
         )
     }

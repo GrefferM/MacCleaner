@@ -52,7 +52,8 @@ struct OrphanConfigFindingsTests {
 
         #expect(lumen.safety == .review)
         #expect(lumen.reclaimable == 2_000_000)
-        #expect(kit.safety == .protected)
+        #expect(kit.safety == .risky)
+        #expect(kit.removal == .trash)
         #expect(kit.reclaimable == nil)
     }
 }
