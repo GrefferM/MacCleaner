@@ -5,6 +5,8 @@ import Security
 public struct ReadOnlyFS: FileReading {
     private static let sizeKeys: Set<URLResourceKey> = [.isRegularFileKey, .totalFileAllocatedSizeKey]
 
+    private static let batch = 256
+
     public init() {}
 
     public func exists(_ url: URL) -> Bool {
@@ -39,10 +41,8 @@ public struct ReadOnlyFS: FileReading {
 
         var found: [URL] = []
 
-        while let url = enumerator?.nextObject() as? URL {
-            try Task.checkCancellation()
-
-            guard (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true else { continue }
+        try Self.forEach(enumerator) { url in
+            guard (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true else { return }
 
             if skipped.contains(url.components) {
                 enumerator?.skipDescendants()
@@ -76,10 +76,8 @@ public struct ReadOnlyFS: FileReading {
 
         var found: [LargeItem] = []
 
-        while let url = enumerator?.nextObject() as? URL {
-            try Task.checkCancellation()
-
-            guard let values = try? url.resourceValues(forKeys: keys) else { continue }
+        try Self.forEach(enumerator) { url in
+            guard let values = try? url.resourceValues(forKeys: keys) else { return }
 
             if values.isDirectory == true, names.contains(url.lastPathComponent) || skipped.contains(url.components) {
                 enumerator?.skipDescendants()
@@ -185,16 +183,35 @@ public struct ReadOnlyFS: FileReading {
 
         var bytes: Int64 = 0
 
-        while let file = enumerator?.nextObject() as? URL {
-            try Task.checkCancellation()
-
+        try Self.forEach(enumerator) { file in
             guard let values = try? file.resourceValues(forKeys: Self.sizeKeys), values.isRegularFile == true else {
-                continue
+                return
             }
 
             bytes += Int64(values.totalFileAllocatedSize ?? 0)
         }
 
         return SizeMeasurement(bytes: bytes, unreadable: unreadable)
+    }
+
+    private static func forEach(
+        _ enumerator: FileManager.DirectoryEnumerator?,
+        _ body: (URL) throws -> Void
+    ) throws {
+        var hasNext = true
+
+        while hasNext {
+            try Task.checkCancellation()
+
+            hasNext = try autoreleasepool {
+                for _ in 0..<batch {
+                    guard let url = enumerator?.nextObject() as? URL else { return false }
+
+                    try body(url)
+                }
+
+                return true
+            }
+        }
     }
 }
